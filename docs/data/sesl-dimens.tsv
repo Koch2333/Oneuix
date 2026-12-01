@@ -1,0 +1,61 @@
+name	value	config	meaning
+sesl_list_preferred_item_height	58.5dip	default	列表项常规高度
+sesl_list_preferred_item_height_small	56.0dip	default	设置项最小高度
+sesl_preference_item_padding_vertical	14.0dip	default	设置项文本上下内边距
+sesl_preference_item_icon_size	36.0dip	default	设置项图标最大边长
+sesl_preference_dot_frame_size	10.0dip	default	标题徽标槽位
+sesl_list_item_padding_horizontal	12.0dip	default	列表项左右内边距
+sesl_list_item_padding_end	2.0dip	default	列表项尾部内边距
+sesl_list_image_end_padding	9.0dip	default	图标槽尾部内边距
+sesl_list_widget_start_padding	6.0dip	default	尾部控件左内边距
+sesl_list_widget_end_padding	14.0dip	default	尾部控件右内边距
+sesl_list_divider_height	1.0px	default	分割线高度
+sesl_list_divider_inset	10.0dip	default	分割线内缩
+sesl_list_subheader_text_size	13.0sp	default	分组标题字号
+sesl_list_subheader_padding_top	13.0dip	default	分组标题上内边距
+sesl_list_subheader_padding_bottom	5.0dip	default	分组标题下内边距
+sesl_list_subheader_min_height	20.0dip	default	分组标题最小高度
+sesl_list_primary_text_size	17.0sp	default	列表主文字号
+sesl_list_secondary_text_size	13.0sp	default	列表说明字号
+sesl_switch_width	35.0dip	default	开关控件宽度
+sesl_switchbar_height	56.0dip	default	开关条高度（SESL 旧版）
+sesl_seekbar_track_height	3.0dip	default	滑杆轨道高度
+sesl_seekbar_track_height_expand	13.0dip	default	滑杆按下时轨道高度
+sesl_seekbar_thumb_radius	6.5dip	default	滑杆滑块半径
+sesl_seekbar_thumb_stroke	2.0dip	default	滑杆滑块描边宽度
+sesl_seekbar_ripple_radius	16.0dip	default	滑杆涟漪半径
+sesl_seekbar_padding_horizontal	16.0dip	default	滑杆左右内边距
+sesl_preference_seekbar_value_width	36.0dip	default	滑杆数值区宽度
+sesl_rounded_corner_radius	26.0dip	default	面板/分组圆角
+sesl_button_corner_radius	18.0dip	default	按钮圆角
+sesl_button_text_size	15.0sp	default	按钮字号
+sesl_action_bar_default_height	64.0dip	default	顶栏高度
+sesl_action_bar_top_padding	8.0dip	default	顶栏顶部内边距
+sesl_action_bar_height_with_padding	72.0dip	default	顶栏含内边距总高
+sesl_action_bar_content_inset	28.0dip	default	顶栏标题起始内缩
+sesl_appbar_extended_title_text_size	34.0sp	default	大标题字号
+sesl_appbar_extended_title_text_size_with_subtitle	30.0sp	default	大标题含副标题字号
+sesl_appbar_extended_subtitle_text_size	15.0sp	default	顶栏副标题字号
+sesl_appbar_extended_title_padding	24.0dip	default	大标题内边距
+sesl_dialog_title_text_size	17.0sp	default	对话框标题字号
+sesl_dialog_body_text_size	14.0sp	default	对话框正文字号
+sesl_dialog_button_text_size	18.0sp	default	对话框按钮字号
+sesl_dialog_background_corner_radius	26.0dip	default	对话框圆角
+sesl_dialog_padding	24.0dip	default	对话框内边距
+sesl_dialog_button_min_height	36.0dip	default	对话框按钮最小高度
+settingslib_min_switch_bar_height	72.0dip	default	页面开关条最小高度
+settingslib_switchbar_padding_left	20.0dip	default	开关条左内边距
+settingslib_switchbar_padding_right	20.0dip	default	开关条右内边距
+settingslib_switchbar_margin	16.0dip	default	开关条上下外边距
+settingslib_switch_title_margin	24.0dip	default	开关条标题与开关间距
+settingslib_switch_bar_radius	28.0dip	default	开关条圆角
+qs_tile_height	80.0dip	default	QS 磁贴高度
+qs_tile_margin_horizontal	8.0dip	default	QS 磁贴横向间距
+qs_tile_padding	12.0dip	default	QS 磁贴内边距
+qs_tile_text_size	14.0sp	default	QS 磁贴文字字号
+qs_tile_touch_size	50.0dip	default	QS 磁贴触控尺寸
+sec_qs_tile_height_no_label	42.0dip	default	QS 无标签磁贴高度
+brightness_bar_height	146.0dip	default	亮度条高度
+notification_min_height_before_s	106.0dip	default	通知行最小高度
+sec_notification_shelf_height	60.0dip	default	通知货架高度
+keyguard_indication_text_min_height	48.0dip	default	锁屏提示最小高度

@@ -26,6 +26,8 @@ class MainActivity : ComponentActivity() {
             val systemDark = isSystemInDarkTheme()
             var dark by rememberSaveable { mutableStateOf(systemDark) }
             var notifications by rememberSaveable { mutableStateOf(true) }
+            var wifi by rememberSaveable { mutableStateOf(true) }
+            var volume by rememberSaveable { mutableStateOf(0.45f) }
             var detail by rememberSaveable { mutableStateOf(false) }
             SideEffect {
                 val style = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
@@ -45,10 +47,28 @@ class MainActivity : ComponentActivity() {
                             Text("One UI 风格的 Compose 组件库", color = OneUIXTheme.colors.onSurfaceVariant)
                         }
                         item {
+                            SwitchBarPreference(
+                                title = "WLAN",
+                                summary = "已连接到 OneUIX-Demo",
+                                checked = wifi,
+                                onCheckedChange = { wifi = it },
+                            )
+                        }
+                        item {
                             PreferenceGroup(title = "外观") {
                                 SwitchPreference("深色模式", dark, { dark = it }, summary = "切换整个示例的配色")
                                 PreferenceDivider()
                                 Preference("主题色", summary = "OneUIX 蓝")
+                            }
+                        }
+                        item {
+                            PreferenceGroup(title = "声音与振动") {
+                                SliderPreference(
+                                    title = "媒体音量",
+                                    value = volume,
+                                    onValueChange = { volume = it },
+                                    summary = "滑杆几何取自 One UI 8 实测资源",
+                                )
                             }
                         }
                         item {
@@ -61,12 +81,19 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         item {
-                            OneUIXButton(onClick = { dark = systemDark; notifications = true; detail = false }, modifier = Modifier.fillMaxWidth()) {
+                            OneUIXButton(
+                                onClick = { dark = systemDark; notifications = true; wifi = true; volume = 0.45f; detail = false },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
                                 Text("恢复默认设置")
                             }
                         }
                         item {
-                            Text("独立社区项目，与 Samsung 无隶属关系。", style = OneUIXTheme.typography.bodyMedium, color = OneUIXTheme.colors.onSurfaceVariant)
+                            Text(
+                                "独立社区项目，与 Samsung 无隶属关系。",
+                                style = OneUIXTheme.typography.bodyMedium,
+                                color = OneUIXTheme.colors.onSurfaceVariant,
+                            )
                         }
                     }
                 }

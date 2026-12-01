@@ -1,0 +1,66 @@
+# 组件目录（One UI 8 实测 vs OneUIX 现状）
+
+三类组件分开记：**A 已实现**、**B 设置页待实现**、**C SystemUI（本轮只取 token）**。
+来源是解包后的类清单（JADX 只读查询）与布局/尺寸资源；类名是静态观察，不代表运行时一定被加载。
+
+统计口径：`com.samsung.android.settings.widget.*` 命中 **46** 个顶层类；
+`com.android.settingslib.widget.*` 命中 **62** 条（含 `R$styleable`、`FeatureFlags`、`$$ExternalSyntheticLambda` 等非 UI 条目）。
+
+## A. 已实现的组件
+
+| 组件 | 模块 | 实测依据 | 状态 |
+| --- | --- | --- | --- |
+| `OneUIXTheme` / `lightColors` / `darkColors` / `OneUIXDimensions` / `OneUIXExtraColors` / `Typography` | `oneuix` | `sesl_*` 颜色与尺寸、`sesl_list_primary_text_size` | 本轮对齐实测 |
+| `OneUIXButton` | `oneuix` | `sesl_button_corner_radius`(18dp)、`sesl_button_text_size`(15sp) | 圆角已改；按压态未做 |
+| `OneUIXCard` | `oneuix` | `sesl_rounded_corner_radius`(26dp) | 分组 26dp、面板 20dp（设计值） |
+| `OneUIXSwitch` | `oneuix` | `sesl_switch_track_off_color`、`sesl_switch_thumb_off_stroke_color`、`sesl_switch_thumb_on_color` | 颜色已对齐；**尺寸仍是 Material3 Switch（52dp）**，实测为 35dp |
+| `OneUIXScaffold` | `oneuix` | `sesl_action_bar_default_height`(64dp)、`sesl_action_bar_top_padding`(8dp)、`sesl_appbar_extended_title_text_size`(34sp) | **未对齐**：仍用 `LargeTopAppBar` 默认几何 |
+| `PreferenceGroup` | `oneuix-preference` | 26dp 圆角容器 + 平铺列表（取舍） | 保留卡片模型 |
+| `PreferenceHeader` | `oneuix-preference` | `sesl_list_subheader_*`（13sp / 13-5dp / 20dp / `#848487`） | **新增** |
+| `Preference` | `oneuix-preference` | `sesl_preference.xml`（56dp 行、12/2dp、图标槽 56dp） | 几何本轮对齐 |
+| `SwitchPreference` | `oneuix-preference` | `sesl_preference_switch.xml` | 几何本轮对齐 |
+| `SliderPreference` | `oneuix-preference` | `preference_widget_seekbar_settings.xml` + `sesl_seekbar_*` + `sesl_preference_seekbar_value_width` | **新增**（按下 13dp 展开未实现） |
+| `SwitchBarPreference` | `oneuix-preference` | `settingslib_main_switch_bar.xml` + `settingslib_switch*` | **新增** |
+| `PreferenceDivider` | `oneuix-preference` | `sesl_list_divider_height`(1px) / `sesl_list_divider_inset`(10dp) | 内缩本轮对齐 |
+
+## B. 设置页待实现（按族归类）
+
+优先级：P0 = 设置页高频且结构简单；P1 = 需要状态/交互；P2 = 展示型或装饰型。
+
+| 族 | Samsung 类（`com.samsung.android.settings.widget`） | SettingsLib / AOSP 类 | 布局来源 | 优先级 |
+| --- | --- | --- | --- | --- |
+| 主开关条 | `SecMainSwitchBar` | `MainSwitchBar`、`MainSwitchPreference`、`ActionBarShadowController` | `settingslib_main_switch_bar`、`settingslib_expressive_main_switch_*` | P0（已完成基础版） |
+| 开关行 | `SecPrimarySwitchPreference`、`SecRestrictedSwitchPreference(+Screen)`、`SecDisabledAppearanceSwitchPreference(+Screen)` | `RestrictedSwitchPreference`（AOSP）、`AppSwitchPreference` | `sesl_preference_switch`、`preference_widget_primary_switch`、`settingslib_expressive_preference_switch` | P1 |
+| 普通/受限行 | `SecRestrictedPreference`、`SecDisabledAppearancePreference`、`SecUnclickablePreference`、`SecGearPreference` | `TwoTargetPreference`、`AppPreference`、`LayoutPreference` | `preference_two_target`、`preference_widget_gear` | P1 |
+| 单选组 | `SecRadioButtonPreference`、`SecRadioButtonGearPreference(+Controller/ControllersHandler)`、`SecHorizontalRadioPreference`、`SecHorizontalRadioViewContainer`、`RadioItemDataInfo` | `SelectorWithWidgetPreference`、`SettingsSpinnerPreference`、`SegmentedButtonPreference` | `preference_widget_radiobutton`、`preference_horizontal_radio*`、`settingslib_preference_segmentedbutton` | P1 |
+| 动作按钮 | `SecActionButtonsPreference`、`SecButtonPreference`、`SecRoundButtonView`、`SecBottomBarButton` | `ActionButtonsPreference`、`ButtonPreference`、`SectionButtonPreference`、`NumberButtonPreference` | `settingslib_action_buttons`、`settingslib_expressive_button_*` | P1 |
+| 说明与提示 | `SecSubHeaderPreference`、`SecTipLinkView`、`SecRelativeLinkView`、`SecClickableTextPreference`、`SecCopyableDescriptionPreference`、`SecClickableDescriptionPreference`、`SecTextSummaryPreference`、`SecMaxLinesDescriptionPreference`、`SecHelpAnimationLayoutPreference` | `FooterPreference`、`BannerMessagePreference(+Group)`、`IllustrationPreference`、`IntroPreference`、`TopIntroPreference`、`BulletPreference`、`CardPreference`、`StatusBannerPreference`、`ExpandablePreference`、`ZeroStatePreference`、`LinkableTextView`、`LinkTextView`、`LearnMoreSpan`、`CollapsableTextView` | `preference_footer`、`settingslib_banner_message*`、`settingslib_expressive_*` | P0（Footer/Banner 收益最高） |
+| 数据展示 | `SecProgressPreference`、`SecurityDashboardStatusPreference` | `UsageProgressBarPreference`、`BarChartPreference`、`BarView` | `preference_usage_progress_bar`、`settingslib_*barchart*` | P2 |
+| 装饰/结构 | `SecDividerPreference`、`SecDividerItemDecorator`、`SecCustomDividerItemDecorator`、`SecFillBottomItemDecorator`、`SecInsetCategoryPreference`、`SecNoItemView`、`SecFlexibleSpacingLayout`、`SecWrapContentHeightViewPager`、`SecRecyclerViewPreference`、`SecIconResizer`、`HomepagePreferenceHelper`、`PlayPauseLottieAnimationView`、`SecAIKeyDropDownPreference` | `GroupSectionDividerMixin`、`SettingsPreferenceGroupAdapter`、`SettingsThemeHelper` | `preference_*divider*`、`settingslib_preference_category_no_title` | P2 |
+
+布局族实测数量（Settings）：`sec_*` 735、`preference_*` 87、`sesl_*` 107、`settingslib_*` 51、`sud_*` 136。
+`glance_*` 552 个属于 `androidx.glance` 小组件实现，不计入设计语言。
+
+## C. SystemUI 组件（不在当前库范围）
+
+Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 View。证据：类清单里的
+`com.android.systemui.qs.composefragment.QSFragmentCompose`、`…qs.ui.composable.QuickSettingsScene`、
+`…qs.compose.BorderOnFocusNode`，与 `SecQSPanel`、`SecTileLayout`、`SecTileChunkLayout`、`SecQSSwitch`、
+`SecQSDetail`、`qs.bar.BarController`。
+
+| 族 | 代表类 | 实测量 | 说明 |
+| --- | --- | --- | --- |
+| QS 容器/分页 | `QSPanel`、`SecQSPanel`、`PagedTileLayout`、`TileLayout`、`SecTileLayout`、`SecTileChunkLayout`、`QSContainerImpl`/`SecQSContainerImpl`、`QSFooterView`、`PageIndicator`/`SecPageIndicator` | `qs_tile_height` 80dp、`qs_tile_margin_horizontal` 8dp、`qs_tile_padding` 12dp、`qs_tile_text_size` 14sp、`qs_tile_touch_size` 50dp、`sec_qs_tile_height_no_label` 42dp | 磁贴几何可直接作为 Compose 磁贴组件的基线 |
+| Bar 家族 | `qs.bar.BarController`、`BrightnessBar`、`VolumeBar`、`VolumeToggleSeekBar`、`MediaDevicesBar`、`LargeTileBar`/`TopLargeTileBar`/`BottomLargeTileBar`、`QSMediaPlayerBar`、`SecurityFooterBar`、`DataUsageBar`、`MultiSIMPreferredSlotBar`、`VideoCallMicModeBar` | `brightness_bar_height` 146dp、`qs_tile_page_layout_height` 141dp | One UI 8 的"可变高度磁贴条"结构，最复杂的一族 |
+| 磁贴实现 | `WifiTile`、`MobileDataTile`、`FlashlightTile`、`ScreenRecordTile`、`Bluetooth*Tile`、`ModesTile`、`NotesTile`、`QRCodeScannerTile`、`QuickAccessWalletTile`、`ReduceBrightColorsTile`、`MicrophoneToggleTile`、`SensorPrivacyToggleTile`、`OneHandedModeTile`、`UiModeNightTile`、`MediaOutputTile`、`LocationTile`、`FgsManagerController*` | `qs_tile_*` | 每个磁贴都是"状态模型 + mapper"，可作为 Compose 磁贴的 API 参考 |
+| 自定义界面 | `QSCustomizer(+Controller)`、`CustomizerTileLayout`、`view.QSCMainView`、`QSLayoutEditViewController`、`SecQSCustomizer*` | `qs_edit` 族 55 条尺寸 | 拖拽排序与分页 |
+| 通知与状态栏 | `notification` 相关布局 30 个、`subscreen_*` 84 个、`keyguard_*` 89 个、`lb_*` 60 个 | `notification_min_height_before_s` 106dp、`sec_notification_shelf_height` 60dp、`keyguard_indication_text_min_height` 48dp | 本轮只入 token 表，不做组件 |
+
+## D. 下一批实现建议（按收益排序）
+
+1. `BannerMessagePreference` / `FooterPreference`：设置页最常见的说明块，布局（`settingslib_banner_message`、`preference_footer`）与颜色都能直接对上。
+2. 单选组：`SecRadioButtonPreference` + `SecRadioButtonGearPreference`（整行单选 + 右侧齿轮跳转），是 One UI 设置页第二高频结构。
+3. `ActionButtonsPreference`：一行两个 36dp 高、圆角 18dp 的按钮，`settingslib_action_buttons` 已给出结构。
+4. 顶栏几何：把 `OneUIXScaffold` 换成自绘 `TopAppBar`，落实 64dp / 8dp / 34sp→22sp。
+5. 开关自绘：35dp 轨道，贴合 `sesl_switch_*` 颜色与形态。
+6. QS 磁贴（独立模块）：`qs_tile_*` 已够起一个 `OneUIXTile`。

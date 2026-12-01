@@ -1,0 +1,48 @@
+name	value	config	meaning
+sesl_background_color_light	#fffcfcff	default	页面底色（浅色）
+sesl_background_color_dark	#ff17171a	default	页面底色（深色）
+sesl_round_and_bgcolor_light	#fff1f1f3	default	圆角面板底色（浅色）
+sesl_round_and_bgcolor_dark	#ff010102	default	圆角面板底色（深色）
+sesl_background_floating_light	#fffafaff	default	浮层底色（浅色）
+sesl_background_floating_dark	#ff252528	default	浮层底色（深色）
+sesl_white	#fffafaff	default	SESL 白
+sesl_black	#ff252528	default	SESL 黑
+sesl_text1_light	#ff010102	default	主文字（浅色）
+sesl_text1_dark	#fffafaff	default	主文字（深色）
+sesl_text2_light	#ff252528	default	次主文字（浅色）
+sesl_text2_dark	#ffeaeaeb	default	次主文字（深色）
+sesl_text4_light	#ff636368	default	次要文字（浅色）
+sesl_text4_dark	#ffb7b7bb	default	次要文字（深色）
+sesl_text6_light	#ff929295	default	弱化文字（浅色）
+sesl_text6_dark	#ff99999e	default	弱化文字（深色）
+sesl_list_divider_color_light	#ffe4e4e7	default	分割线（浅色）
+sesl_list_divider_color_dark	#ff3a3a3d	default	分割线（深色）
+sesl_list_subheader_text_color	#ff848487	default	分组标题（浅色）
+sesl_list_subheader_text_color_dark	#ff99999e	default	分组标题（深色）
+sesl_blue_color_light	#ff387aff	default	强调蓝（浅色）
+sesl_blue_color_dark	#ff387aff	default	强调蓝（深色）
+sesl_blue_dark_color_light	#ff376fde	default	加深强调蓝（浅色）
+sesl_control_activated_color	#ff376fde	default	控件激活色
+sesl_switch_track_off_color	#ff99999e	default	开关轨道·关（浅色）
+sesl_switch_track_off_color_dark	#ff636368	default	开关轨道·关（深色）
+sesl_switch_thumb_off_stroke_color	#ff8c8c8c	default	开关滑块描边·关（浅色）
+sesl_switch_thumb_off_stroke_color_dark	#ff8f8f8f	default	开关滑块描边·关（深色）
+sesl_switch_thumb_on_color	#fffcfcff	default	开关滑块·开（浅色）
+sesl_seekbar_control_color_default	#73c9c9cc	default	滑杆未激活轨道（浅色）
+sesl_seekbar_control_color_default_dark	#66c9c9cc	default	滑杆未激活轨道（深色）
+sesl_seekbar_control_color_activated	#ff387aff	default	滑杆激活轨道
+sesl_ripple_color_light	#1a000000	default	涟漪（浅色）
+sesl_ripple_color_dark	#33ffffff	default	涟漪（深色）
+sesl_gray_L1	#fffcfcff	default	灰阶 L1
+sesl_gray_L2	#fff6f6f8	default	灰阶 L2
+sesl_gray_L3	#fff1f1f3	default	灰阶 L3
+sesl_gray_L4	#ffeeeef0	default	灰阶 L4
+sesl_gray_L5	#ffe9e9ec	default	灰阶 L5
+sesl_gray_L8	#ffc9c9cc	default	灰阶 L8
+sesl_gray_D1	#ff010102	default	灰阶 D1
+sesl_gray_D3	#ff17171a	default	灰阶 D3
+sesl_gray_D4	#ff2d2d30	default	灰阶 D4
+sesl_gray_D6	#ff47474a	default	灰阶 D6
+sesl_functional_red_light	#ffd93e36	default	功能红
+sesl_functional_green_light	#ff11a85f	default	功能绿
+sesl_functional_orange_light	#ffe65b17	default	功能橙

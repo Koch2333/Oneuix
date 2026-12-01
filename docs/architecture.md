@@ -2,6 +2,17 @@
 
 ## 参考来源
 
+### 1. 实测 APK（视觉基线的唯一数值来源）
+
+- 样本：One UI 8 / Android 16 系统应用 `com.android.settings` 16 (36)、`com.android.systemui` 16 (36)
+- 提取方式与统计见 [apk-baseline.md](apk-baseline.md)，token 表见 [design-tokens.md](design-tokens.md)，
+  组件清单见 [component-catalog.md](component-catalog.md)
+- 数值来源是 `sesl_*`（Samsung Experience System Library）、`settingslib_*`（AOSP SettingsLib）与场景 token
+  （`qs_*`、`notification_*`、`status_bar_*`）
+- 解包工作区 `apk-analysis/` 不入库；`docs/data/*.tsv` 只保留被代码引用的条目
+
+### 2. 上游分层参考
+
 - 上游：https://github.com/miuix-kotlin-multiplatform/miuix
 - 调研日期：2026-12-01
 - 调研时远端 HEAD：`593e74a4aecad2ab64754a2be5507d7f0426b193`
@@ -18,22 +29,33 @@ sample → oneuix-preference → oneuix → Compose Foundation / Material 3
 
 库不依赖 Activity、Context、资源图片或示例模块。平台窗口与系统栏处理放在 sample。版本统一由 `gradle/libs.versions.toml` 管理。
 
-## 视觉规则
+## 视觉规则（括号内为实测资源）
 
-- 布局：左对齐；大标题、明显分组间距、圆角表面，操作尽量位于可触达区域。
-- 页面底色：浅色 `#F2F2F2`，暗色 `#000000`。
-- 分组表面：浅色 `#FFFFFF`，暗色 `#171717`。
-- 正文：浅色 `#151515`，暗色 `#F5F5F5`。
-- 蓝色：初始意向为 `#0381FE`；实际浅色主题使用更深的 `#0065CB`，保证白色按钮文字达到 4.5:1；暗色主题使用 `#81B9FF`。
-- 字体：系统 SansSerif，不捆绑 SamsungOne。正文 16sp / 24sp 行高，说明 14sp / 20sp 行高。
-- 形状：分组 26dp，普通面板 20dp，按钮胶囊；不使用全局阴影或装饰渐变。
-- 尺寸：页面边距 24dp，组间距 24dp，设置项最小高度 64dp，按钮最小高度 48dp。
+- 布局：左对齐；设置项最小 56dp（`sesl_list_preferred_item_height_small`）、行内边距 12dp/2dp
+  （`sesl_list_item_padding_horizontal` / `sesl_list_item_padding_end`）、图标 36dp + 图标槽 56dp、
+  文本上下各 14dp（`sesl_preference_item_padding_vertical`）、明显分组间距、圆角表面。
+- 分组标题：13sp 半粗（`sesl_list_subheader_text_size`），起点 12dp，上 13dp / 下 5dp，最小高 20dp，
+  颜色 `#848487`（浅）/ `#99999E`（深）。浅色对 `#F2F2F2` 约 3.3:1，未达 AA；需要 AA 时用 `onSurfaceVariant`。
+- 分割线：1dp（`sesl_list_divider_height`），左右内缩 10dp（`sesl_list_divider_inset`），颜色 `#E4E4E7`/`#3A3A3D`。
+- 页面底色：浅色 `#F2F2F2`，暗色 `#000000`（**刻意偏离**实测 `#FCFCFF`/`#17171A`，因为分组卡片需要可见层次）。
+- 分组表面：浅色 `#FFFFFF`，暗色 `#17171A`。
+- 正文：浅色 `#010102`（`sesl_text1_light`），暗色 `#FAFAFF`（`sesl_text1_dark`）；说明文字 `#636368` / `#B7B7BB`（`sesl_text4_*`）。
+- 蓝色：实测强调色 `#387AFF`（`sesl_blue_color_light`），白字对比度约 3.9:1 不达 AA；
+  本库沿用 `#0065CB`（白字约 5.6:1），暗色 `#81B9FF`。
+- 字体：系统 SansSerif，不捆绑 SamsungOne。正文 17sp / 24sp 行高（实测 17sp，行高为推算），说明与分组标题 13sp / 18sp 行高。
+- 形状：分组 26dp（`sesl_rounded_corner_radius`），面板 20dp（设计值），按钮 18dp（`sesl_button_corner_radius`），
+  页面开关条 28dp（`settingslib_switch_bar_radius`）；不使用全局阴影或装饰渐变。
+- 页面开关条：最小高 72dp（`settingslib_min_switch_bar_height`）、左右 20dp、上下外边距 16dp、标题间距 24dp、
+  背景取 `primaryContainer`（`settingslib_state_on/off_color`）。
+- 滑杆：轨道 3dp（`sesl_seekbar_track_height`）、滑块 13dp（半径 6.5dp）+2dp 描边、左右 16dp、数值区 36dp。
+- 按钮最小高 48dp（触控下限；对话框内实测为 36dp）。
 
-这套设计有意保留 One UI 的设置页语言，而非通用网页卡片或 MIUI 的材质效果。当前没有指定准确的 One UI 版本，因此不能承诺像素级一致。
+这套基线有意保留 One UI 的设置页语言，而非通用网页卡片或 MIUI 的材质效果。真实设置页是**平铺列表**，
+本库用分组卡片承载同样的信息结构，因此页面底色与标题对比度与原版存在可解释的差异。
 
 ## API 原则
 
-- `OneUIXTheme` 同时提供颜色、字体、形状及尺寸，桥接 MaterialTheme，使现有 Material 组件能自然嵌入。
+- `OneUIXTheme` 同时提供颜色、字体、形状、尺寸及附加语义色（`extras`），桥接 MaterialTheme，使现有 Material 组件能自然嵌入。
 - 状态提升，组件不读写业务设置，不私自持久化。
 - 保留 Modifier 与内容插槽，允许业务扩展；不在基础阶段设计全能的配置对象。
 - 优先复用成熟的滚动、触摸及语义实现，再逐步替换需要差异化的绘制和动效。
@@ -41,4 +63,8 @@ sample → oneuix-preference → oneuix → Compose Foundation / Material 3
 
 ## 尚待验证
 
-编译与 JVM 对比度测试不等于视觉验收。大字体、TalkBack、RTL、横屏/平板、深色系统栏、滚动过渡仍需设备验证。发布前还需 API 稳定性检查和制品签名配置；当前不包含发布配置。
+- 静态解包不等于视觉验收：3.3:1 的分组标题、56dp 行高、13sp 说明字号都需真机截图比对。
+- 大字体、TalkBack、RTL、横屏/平板、深色系统栏、滚动过渡仍需设备验证。
+- 解包样本是 API 36，本库 compile/target SDK 35；新平台行为差异未验证。
+- 已知未对齐项：开关形态（35dp）、滑杆按下展开、顶栏 64dp/34sp→22sp 折起、对话框与 QS 磁贴。
+- 发布前还需 API 稳定性检查和制品签名配置；当前不包含发布配置。

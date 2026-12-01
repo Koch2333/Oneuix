@@ -6,3 +6,5 @@ local.properties
 *.iml
 *.jks
 *.keystore
+# APK 解包工作区（体积大、可由脚本重新生成），只把结论留在 docs/
+apk-analysis/
