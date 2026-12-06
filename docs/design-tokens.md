@@ -72,7 +72,7 @@
 | 提示卡 | 圆角 28dp、内边距 20/20/20/8dp、上下外边距 8dp、图标 24dp、标题 20sp、正文 14sp | `settingslib_card_background`、`Banner.Preference/Title/Summary.SettingsLib` | |
 | 说明段 | 行高 58.5dp、文本上 16dp / 下 8dp、图标槽 56dp + 尾 12dp | `preference_footer.xml`、`sesl_list_preferred_item_height` | |
 | 开关 | 轨道 35x20dp、圆角 10dp；滑块 20dp 圆 + 2dp 描边；打开时轨道与描边取 `?colorPrimary` | `sesl_switch_width`、`sesl_switch_track_off.xml`、`sesl_switch_thumb_on.xml` | 已自绘（`OneUIXSwitch`） |
-| QS 磁贴 | 高 80dp、横向间距 8dp、内边距 12dp、文字 14sp、触控 50dp | `qs_tile_*` | 已入表，未实现 |
+| QS 磁贴 | **真机实测**：宽磁贴 155×67dp 药丸、48dp 圆形图标、列距 9dp（见 device-measurements.md）；`qs_tile_height` 80dp 与真机不符 | 真机截图 | `OneUIXTile` 已按真机重写 |
 | 通知行 | 最小高 106dp（`_before_s`）、货架 60dp | `notification_min_height_*` / `sec_notification_shelf_height` | 已入表，未实现 |
 | 亮度条 | 高 146dp | `brightness_bar_height` | 已入表，未实现 |
 
