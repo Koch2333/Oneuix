@@ -4,12 +4,11 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -19,6 +18,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.semantics.Role
 import io.github.oneuix.compose.theme.OneUIXTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 
 /*
  * 按压态：真机实测（docs/device-measurements.md）按住设置行时，整行叠一层平的灰色高亮，
@@ -29,18 +29,22 @@ import kotlinx.coroutines.delay
 private const val MIN_SHOW_MILLIS = 150L
 
 private fun Modifier.pressOverlay(source: MutableInteractionSource): Modifier = composed {
-    val pressed by source.collectIsPressedAsState()
-    // 轻点时按下到松开只有几十毫秒，页面切换又立刻开始，高亮会一闪而过。
-    // 真机录屏里切换开始后旧页上那一行仍是灰的，所以按下后至少显示 [MIN_SHOW_MILLIS]，再渐出。
     var shown by remember { mutableStateOf(false) }
-    var downAt by remember { mutableLongStateOf(0L) }
-    LaunchedEffect(pressed) {
-        if (pressed) {
-            downAt = System.currentTimeMillis()
-            shown = true
-        } else if (shown) {
-            delay((MIN_SHOW_MILLIS - (System.currentTimeMillis() - downAt)).coerceAtLeast(0L))
-            shown = false
+    // 不能用 collectIsPressedAsState：轻点时 Press 与 Release 在同一帧内发出，状态快照只会看到"没按下"，
+    // 高亮根本不出现。直接订阅每个交互事件；collectLatest 让新的 Press 取消尚未结束的"最短显示"等待。
+    LaunchedEffect(source) {
+        var downAt = 0L
+        source.interactions.collectLatest { interaction ->
+            when (interaction) {
+                is PressInteraction.Press -> {
+                    downAt = System.currentTimeMillis()
+                    shown = true
+                }
+                is PressInteraction.Release, is PressInteraction.Cancel -> {
+                    delay((MIN_SHOW_MILLIS - (System.currentTimeMillis() - downAt)).coerceAtLeast(0L))
+                    shown = false
+                }
+            }
         }
     }
     val alpha by animateFloatAsState(

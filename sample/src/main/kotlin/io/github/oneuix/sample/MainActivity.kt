@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
                 ) { current ->
                     when (current) {
                     "home" -> HomeScreen(onOpenDetail = { screen = "detail" }, onOpenComponents = { screen = "components" })
-                    "components" -> ComponentScreen(dark, { dark = it }, { screen = "detail" })
+                    "components" -> ComponentScreen(dark, { dark = it }, { screen = "detail" }, { screen = "home" })
                     else -> DetailScreen(onBack = { screen = "home" })
                     }
                 }
@@ -137,7 +137,7 @@ private fun CategoryGlyph(text: String, color: androidx.compose.ui.graphics.Colo
 }
 
 @Composable
-private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOpenDetail: () -> Unit) {
+private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOpenDetail: () -> Unit, onBack: () -> Unit) {
     var notifications by rememberSaveable { mutableStateOf(true) }
     var wifi by rememberSaveable { mutableStateOf(true) }
     var volume by rememberSaveable { mutableStateOf(0.45f) }
@@ -145,9 +145,10 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
     var bannerVisible by rememberSaveable { mutableStateOf(true) }
 
     OneUIXScaffold(
-        title = "设置",
-        titleAlignment = Alignment.CenterHorizontally,
-        headerAction = { SearchGlyph() },
+        title = "组件展示",
+        collapsedByDefault = true,
+        navigationIcon = { BackButton(onBack) },
+        actions = { SearchGlyph() },
     ) { insets ->
         LazyColumn(
             modifier = Modifier.fillMaxSize().padding(insets),

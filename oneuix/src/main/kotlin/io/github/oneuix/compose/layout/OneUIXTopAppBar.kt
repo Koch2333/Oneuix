@@ -67,6 +67,8 @@ class OneUIXTopAppBarState(
 fun rememberOneUIXTopAppBarState(
     collapsedHeight: Dp = OneUIXTheme.dimensions.appBarCollapsedHeight,
     expandedHeight: Dp = OneUIXTheme.dimensions.appBarExpandedHeight,
+    /** 二级页默认收起（小标题），到顶后继续下拉才展开大标题。 */
+    collapsedByDefault: Boolean = false,
 ): OneUIXTopAppBarState = rememberSaveable(
     collapsedHeight, expandedHeight,
     saver = Saver(
@@ -74,7 +76,7 @@ fun rememberOneUIXTopAppBarState(
         restore = { fraction -> OneUIXTopAppBarState(collapsedHeight, expandedHeight).also { it.fraction = fraction } },
     ),
 ) {
-    OneUIXTopAppBarState(collapsedHeight, expandedHeight)
+    OneUIXTopAppBarState(collapsedHeight, expandedHeight).also { if (collapsedByDefault) it.fraction = 1f }
 }
 
 /** 只消费改变折叠进度所需的位移，其余还给列表。 */

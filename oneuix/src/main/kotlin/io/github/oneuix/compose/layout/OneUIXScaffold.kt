@@ -27,6 +27,7 @@ fun OneUIXScaffold(
     subtitle: String? = null,
     titleAlignment: Alignment.Horizontal = Alignment.Start,
     compact: Boolean = false,
+    collapsedByDefault: Boolean = false,
     headerAction: (@Composable () -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
@@ -36,7 +37,7 @@ fun OneUIXScaffold(
     val expandedHeight = (configuration.screenHeightDp.dp * 0.39f -
         WindowInsets.statusBars.asPaddingValues().calculateTopPadding())
         .coerceIn(220.dp, 420.dp)
-    val state = rememberOneUIXTopAppBarState(expandedHeight = expandedHeight)
+    val state = rememberOneUIXTopAppBarState(expandedHeight = expandedHeight, collapsedByDefault = collapsedByDefault)
     val connection = rememberOneUIXTopAppBarNestedScrollConnection(state)
     Scaffold(
         modifier = modifier.nestedScroll(connection),
