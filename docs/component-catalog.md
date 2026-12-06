@@ -68,7 +68,7 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 
 剩余（`SubHeaderPreference`、`SegmentedButtonPreference`、三列 `ActionButtonsPreference`、`OneUIXTile`、`OneUIXBottomBar` 已有 [D] 取值的初版，待真机复核，见下）：
 
-1. 大标题展开区的搜索入口：真实设置页在 179dp 头部里放搜索框，本库目前留白。
+1. ~~大标题展开区的搜索入口~~ 已由 `OneUIXScaffold(headerAction=)` 提供；`SliderPreference(thick = true)` 与 `ThemeSelectPreference` 已按真机实测落地。
 2. ~~`SecTipLinkView`~~ 已实现为 `TipLinkPreference`；`SecSubHeaderPreference`（分组内小标题）仍待做。
 3. 开关的拖动交互与涟漪（`sesl_switch_recoil_background_*` 已提取到解包目录）。
 4. 三列/图标动作按钮与 `SecBottomBarButton`（底部固定操作条）。

@@ -199,6 +199,9 @@ data class OneUIXDimensions(
     val sliderValueWidth: Dp = 36.dp,
     // preference_widget_seekbar_settings.xml 的 SeekBar 高度
     val sliderTouchHeight: Dp = 48.dp,
+    // One UI 8.0 真机实测（显示页亮度滑杆）：粗轨道 14dp、滑块 18dp
+    val thickSliderTrackHeight: Dp = 14.dp,
+    val thickSliderThumbSize: Dp = 18.dp,
     // sec_widget_round_button_bg_radius / sec_widget_round_button_min_height
     val roundButtonCornerRadius: Dp = 26.dp,
     val roundButtonMinHeight: Dp = 52.dp,

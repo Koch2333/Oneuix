@@ -170,12 +170,24 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
                 }
             }
             item {
+                PreferenceGroup {
+                    var themeDark by rememberSaveable { mutableStateOf(false) }
+                    ThemeSelectPreference(
+                        options = listOf(
+                            ThemeOption("浅色", !themeDark, { themeDark = false }) { ThemePreviewMock(dark = false) },
+                            ThemeOption("黑暗", themeDark, { themeDark = true }) { ThemePreviewMock(dark = true) },
+                        ),
+                    )
+                }
+            }
+            item {
                 PreferenceGroup(title = "声音与振动") {
                     SliderPreference(
                         title = "媒体音量",
                         value = volume,
                         onValueChange = { volume = it },
                         summary = "滑杆几何取自 One UI 8 实测资源",
+                        thick = true,
                     )
                 }
             }

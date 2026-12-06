@@ -38,7 +38,11 @@ fun SliderPreference(
     summary: String? = null,
     enabled: Boolean = true,
     valueLabel: ((Float) -> String)? = null,
+    /** 亮度滑杆样式：粗轨道 14dp + 滑块 18dp（真机显示页实测），默认是普通 seekbar 样式。 */
+    thick: Boolean = false,
 ) {
+    val trackHeight = if (thick) OneUIXTheme.dimensions.thickSliderTrackHeight else OneUIXTheme.dimensions.sliderTrackHeight
+    val thumbSize = if (thick) OneUIXTheme.dimensions.thickSliderThumbSize else OneUIXTheme.dimensions.sliderThumbSize
     val dimensions = OneUIXTheme.dimensions
     val colors = OneUIXTheme.colors
     val extras = OneUIXTheme.extras
@@ -85,7 +89,7 @@ fun SliderPreference(
             thumb = {
                 Box(
                     modifier = Modifier
-                        .size(dimensions.sliderThumbSize)
+                        .size(thumbSize)
                         .clip(CircleShape)
                         .background(Color.White)
                         .border(dimensions.sliderThumbStroke, colors.primary, CircleShape),
@@ -96,7 +100,7 @@ fun SliderPreference(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(dimensions.sliderTrackHeight)
+                        .height(trackHeight)
                         .clip(CircleShape)
                         .background(extras.sliderInactiveTrack),
                 ) {
