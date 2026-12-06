@@ -81,7 +81,7 @@ fun SliderPreference(
             onValueChange = onValueChange,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = dimensions.sliderPaddingHorizontal - dimensions.rowPaddingStart)
+                .padding(horizontal = (dimensions.sliderPaddingHorizontal - dimensions.rowPaddingStart).coerceAtLeast(0.dp))
                 .height(dimensions.sliderTouchHeight),
             enabled = enabled,
             valueRange = valueRange,

@@ -1,5 +1,6 @@
 package io.github.oneuix.sample
 
+import androidx.compose.animation.togetherWith
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -40,10 +41,23 @@ class MainActivity : ComponentActivity() {
             }
             OneUIXTheme(darkTheme = dark) {
                 androidx.activity.compose.BackHandler(enabled = screen != "home") { screen = "home" }
-                when (screen) {
+                androidx.compose.animation.AnimatedContent(
+                    targetState = screen,
+                    transitionSpec = {
+                        val forward = targetState != "home"
+                        val dir = if (forward) 1 else -1
+                        (androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(320, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it * dir / 4 } +
+                            androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(320))) togetherWith
+                            (androidx.compose.animation.slideOutHorizontally(androidx.compose.animation.core.tween(320, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { -it * dir / 4 } +
+                                androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(200)))
+                    },
+                    label = "screen",
+                ) { current ->
+                    when (current) {
                     "home" -> HomeScreen(onOpenDetail = { screen = "detail" }, onOpenComponents = { screen = "components" })
                     "components" -> ComponentScreen(dark, { dark = it }, { screen = "detail" })
                     else -> DetailScreen(onBack = { screen = "home" })
+                    }
                 }
             }
         }
@@ -132,8 +146,12 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
             contentPadding = PaddingValues(horizontal = OneUIXTheme.dimensions.pagePadding, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(OneUIXTheme.dimensions.groupSpacing),
         ) {
-            if (bannerVisible) {
-                item {
+            item {
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = bannerVisible,
+                    enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(),
+                    exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut(),
+                ) {
                     BannerPreference(
                         title = "软件更新可用",
                         summary = "新版本会带来更好的续航表现。",

@@ -1,6 +1,14 @@
 package io.github.oneuix.compose.component
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
@@ -66,19 +74,33 @@ fun OneUIXSwitch(
     val dimensions = OneUIXTheme.dimensions
     val colors = OneUIXTheme.colors
     val extras = OneUIXTheme.extras
-    val progress by animateFloatAsState(
-        targetValue = if (checked) 1f else 0f,
-        // 真机录屏（15fps）：滑块与轨道变色约 3 帧完成，约 200ms
-        animationSpec = androidx.compose.animation.core.tween(200),
-        label = "switch",
-    )
+    // 真机录屏（15fps）：点按时滑块与轨道变色约 3 帧完成，约 200ms；同时支持手指拖动滑块。
+    val anim = remember { androidx.compose.animation.core.Animatable(if (checked) 1f else 0f) }
+    LaunchedEffect(checked) { anim.animateTo(if (checked) 1f else 0f, androidx.compose.animation.core.tween(200)) }
+    val progress = anim.value
+    val scope = rememberCoroutineScope()
+    val currentChange = rememberUpdatedState(onCheckedChange)
+    val currentChecked = rememberUpdatedState(checked)
+    val rtl = LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    val travelPx = with(androidx.compose.ui.platform.LocalDensity.current) { (dimensions.switchWidth - dimensions.switchTrackHeight).toPx() }
     val interaction = if (onCheckedChange != null) {
-        modifier.toggleable(
-            value = checked,
-            enabled = enabled,
-            role = Role.Switch,
-            onValueChange = onCheckedChange,
-        )
+        modifier
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+            .pointerInput(enabled, travelPx, rtl) {
+                if (!enabled) return@pointerInput
+                detectHorizontalDragGestures(
+                    onDragEnd = {
+                        val on = anim.value > 0.5f
+                        scope.launch { anim.animateTo(if (on) 1f else 0f, androidx.compose.animation.core.tween(150)) }
+                        if (on != currentChecked.value) currentChange.value?.invoke(on)
+                    },
+                    onDragCancel = { scope.launch { anim.animateTo(if (currentChecked.value) 1f else 0f) } },
+                ) { change, dx ->
+                    change.consume()
+                    val delta = dx / travelPx * (if (rtl) -1f else 1f)
+                    scope.launch { anim.snapTo((anim.value + delta).coerceIn(0f, 1f)) }
+                }
+            }
     } else {
         modifier
     }

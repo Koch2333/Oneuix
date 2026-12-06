@@ -45,6 +45,22 @@ class OneUIXTopAppBarState(
     fun collapse() {
         fraction = 1f
     }
+
+    /** 松手后吸附到展开或收起（One UI 折叠栏不会停在半折叠）。[velocityY] 向上为负，快速甩动按方向、否则按过半判断。 */
+    suspend fun settle(velocityY: Float = 0f) {
+        val start = fraction
+        if (start <= 0f || start >= 1f) return
+        val target = when {
+            velocityY < -300f -> 1f
+            velocityY > 300f -> 0f
+            start > 0.5f -> 1f
+            else -> 0f
+        }
+        androidx.compose.animation.core.animate(
+            initialValue = start, targetValue = target,
+            animationSpec = androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.FastOutSlowInEasing),
+        ) { value, _ -> fraction = value }
+    }
 }
 
 @Composable
@@ -77,6 +93,11 @@ fun rememberOneUIXTopAppBarNestedScrollConnection(
                 if (target == old) return Offset.Zero
                 state.fraction = target
                 return Offset(0f, -(target - old) * rangePx)
+            }
+
+            override suspend fun onPostFling(consumed: androidx.compose.ui.unit.Velocity, available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
+                state.settle(consumed.y + available.y)
+                return androidx.compose.ui.unit.Velocity.Zero
             }
         }
     }
@@ -142,7 +163,7 @@ fun OneUIXTopAppBar(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(start = if (centered) 20.dp else titleStart - 8.dp, end = dimensions.appBarTitleMarginHorizontal),
+                    .padding(start = if (centered) 20.dp else (titleStart - 8.dp).coerceAtLeast(0.dp), end = dimensions.appBarTitleMarginHorizontal),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 if (collapsedAlpha > 0f) {

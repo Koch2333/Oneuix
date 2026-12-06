@@ -115,6 +115,5 @@
 | --- | --- |
 | `SegmentedButtonPreference` | 分段间距、选中/未选中配色、是否为整体胶囊而非独立按钮 |
 | `SubHeaderPreference` | 上下内边距（现为 12/4dp）、字号与颜色 |
-| `OneUIXTile` | 几何已按真机测量（见 device-measurements.md）；字号 16/12sp、配色仍为估值 |
 | `OneUIXBottomBar` | 外边距、按钮高度、是否带渐变遮罩 |
 | 三列 `ActionButtonsPreference` | 三列时的列间距与文字换行 |

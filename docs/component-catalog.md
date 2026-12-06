@@ -66,11 +66,11 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 已完成：`BannerPreference`、`FooterPreference`、`RadioPreference` + `OneUIXRadioButton`、`ActionButtonsPreference`、
 `OneUIXTopAppBar`（顶栏几何）、35dp 自绘 `OneUIXSwitch`。
 
-剩余（`SubHeaderPreference`、`SegmentedButtonPreference`、三列 `ActionButtonsPreference`、`OneUIXTile`、`OneUIXBottomBar` 已有 [D] 取值的初版，待真机复核，见下）：
+剩余（`SubHeaderPreference`、`SegmentedButtonPreference`、三列 `ActionButtonsPreference`、`OneUIXBottomBar` 已有 [D] 取值的初版，待真机复核，见下）：
 
 1. ~~大标题展开区的搜索入口~~ 已由 `OneUIXScaffold(headerAction=)` 提供；`SliderPreference(thick = true)` 与 `ThemeSelectPreference` 已按真机实测落地。
 2. ~~`SecTipLinkView`~~ 已实现为 `TipLinkPreference`；`SecSubHeaderPreference`（分组内小标题）仍待做。
 3. 开关的拖动交互与涟漪（`sesl_switch_recoil_background_*` 已提取到解包目录）。
 4. 三列/图标动作按钮与 `SecBottomBarButton`（底部固定操作条）。
 5. 横向单选（`SecHorizontalRadioPreference`）与分段按钮（`settingslib_preference_segmentedbutton`）。
-6. QS 磁贴（独立模块）：`qs_tile_*` 已够起一个 `OneUIXTile`。
+6. ~~QS 磁贴~~ 已决定不做（SystemUI 才用得到，见 device-measurements.md 的说明）。

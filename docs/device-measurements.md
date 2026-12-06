@@ -51,7 +51,7 @@
 
 ## 快捷设置面板（One UI Home / SystemUI）
 
-此前 `OneUIXTile` 按 `qs_tile_height` 80dp 竖排方块做，**与真机不符**：真机是药丸形。
+QS 面板由 SystemUI 绘制，第三方 App 用不到，库内不提供对应组件；以下数据仅作测量记录。
 
 | 项 | 实测 dp |
 | --- | --- |
