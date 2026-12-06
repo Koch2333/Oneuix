@@ -235,6 +235,10 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
                 )
             }
             item {
+                var segment by rememberSaveable { mutableStateOf(0) }
+                SegmentedButtonPreference(options = listOf("跟随系统", "浅色", "深色"), selectedIndex = segment, onSelect = { segment = it })
+            }
+            item {
                 TipLinkPreference(text = "了解更多", onClick = onOpenDetail)
             }
             item {

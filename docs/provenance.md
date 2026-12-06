@@ -108,3 +108,13 @@
 | 焦点块三类、多卡片六型、列表分组四型 | 同上 | 仅有类型描述，数值在图片中，**未取得** |
 
 `TipLinkPreference` 的 14sp 与强调色来自 `TextAppearance.Footer.Title.SettingsLib`（[R]），48dp 触控高度为 [D]。
+
+## 6. 待 One UI 8.0 真机复核的 [D] 项
+
+| 组件 | 待测内容 |
+| --- | --- |
+| `SegmentedButtonPreference` | 分段间距、选中/未选中配色、是否为整体胶囊而非独立按钮 |
+| `SubHeaderPreference` | 上下内边距（现为 12/4dp）、字号与颜色 |
+| `OneUIXTile` | 圆角、图标尺寸、开启态配色、图标与文字间距（现为 6dp） |
+| `OneUIXBottomBar` | 外边距、按钮高度、是否带渐变遮罩 |
+| 三列 `ActionButtonsPreference` | 三列时的列间距与文字换行 |

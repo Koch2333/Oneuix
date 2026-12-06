@@ -30,6 +30,13 @@ fun ActionButtonsPreference(
     primary: ActionButton,
     modifier: Modifier = Modifier,
     secondary: ActionButton? = null,
+) = ActionButtonsPreference(listOfNotNull(primary, secondary), modifier)
+
+/** 1~3 列动作按钮行，列等宽（SecActionButtonsPreference 的三列形态，间距沿用双列取值）。 */
+@Composable
+fun ActionButtonsPreference(
+    buttons: List<ActionButton>,
+    modifier: Modifier = Modifier,
 ) {
     val dimensions = OneUIXTheme.dimensions
     Row(
@@ -43,10 +50,7 @@ fun ActionButtonsPreference(
             ),
         horizontalArrangement = Arrangement.spacedBy(dimensions.actionButtonsSpacing),
     ) {
-        ActionButtonSurface(primary, Modifier.weight(1f))
-        if (secondary != null) {
-            ActionButtonSurface(secondary, Modifier.weight(1f))
-        }
+        buttons.forEach { ActionButtonSurface(it, Modifier.weight(1f)) }
     }
 }
 
