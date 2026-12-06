@@ -66,7 +66,12 @@ fun OneUIXSwitch(
     val dimensions = OneUIXTheme.dimensions
     val colors = OneUIXTheme.colors
     val extras = OneUIXTheme.extras
-    val progress by animateFloatAsState(targetValue = if (checked) 1f else 0f, label = "switch")
+    val progress by animateFloatAsState(
+        targetValue = if (checked) 1f else 0f,
+        // 真机录屏（15fps）：滑块与轨道变色约 3 帧完成，约 200ms
+        animationSpec = androidx.compose.animation.core.tween(200),
+        label = "switch",
+    )
     val interaction = if (onCheckedChange != null) {
         modifier.toggleable(
             value = checked,
@@ -97,6 +102,14 @@ fun OneUIXSwitch(
             color = Color(0xFFFCFCFF),
             radius = thumbRadius,
             center = Offset(centerX, trackHeight / 2f),
+        )
+        // 真机实测：滑块有 2dp 描边，开启态为主色、关闭态为灰色（sesl_switch_thumb_on 的 stroke）
+        val stroke = dimensions.switchThumbStroke.toPx()
+        drawCircle(
+            color = lerp(extras.switchThumbOffStroke, activeColor, progress),
+            radius = thumbRadius - stroke / 2f,
+            center = Offset(centerX, trackHeight / 2f),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke),
         )
     }
 }
