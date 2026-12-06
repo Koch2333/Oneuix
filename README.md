@@ -4,14 +4,14 @@
 
 独立社区项目，与 Samsung 无隶属关系。不包含 Samsung 字体、图标或其他专有素材，也不声称像素级复刻任何特定 One UI 版本。
 尺寸与颜色基线来自对 **One UI 8 / Android 16 系统应用**（`com.android.settings` 16、`com.android.systemui` 16）的静态解包，
-见 [docs/apk-baseline.md](docs/apk-baseline.md)、[docs/design-tokens.md](docs/design-tokens.md)、[docs/component-catalog.md](docs/component-catalog.md)。
+见 [docs/apk-baseline.md](docs/apk-baseline.md)、[docs/design-tokens.md](docs/design-tokens.md)、[docs/component-catalog.md](docs/component-catalog.md)，逐项取值出处登记在 [docs/provenance.md](docs/provenance.md)。
 
 ## 模块
 
 | 模块 | 职责 |
 | --- | --- |
-| `oneuix` | 主题 token（颜色/尺寸/字号/附加语义色）、Material 3 互操作、按钮、卡片、开关、大标题页面 |
-| `oneuix-preference` | 设置分组、分组标题、普通设置项、开关设置项、滑杆设置项、页面开关条、分割线 |
+| `oneuix` | 主题 token（颜色/尺寸/字号/附加语义色）、Material 3 互操作、按钮、卡片、35dp 开关、自绘折叠顶栏与页面骨架 |
+| `oneuix-preference` | 设置分组、分组标题、普通/开关/滑杆/单选设置项、页面开关条、提示卡、说明段、双动作按钮行、分割线 |
 | `sample` | 可交互 Android 示例，支持深浅色切换 |
 
 参考 miuix 的“基础 UI / 设置组件 / 示例”分层，当前不引入其依赖，也未复制其实现。设计依据与参考版本见 [docs/architecture.md](docs/architecture.md)。
@@ -92,7 +92,11 @@ fun Settings() {
 - 分组标题：13sp 半粗，起点 12dp，上 13dp / 下 5dp，颜色 `#848487`（浅）/ `#99999E`（深）；该实测色对页面底色约 3.3:1，
   需要 WCAG AA 时改传 `OneUIXTheme.colors.onSurfaceVariant`。
 - 分割线：1dp，左右各内缩 10dp。
-- 圆角：分组 26dp、面板 20dp、按钮 18dp、页面开关条 28dp。
+- 顶栏：收起 64dp、展开 179dp、顶部内边距 8dp、标题内缩 28dp，大标题 34sp 折起到 22sp，副标题 15sp。
+- 开关：轨道 35×20dp、圆角 10dp，滑块 20dp 圆 + 2dp 描边，打开时轨道与描边取主色。
+- 圆角：分组卡片 28dp、面板/对话框 26dp、按钮 18dp、页面开关条 28dp、提示卡 28dp、动作按钮 26dp。
+- 提示卡与说明段：卡片内边距 20/20/20/8dp、图标 24dp、标题 20sp、正文 14sp；说明段行高 58.5dp、文本上 16dp / 下 8dp。
+- 单选与动作按钮：单选 32dp 画布（18dp 圈 + 10dp 内点）；动作按钮 52dp 高、26dp 圆角、灰调底 `#E4E4E7`/`#2D2D30`、文字 17sp。
 - 字号：列表主文 17sp、说明与分组标题 13sp、按钮 15sp、大标题 34sp。
 - 主色保留 `#0065CB`（实测 SESL 强调色是 `#387AFF`，白字对比度不足 4.5:1）。
 - 页面底色/分组表面保留 `#F2F2F2`/`#FFFFFF`：实测的 `#FCFCFF`/`#FAFAFF` 之间没有可见层次，无法承载分组卡片模型。
@@ -102,9 +106,10 @@ fun Settings() {
 
 ## 当前边界
 
-- Material 3 是明确的实现基础；开关仍是 Material3 形态（52dp），One UI 实测轨道宽度为 35dp。
+- Material 3 仍提供容器、点击与 Insets 基础；开关、单选、滑杆轨道、顶栏为自绘实现。
+- 大标题展开区留白，尚未放搜索入口；开关不支持拖动切换与涟漪反馈。
 - 滑杆只实现静态几何（3dp 轨道、13dp 滑块），按下时轨道展开到 13dp 的效果未实现。
-- `OneUIXScaffold` 仍使用 `LargeTopAppBar` 默认几何，尚未落实 64dp 顶栏 / 8dp 顶部内边距 / 34sp→22sp 折起。
+- 提示卡的关闭图标、单选行的详情入口都是自绘占位图形（不引入图标库）；提示卡内按钮排版由调用方决定，默认走主色文字按钮。
 - 大标题通过嵌套滚动收起；内容必须使用 `LazyColumn` 或 `verticalScroll` 并应用传入的内边距。
 - 已提供语义颜色对比度与尺寸规格单元测试；尚未提供仪器测试、截图回归和真机无障碍验证。
 - 编译/目标 SDK 暂定 35；解包样本是 API 36，新平台行为未在设备上验证。

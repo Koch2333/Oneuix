@@ -9,6 +9,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -28,9 +29,9 @@ fun lightColors(): ColorScheme = lightColorScheme(
     onPrimary = Color.White,
     primaryContainer = Color(0xFFDCEBFF),
     onPrimaryContainer = Color(0xFF003366),
-    background = Color(0xFFF2F2F2),
+    background = Color(0xFFF1F1F3),
     onBackground = Color(0xFF010102),
-    surface = Color.White,
+    surface = Color(0xFFFCFCFF),
     onSurface = Color(0xFF010102),
     surfaceVariant = Color(0xFFF1F1F3),
     onSurfaceVariant = Color(0xFF636368),
@@ -62,27 +63,69 @@ data class OneUIXExtraColors(
     val sectionHeader: Color,
     val switchTrackOff: Color,
     val switchThumbOffStroke: Color,
+    /** sesl_control_normal_color（单选圈） */
+    val radioRing: Color,
+    /** sesl_progress_control_color_activated（条形进度、三点蓝点） */
+    val progressColor: Color,
+    /** sesl_loading_progress_color1（四点环里的绿色头点） */
+    val progressDotHead: Color,
+    /** sesl_progress_control_color_normal */
+    val progressTrack: Color,
     val sliderInactiveTrack: Color,
     val sliderActiveTrack: Color,
     val ripple: Color,
+    /** sesl_btn_background_color_* + sec_widget_default_round_button_text_color */
+    val tonalButtonBackground: Color,
+    val tonalButtonContent: Color,
+    /** banner_background_attention_* 与 banner_accent_attention_* */
+    val bannerBackgroundLow: Color,
+    val bannerBackgroundMedium: Color,
+    val bannerBackgroundHigh: Color,
+    val bannerAccentLow: Color,
+    val bannerAccentMedium: Color,
+    val bannerAccentHigh: Color,
 )
 
 fun lightExtraColors(primary: Color = Color(0xFF0065CB)): OneUIXExtraColors = OneUIXExtraColors(
     sectionHeader = Color(0xFF848487),
     switchTrackOff = Color(0xFF99999E),
     switchThumbOffStroke = Color(0xFF8C8C8C),
+    radioRing = Color(0xCC99999E),
+    progressColor = Color(0xFF387AFF),
+    progressDotHead = Color(0xFF23C492),
+    progressTrack = Color(0x73C9C9CC),
     sliderInactiveTrack = Color(0x73C9C9CC),
     sliderActiveTrack = primary,
     ripple = Color(0x1A000000),
+    tonalButtonBackground = Color(0xFFE4E4E7),
+    tonalButtonContent = Color(0xFF010102),
+    bannerBackgroundLow = Color(0xFFCFEBC0),
+    bannerBackgroundMedium = Color(0xFFF0E3A8),
+    bannerBackgroundHigh = Color(0xFFFFDAD5),
+    bannerAccentLow = Color(0xFF1D7233),
+    bannerAccentMedium = Color(0xFF895900),
+    bannerAccentHigh = Color(0xFFBB3322),
 )
 
 fun darkExtraColors(primary: Color = Color(0xFF81B9FF)): OneUIXExtraColors = OneUIXExtraColors(
     sectionHeader = Color(0xFF99999E),
     switchTrackOff = Color(0xFF636368),
     switchThumbOffStroke = Color(0xFF8F8F8F),
+    radioRing = Color(0xCC8F8F8F),
+    progressColor = Color(0xFF387AFF),
+    progressDotHead = Color(0xFF23C492),
+    progressTrack = Color(0x73C9C9CC),
     sliderInactiveTrack = Color(0x66C9C9CC),
     sliderActiveTrack = primary,
     ripple = Color(0x33FFFFFF),
+    tonalButtonBackground = Color(0xFF2D2D30),
+    tonalButtonContent = Color(0xFFFAFAFA),
+    bannerBackgroundLow = Color(0xFF2B3328),
+    bannerBackgroundMedium = Color(0xFF333121),
+    bannerBackgroundHigh = Color(0xFF3B2D2C),
+    bannerAccentLow = Color(0xFF81C995),
+    bannerAccentMedium = Color(0xFFFDD663),
+    bannerAccentHigh = Color(0xFFF28B82),
 )
 
 /**
@@ -90,26 +133,32 @@ fun darkExtraColors(primary: Color = Color(0xFF81B9FF)): OneUIXExtraColors = One
  */
 @Immutable
 data class OneUIXDimensions(
-    val pagePadding: Dp = 24.dp,
-    val groupSpacing: Dp = 24.dp,
+    // Screenshot-calibrated outer card margin; not a universal Samsung grid rule.
+    val pagePadding: Dp = 10.dp,
+    // Samsung One UI Grid system: info and interactive components keep >= 24dp left/right
+    // margins against curved edges/corners. For edge-hugging content (full-bleed images,
+    // floating controls), not the 10dp card margin above.
+    val minSafeSideMargin: Dp = 24.dp,
+    val groupSpacing: Dp = 20.dp,
     // sesl_list_preferred_item_height_small
     val rowMinHeight: Dp = 56.dp,
     // sesl_list_item_padding_horizontal
-    val rowPaddingStart: Dp = 12.dp,
+    val rowPaddingStart: Dp = 18.dp,
     // sesl_list_item_padding_end
-    val rowPaddingEnd: Dp = 2.dp,
+    val rowPaddingEnd: Dp = 18.dp,
     // sesl_preference_item_padding_vertical
     val rowPaddingVertical: Dp = 14.dp,
     // sesl_preference_item_icon_size
-    val iconSize: Dp = 36.dp,
+    val iconSize: Dp = 28.dp,
     // sesl_preference 布局里的 icon_frame minWidth 56dip
-    val iconFrameMinWidth: Dp = 56.dp,
+    val iconFrameMinWidth: Dp = 44.dp,
     // sesl_list_image_end_padding
     val iconEndPadding: Dp = 9.dp,
     // sesl_list_widget_start_padding
-    val widgetPaddingStart: Dp = 6.dp,
+    val widgetPaddingStart: Dp = 4.dp,
     // sesl_list_widget_end_padding
-    val widgetPaddingEnd: Dp = 14.dp,
+    val widgetPaddingEnd: Dp = 4.dp,
+    // 行内元素间距复用 sesl_list_item_padding_horizontal
     val contentSpacing: Dp = 12.dp,
     // sesl_list_subheader_padding_top
     val sectionHeaderPaddingTop: Dp = 13.dp,
@@ -118,12 +167,13 @@ data class OneUIXDimensions(
     // sesl_list_subheader_min_height
     val sectionHeaderMinHeight: Dp = 20.dp,
     // sesl_list_divider_inset
-    val dividerInset: Dp = 10.dp,
+    val dividerInset: Dp = 16.dp,
     // sesl_list_divider_height
-    val dividerThickness: Dp = 1.dp,
-    // sesl_rounded_corner_radius
-    val groupCornerRadius: Dp = 26.dp,
-    val cardCornerRadius: Dp = 20.dp,
+    val dividerThickness: Dp = 0.5.dp,
+    // homepage_preference_corner_radius（设置页分组卡片）
+    val groupCornerRadius: Dp = 28.dp,
+    // sesl_rounded_corner_radius（面板/对话框）
+    val cardCornerRadius: Dp = 26.dp,
     // sesl_button_corner_radius
     val buttonCornerRadius: Dp = 18.dp,
     val buttonMinHeight: Dp = 48.dp,
@@ -147,6 +197,65 @@ data class OneUIXDimensions(
     val sliderPaddingHorizontal: Dp = 16.dp,
     // sesl_preference_seekbar_value_width
     val sliderValueWidth: Dp = 36.dp,
+    // preference_widget_seekbar_settings.xml 的 SeekBar 高度
+    val sliderTouchHeight: Dp = 48.dp,
+    // sec_widget_round_button_bg_radius / sec_widget_round_button_min_height
+    val roundButtonCornerRadius: Dp = 26.dp,
+    val roundButtonMinHeight: Dp = 52.dp,
+    // sec_widget_round_button_padding_start_end
+    val roundButtonPaddingHorizontal: Dp = 16.dp,
+    // sec_two_action_buttons：上 16dp、下 24dp、列间 16dp
+    val actionButtonsPaddingTop: Dp = 16.dp,
+    val actionButtonsPaddingBottom: Dp = 24.dp,
+    val actionButtonsSpacing: Dp = 16.dp,
+    // settingslib_card_background 圆角 28dp + Banner.Preference.SettingsLib 内边距
+    val bannerCornerRadius: Dp = 28.dp,
+    val bannerPaddingHorizontal: Dp = 20.dp,
+    val bannerPaddingTop: Dp = 20.dp,
+    val bannerPaddingBottom: Dp = 8.dp,
+    val bannerIconSize: Dp = 24.dp,
+    // preference_footer.xml：行高 58.5dp、文本上 16dp / 下 8dp
+    val footerMinHeight: Dp = 58.5.dp,
+    val footerTextPaddingTop: Dp = 16.dp,
+    val footerTextPaddingBottom: Dp = 8.dp,
+    // sec_widget_list_with_checkbox_size
+    val radioSize: Dp = 32.dp,
+    // sesl_progress_bar_height / sesl_progress_bar_min_height
+    val progressBarHeight: Dp = 4.dp,
+    val progressBarMinHeight: Dp = 21.dp,
+    // sec_widget_preference_vertical_divider_*（行内控件前的竖分隔）
+    val controlDividerWidth: Dp = 1.dp,
+    val controlDividerHeight: Dp = 22.dp,
+    val controlDividerPadding: Dp = 9.dp,
+    // sesl_switch_width / sesl_switch_track_off.xml 的 size 与圆角
+    val switchWidth: Dp = 35.dp,
+    val switchTrackHeight: Dp = 20.dp,
+    // sesl_switch_thumb_on.xml：20dip 圆 + 2dip 描边
+    val switchThumbSize: Dp = 16.dp,
+    val switchThumbStroke: Dp = 2.dp,
+    // sesl_action_bar_default_height / settingslib_toolbar_layout_height
+    val appBarCollapsedHeight: Dp = 64.dp,
+    val appBarExpandedHeight: Dp = 179.dp,
+    // sesl_action_bar_top_padding / sesl_action_bar_content_inset
+    val appBarTopPadding: Dp = 8.dp,
+    val appBarTitleStartInset: Dp = 28.dp,
+    // CollapsingToolbarTitle.Expanded / .Collapsed
+    val appBarExpandedTitleSize: TextUnit = 36.sp,
+    val appBarCollapsedTitleSize: TextUnit = 20.sp,
+    // sesl_appbar_extended_subtitle_text_size
+    val appBarSubtitleSize: TextUnit = 15.sp,
+    // expanded_title_margin_start/end（M3 CollapsingToolbarLayout 覆盖值）
+    val appBarTitleMarginHorizontal: Dp = 24.dp,
+    // expanded_title_margin_bottom = 32dp；收起态 20sp 标题在 64dp 栏内垂直居中 => (64-24)/2 = 20dp
+    val appBarExpandedTitleBottomMargin: Dp = 32.dp,
+    val appBarCollapsedTitleBottomMargin: Dp = 20.dp,
+    // settingslib_scrim_visible_height_trigger
+    val appBarScrimHeightTrigger: Dp = 137.dp,
+    // ic_homepage_search 与 avatar_margin_end
+    val appBarSearchActionSize: Dp = 24.dp,
+    val appBarSearchActionMarginEnd: Dp = 24.dp,
+    // search_bar_margin
+    val appBarSearchActionBottomMargin: Dp = 16.dp,
 )
 
 private val LocalDimensions = staticCompositionLocalOf { OneUIXDimensions() }
@@ -164,7 +273,8 @@ object OneUIXTheme {
 private val DefaultTypography = Typography(
     displaySmall = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 34.sp, lineHeight = 41.sp, fontWeight = FontWeight.Bold),
     headlineMedium = TextStyle(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold),
-    titleLarge = TextStyle(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
+    titleLarge = TextStyle(fontSize = 21.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
+    // sesl_dialog_title_text_size / sesl_list_primary_text_size = 17sp
     titleMedium = TextStyle(fontSize = 17.sp, lineHeight = 25.sp, fontWeight = FontWeight.Medium),
     bodyLarge = TextStyle(fontSize = 17.sp, lineHeight = 24.sp),
     bodyMedium = TextStyle(fontSize = 13.sp, lineHeight = 18.sp),

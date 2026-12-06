@@ -41,6 +41,14 @@ class ThemeTest {
         assertTrue("dark section header ratio drifted: $darkRatio", darkRatio >= 4.5f)
     }
 
+    /** 动作按钮：灰调底 + 深/浅文字（sesl_btn_background_color_* / sec_widget_default_round_button_text_color）。 */
+    @Test fun tonalButtonPairsMeetAa() {
+        listOf(lightExtraColors(), darkExtraColors()).forEach { extras ->
+            val ratio = contrast(extras.tonalButtonContent, extras.tonalButtonBackground)
+            assertTrue("tonal button contrast must meet WCAG AA: $ratio", ratio >= 4.5f)
+        }
+    }
+
     /** 实测色值锁定：改动必须同步 docs/design-tokens.md。 */
     @Test fun measuredColorsAreStable() {
         val light = lightColors()

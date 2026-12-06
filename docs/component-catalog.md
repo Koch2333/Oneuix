@@ -12,9 +12,9 @@
 | --- | --- | --- | --- |
 | `OneUIXTheme` / `lightColors` / `darkColors` / `OneUIXDimensions` / `OneUIXExtraColors` / `Typography` | `oneuix` | `sesl_*` 颜色与尺寸、`sesl_list_primary_text_size` | 本轮对齐实测 |
 | `OneUIXButton` | `oneuix` | `sesl_button_corner_radius`(18dp)、`sesl_button_text_size`(15sp) | 圆角已改；按压态未做 |
-| `OneUIXCard` | `oneuix` | `sesl_rounded_corner_radius`(26dp) | 分组 26dp、面板 20dp（设计值） |
-| `OneUIXSwitch` | `oneuix` | `sesl_switch_track_off_color`、`sesl_switch_thumb_off_stroke_color`、`sesl_switch_thumb_on_color` | 颜色已对齐；**尺寸仍是 Material3 Switch（52dp）**，实测为 35dp |
-| `OneUIXScaffold` | `oneuix` | `sesl_action_bar_default_height`(64dp)、`sesl_action_bar_top_padding`(8dp)、`sesl_appbar_extended_title_text_size`(34sp) | **未对齐**：仍用 `LargeTopAppBar` 默认几何 |
+| `OneUIXCard` | `oneuix` | `homepage_preference_corner_radius`(28dp)、`sesl_rounded_corner_radius`(26dp) | 分组 28dp、面板 26dp |
+| `OneUIXSwitch` | `oneuix` | `sesl_switch_track_off.xml`(35x20dp)、`sesl_switch_thumb_on.xml`(20dp + 2dp 描边)、`sesl_switch_*` 颜色 | **已自绘**：35dp 轨道、`?colorPrimary` 打开态 |
+| `OneUIXScaffold` + `OneUIXTopAppBar` | `oneuix` | `sesl_action_bar_default_height`(64dp)、`settingslib_toolbar_layout_height`(179dp)、`sesl_action_bar_top_padding`(8dp)、`sesl_action_bar_content_inset`(28dp) | **已实现**自绘折叠顶栏（34sp→22sp、副标题 15sp） |
 | `PreferenceGroup` | `oneuix-preference` | 26dp 圆角容器 + 平铺列表（取舍） | 保留卡片模型 |
 | `PreferenceHeader` | `oneuix-preference` | `sesl_list_subheader_*`（13sp / 13-5dp / 20dp / `#848487`） | **新增** |
 | `Preference` | `oneuix-preference` | `sesl_preference.xml`（56dp 行、12/2dp、图标槽 56dp） | 几何本轮对齐 |
@@ -22,6 +22,11 @@
 | `SliderPreference` | `oneuix-preference` | `preference_widget_seekbar_settings.xml` + `sesl_seekbar_*` + `sesl_preference_seekbar_value_width` | **新增**（按下 13dp 展开未实现） |
 | `SwitchBarPreference` | `oneuix-preference` | `settingslib_main_switch_bar.xml` + `settingslib_switch*` | **新增** |
 | `PreferenceDivider` | `oneuix-preference` | `sesl_list_divider_height`(1px) / `sesl_list_divider_inset`(10dp) | 内缩本轮对齐 |
+| `BannerPreference` | `oneuix-preference` | `settingslib_banner_message.xml` + `settingslib_card_background`(28dp) + `Banner.*.SettingsLib` | **新增** |
+| `FooterPreference` | `oneuix-preference` | `preference_footer.xml` + `sesl_list_preferred_item_height`(58.5dp) | **新增** |
+| `RadioPreference` | `oneuix-preference` | `preference_widget_radiobutton.xml`(32dp) + `sesl_btn_radio_to_on_*` | **新增** |
+| `ActionButtonsPreference` | `oneuix-preference` | `sec_two_action_buttons.xml` + `sec_widget_round_button_*` | **新增** |
+| `OneUIXRadioButton` | `oneuix` | `sesl_btn_radio_to_on_000/_026.xml`（18dp 圈 + 10dp 内点） | **新增** |
 
 ## B. 设置页待实现（按族归类）
 
@@ -32,9 +37,9 @@
 | 主开关条 | `SecMainSwitchBar` | `MainSwitchBar`、`MainSwitchPreference`、`ActionBarShadowController` | `settingslib_main_switch_bar`、`settingslib_expressive_main_switch_*` | P0（已完成基础版） |
 | 开关行 | `SecPrimarySwitchPreference`、`SecRestrictedSwitchPreference(+Screen)`、`SecDisabledAppearanceSwitchPreference(+Screen)` | `RestrictedSwitchPreference`（AOSP）、`AppSwitchPreference` | `sesl_preference_switch`、`preference_widget_primary_switch`、`settingslib_expressive_preference_switch` | P1 |
 | 普通/受限行 | `SecRestrictedPreference`、`SecDisabledAppearancePreference`、`SecUnclickablePreference`、`SecGearPreference` | `TwoTargetPreference`、`AppPreference`、`LayoutPreference` | `preference_two_target`、`preference_widget_gear` | P1 |
-| 单选组 | `SecRadioButtonPreference`、`SecRadioButtonGearPreference(+Controller/ControllersHandler)`、`SecHorizontalRadioPreference`、`SecHorizontalRadioViewContainer`、`RadioItemDataInfo` | `SelectorWithWidgetPreference`、`SettingsSpinnerPreference`、`SegmentedButtonPreference` | `preference_widget_radiobutton`、`preference_horizontal_radio*`、`settingslib_preference_segmentedbutton` | P1 |
-| 动作按钮 | `SecActionButtonsPreference`、`SecButtonPreference`、`SecRoundButtonView`、`SecBottomBarButton` | `ActionButtonsPreference`、`ButtonPreference`、`SectionButtonPreference`、`NumberButtonPreference` | `settingslib_action_buttons`、`settingslib_expressive_button_*` | P1 |
-| 说明与提示 | `SecSubHeaderPreference`、`SecTipLinkView`、`SecRelativeLinkView`、`SecClickableTextPreference`、`SecCopyableDescriptionPreference`、`SecClickableDescriptionPreference`、`SecTextSummaryPreference`、`SecMaxLinesDescriptionPreference`、`SecHelpAnimationLayoutPreference` | `FooterPreference`、`BannerMessagePreference(+Group)`、`IllustrationPreference`、`IntroPreference`、`TopIntroPreference`、`BulletPreference`、`CardPreference`、`StatusBannerPreference`、`ExpandablePreference`、`ZeroStatePreference`、`LinkableTextView`、`LinkTextView`、`LearnMoreSpan`、`CollapsableTextView` | `preference_footer`、`settingslib_banner_message*`、`settingslib_expressive_*` | P0（Footer/Banner 收益最高） |
+| 单选组 | `SecRadioButtonPreference`、`SecRadioButtonGearPreference(+Controller/ControllersHandler)`、`SecHorizontalRadioPreference`、`SecHorizontalRadioViewContainer`、`RadioItemDataInfo` | `SelectorWithWidgetPreference`、`SettingsSpinnerPreference`、`SegmentedButtonPreference` | `preference_widget_radiobutton`、`preference_horizontal_radio*`、`settingslib_preference_segmentedbutton` | P1（基础单选项**已实现**，gear 走 `onDetailClick` 插槽；横向单选/分段按钮待做） |
+| 动作按钮 | `SecActionButtonsPreference`、`SecButtonPreference`、`SecRoundButtonView`、`SecBottomBarButton` | `ActionButtonsPreference`、`ButtonPreference`、`SectionButtonPreference`、`NumberButtonPreference` | `settingslib_action_buttons`、`settingslib_expressive_button_*` | P1（双按钮行**已实现**；三列、图标按钮、底部条待做） |
+| 说明与提示 | `SecSubHeaderPreference`、`SecTipLinkView`、`SecRelativeLinkView`、`SecClickableTextPreference`、`SecCopyableDescriptionPreference`、`SecClickableDescriptionPreference`、`SecTextSummaryPreference`、`SecMaxLinesDescriptionPreference`、`SecHelpAnimationLayoutPreference` | `FooterPreference`、`BannerMessagePreference(+Group)`、`IllustrationPreference`、`IntroPreference`、`TopIntroPreference`、`BulletPreference`、`CardPreference`、`StatusBannerPreference`、`ExpandablePreference`、`ZeroStatePreference`、`LinkableTextView`、`LinkTextView`、`LearnMoreSpan`、`CollapsableTextView` | `preference_footer`、`settingslib_banner_message*`、`settingslib_expressive_*` | P0（Footer/Banner **已实现**） |
 | 数据展示 | `SecProgressPreference`、`SecurityDashboardStatusPreference` | `UsageProgressBarPreference`、`BarChartPreference`、`BarView` | `preference_usage_progress_bar`、`settingslib_*barchart*` | P2 |
 | 装饰/结构 | `SecDividerPreference`、`SecDividerItemDecorator`、`SecCustomDividerItemDecorator`、`SecFillBottomItemDecorator`、`SecInsetCategoryPreference`、`SecNoItemView`、`SecFlexibleSpacingLayout`、`SecWrapContentHeightViewPager`、`SecRecyclerViewPreference`、`SecIconResizer`、`HomepagePreferenceHelper`、`PlayPauseLottieAnimationView`、`SecAIKeyDropDownPreference` | `GroupSectionDividerMixin`、`SettingsPreferenceGroupAdapter`、`SettingsThemeHelper` | `preference_*divider*`、`settingslib_preference_category_no_title` | P2 |
 
@@ -58,9 +63,14 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 
 ## D. 下一批实现建议（按收益排序）
 
-1. `BannerMessagePreference` / `FooterPreference`：设置页最常见的说明块，布局（`settingslib_banner_message`、`preference_footer`）与颜色都能直接对上。
-2. 单选组：`SecRadioButtonPreference` + `SecRadioButtonGearPreference`（整行单选 + 右侧齿轮跳转），是 One UI 设置页第二高频结构。
-3. `ActionButtonsPreference`：一行两个 36dp 高、圆角 18dp 的按钮，`settingslib_action_buttons` 已给出结构。
-4. 顶栏几何：把 `OneUIXScaffold` 换成自绘 `TopAppBar`，落实 64dp / 8dp / 34sp→22sp。
-5. 开关自绘：35dp 轨道，贴合 `sesl_switch_*` 颜色与形态。
+已完成：`BannerPreference`、`FooterPreference`、`RadioPreference` + `OneUIXRadioButton`、`ActionButtonsPreference`、
+`OneUIXTopAppBar`（顶栏几何）、35dp 自绘 `OneUIXSwitch`。
+
+剩余：
+
+1. 大标题展开区的搜索入口：真实设置页在 179dp 头部里放搜索框，本库目前留白。
+2. ~~`SecTipLinkView`~~ 已实现为 `TipLinkPreference`；`SecSubHeaderPreference`（分组内小标题）仍待做。
+3. 开关的拖动交互与涟漪（`sesl_switch_recoil_background_*` 已提取到解包目录）。
+4. 三列/图标动作按钮与 `SecBottomBarButton`（底部固定操作条）。
+5. 横向单选（`SecHorizontalRadioPreference`）与分段按钮（`settingslib_preference_segmentedbutton`）。
 6. QS 磁贴（独立模块）：`qs_tile_*` 已够起一个 `OneUIXTile`。

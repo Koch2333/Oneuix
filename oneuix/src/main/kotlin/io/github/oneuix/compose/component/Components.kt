@@ -1,11 +1,22 @@
 package io.github.oneuix.compose.component
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.oneuix.compose.theme.OneUIXTheme
 
@@ -20,7 +31,10 @@ fun OneUIXButton(
     Button(
         onClick = onClick, modifier = modifier.heightIn(min = OneUIXTheme.dimensions.buttonMinHeight), enabled = enabled,
         shape = RoundedCornerShape(OneUIXTheme.dimensions.buttonCornerRadius),
-        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(
+            horizontal = OneUIXTheme.dimensions.roundButtonPaddingHorizontal,
+            vertical = 12.dp,
+        ),
         content = content,
     )
 }
@@ -38,7 +52,9 @@ fun OneUIXCard(
 
 /**
  * Pass null when a parent row owns the toggle semantics and interaction.
- * 颜色取自实测 sesl_switch_*（轨道/描边见 OneUIXTheme.extras）。
+ *
+ * 实测 sesl_switch_track_off.xml / sesl_switch_thumb_on.xml：轨道 35x20dp、圆角 10dp、
+ * 滑块 20dp 圆 + 2dp 描边；打开时轨道与描边都取 ?colorPrimary。
  */
 @Composable
 fun OneUIXSwitch(
@@ -47,20 +63,72 @@ fun OneUIXSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val dimensions = OneUIXTheme.dimensions
+    val colors = OneUIXTheme.colors
     val extras = OneUIXTheme.extras
-    Switch(
-        checked = checked, onCheckedChange = onCheckedChange,
-        modifier = modifier, enabled = enabled,
-        colors = SwitchDefaults.colors(
-            checkedTrackColor = OneUIXTheme.colors.primary,
-            checkedThumbColor = OneUIXTheme.colors.onPrimary,
-            uncheckedTrackColor = extras.switchTrackOff,
-            uncheckedThumbColor = OneUIXTheme.colors.surface,
-            uncheckedBorderColor = extras.switchThumbOffStroke,
-            disabledCheckedTrackColor = OneUIXTheme.colors.surfaceVariant,
-            disabledCheckedThumbColor = OneUIXTheme.colors.surface,
-            disabledUncheckedTrackColor = extras.switchTrackOff,
-            disabledUncheckedThumbColor = OneUIXTheme.colors.surface,
-        ),
-    )
+    val progress by animateFloatAsState(targetValue = if (checked) 1f else 0f, label = "switch")
+    val interaction = if (onCheckedChange != null) {
+        modifier.toggleable(
+            value = checked,
+            enabled = enabled,
+            role = Role.Switch,
+            onValueChange = onCheckedChange,
+        )
+    } else {
+        modifier
+    }
+    Canvas(
+        modifier = interaction
+            .size(width = dimensions.switchWidth, height = dimensions.switchTrackHeight)
+            .alpha(if (enabled) 1f else 0.38f),
+    ) {
+        val trackHeight = size.height
+        val activeColor = extras.progressColor
+        drawRoundRect(
+            color = lerp(extras.switchTrackOff, activeColor, progress),
+            cornerRadius = CornerRadius(trackHeight / 2f, trackHeight / 2f),
+            size = size,
+        )
+        val thumbRadius = dimensions.switchThumbSize.toPx() / 2f
+        val inset = (trackHeight - thumbRadius * 2f) / 2f
+        val visualProgress = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) 1f - progress else progress
+        val centerX = inset + thumbRadius + (size.width - 2f * (inset + thumbRadius)) * visualProgress
+        drawCircle(
+            color = Color(0xFFFCFCFF),
+            radius = thumbRadius,
+            center = Offset(centerX, trackHeight / 2f),
+        )
+    }
+}
+
+/**
+ * 实测 SESL 单选按钮（sesl_btn_radio_to_on_000 / _026）：32dp 画布、外圈半径 9dp
+ * （描边 1.5dp，colorControlNormal = #CC99999E）、选中后外圈转主色并加深到 2dp、内点半径 5dp。
+ */
+@Composable
+fun OneUIXRadioButton(
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val progress by animateFloatAsState(targetValue = if (selected) 1f else 0f, label = "radio")
+    val primary = OneUIXTheme.colors.primary
+    val ring = OneUIXTheme.extras.radioRing
+    Canvas(
+        modifier = modifier
+            .size(OneUIXTheme.dimensions.radioSize)
+            .alpha(if (enabled) 1f else 0.38f),
+    ) {
+        val center = Offset(size.width / 2f, size.height / 2f)
+        drawCircle(
+            color = lerp(ring, primary, progress),
+            radius = 9.dp.toPx(),
+            center = center,
+            style = Stroke(width = (1.5f + 0.5f * progress).dp.toPx()),
+        )
+        val dotRadius = 5.dp.toPx() * progress
+        if (dotRadius > 0f) {
+            drawCircle(color = primary, radius = dotRadius, center = center)
+        }
+    }
 }

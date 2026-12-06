@@ -2,7 +2,9 @@
 
 ## 参考来源
 
-### 1. 实测 APK（视觉基线的唯一数值来源）
+### 1. 截图、官方布局与 APK 资源
+
+当前视觉覆盖规格见 [screenshot-alignment.md](screenshot-alignment.md)。截图决定实际布局，官方文档决定结构与行为，APK 资源用于辅助，不再作为唯一数值来源。以下历史资源列表不是运行效果的证明。
 
 - 样本：One UI 8 / Android 16 系统应用 `com.android.settings` 16 (36)、`com.android.systemui` 16 (36)
 - 提取方式与统计见 [apk-baseline.md](apk-baseline.md)，token 表见 [design-tokens.md](design-tokens.md)，
@@ -43,15 +45,14 @@ sample → oneuix-preference → oneuix → Compose Foundation / Material 3
 - 蓝色：实测强调色 `#387AFF`（`sesl_blue_color_light`），白字对比度约 3.9:1 不达 AA；
   本库沿用 `#0065CB`（白字约 5.6:1），暗色 `#81B9FF`。
 - 字体：系统 SansSerif，不捆绑 SamsungOne。正文 17sp / 24sp 行高（实测 17sp，行高为推算），说明与分组标题 13sp / 18sp 行高。
-- 形状：分组 26dp（`sesl_rounded_corner_radius`），面板 20dp（设计值），按钮 18dp（`sesl_button_corner_radius`），
+- 形状：分组卡片 28dp（`homepage_preference_corner_radius`），面板/对话框 26dp（`sesl_rounded_corner_radius`），按钮 18dp（`sesl_button_corner_radius`），
   页面开关条 28dp（`settingslib_switch_bar_radius`）；不使用全局阴影或装饰渐变。
 - 页面开关条：最小高 72dp（`settingslib_min_switch_bar_height`）、左右 20dp、上下外边距 16dp、标题间距 24dp、
   背景取 `primaryContainer`（`settingslib_state_on/off_color`）。
 - 滑杆：轨道 3dp（`sesl_seekbar_track_height`）、滑块 13dp（半径 6.5dp）+2dp 描边、左右 16dp、数值区 36dp。
 - 按钮最小高 48dp（触控下限；对话框内实测为 36dp）。
 
-这套基线有意保留 One UI 的设置页语言，而非通用网页卡片或 MIUI 的材质效果。真实设置页是**平铺列表**，
-本库用分组卡片承载同样的信息结构，因此页面底色与标题对比度与原版存在可解释的差异。
+用户提供的首页和连接页均采用圆角分组，并非平铺列表。此前“真实设置页是平铺列表”的结论错误；现按截图实现窄外边距、卡片内边距和分组留白，覆盖旧版数值见 screenshot-alignment.md。
 
 ## API 原则
 

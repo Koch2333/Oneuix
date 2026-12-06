@@ -1,5 +1,6 @@
 package io.github.oneuix.preference
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
@@ -10,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -71,13 +73,16 @@ fun Preference(
     title: String,
     modifier: Modifier = Modifier,
     summary: String? = null,
+    summaryColor: Color? = null,
     enabled: Boolean = true,
     onClick: (() -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    PreferenceContent(
-        title = title, summary = summary, enabled = enabled, leading = leading, trailing = trailing,
+    PreferenceRow(
+        title = title, summary = summary, summaryColor = summaryColor,
+        enabled = enabled, leading = leading, trailing = trailing,
+        controlDivider = false,
         modifier = modifier.then(
             if (onClick != null) Modifier.clickable(enabled = enabled, onClick = onClick) else Modifier,
         ),
@@ -91,30 +96,34 @@ fun SwitchPreference(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     summary: String? = null,
+    summaryColor: Color? = null,
     enabled: Boolean = true,
 ) {
-    PreferenceContent(
-        title = title, summary = summary, enabled = enabled,
+    PreferenceRow(
+        title = title, summary = summary, summaryColor = summaryColor, enabled = enabled,
         modifier = modifier.toggleable(
             value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange,
         ),
         trailing = { OneUIXSwitch(checked = checked, onCheckedChange = null, enabled = enabled) },
+        controlDivider = true,
     )
 }
 
 /**
- * 设置项行结构对齐实测布局 sesl_preference(.xml)：
+ * 设置项行结构对齐实测布局 sesl_preference(.xml)（Preference / SwitchPreference / RadioPreference 共用）：
  * 行高 ≥ 56dp、起点 12dp、终点 2dp、图标槽 56dp（图标 36dp、槽尾 9dp）、
  * 文本上下各 14dp、尾部控件左侧 6dp / 右侧 14dp。
  */
 @Composable
-private fun PreferenceContent(
+internal fun PreferenceRow(
     title: String,
     summary: String?,
     enabled: Boolean,
     modifier: Modifier,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    summaryColor: Color? = null,
+    controlDivider: Boolean = false,
 ) {
     val dimensions = OneUIXTheme.dimensions
     Row(
@@ -136,8 +145,21 @@ private fun PreferenceContent(
         Column(modifier = Modifier.weight(1f).padding(vertical = dimensions.rowPaddingVertical)) {
             Text(title, style = OneUIXTheme.typography.bodyLarge, color = OneUIXTheme.colors.onSurface)
             if (summary != null) {
-                Text(summary, style = OneUIXTheme.typography.bodyMedium, color = OneUIXTheme.colors.onSurfaceVariant)
+                Text(
+                    summary,
+                    style = OneUIXTheme.typography.bodyMedium,
+                    color = summaryColor ?: OneUIXTheme.colors.onSurfaceVariant,
+                )
             }
+        }
+        if (trailing != null && controlDivider) {
+            Box(
+                modifier = Modifier
+                    .padding(horizontal = dimensions.controlDividerPadding)
+                    .width(dimensions.controlDividerWidth)
+                    .height(dimensions.controlDividerHeight)
+                    .background(OneUIXTheme.colors.outlineVariant),
+            )
         }
         if (trailing != null) {
             Box(
@@ -156,9 +178,13 @@ private fun PreferenceContent(
 fun PreferenceDivider(
     modifier: Modifier = Modifier,
     inset: Dp = OneUIXTheme.dimensions.dividerInset,
+    hasLeadingIcon: Boolean = false,
 ) {
     HorizontalDivider(
-        modifier = modifier.padding(horizontal = inset),
+        modifier = modifier.padding(
+            start = if (hasLeadingIcon) OneUIXTheme.dimensions.rowPaddingStart + OneUIXTheme.dimensions.iconFrameMinWidth else inset,
+            end = inset,
+        ),
         thickness = OneUIXTheme.dimensions.dividerThickness,
         color = OneUIXTheme.colors.outlineVariant,
     )

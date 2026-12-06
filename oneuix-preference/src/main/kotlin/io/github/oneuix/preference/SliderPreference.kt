@@ -51,7 +51,8 @@ fun SliderPreference(
         modifier = modifier
             .fillMaxWidth()
             .alpha(if (enabled) 1f else 0.38f)
-            .padding(start = dimensions.rowPaddingStart, end = dimensions.rowPaddingStart, top = 12.dp),
+            // preference_widget_seekbar_settings.xml: 内容 paddingTop 16dip
+            .padding(start = dimensions.rowPaddingStart, end = dimensions.rowPaddingStart, top = 16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -77,7 +78,7 @@ fun SliderPreference(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = dimensions.sliderPaddingHorizontal - dimensions.rowPaddingStart)
-                .height(48.dp),
+                .height(dimensions.sliderTouchHeight),
             enabled = enabled,
             valueRange = valueRange,
             steps = steps,

@@ -24,6 +24,10 @@
 | 开关轨道·关 | `sesl_switch_track_off_color(_dark)` | `#99999E` | `#636368` | `extras.switchTrackOff` | 采用 |
 | 开关滑块描边·关 | `sesl_switch_thumb_off_stroke_color(_dark)` | `#8C8C8C` | `#8F8F8F` | `extras.switchThumbOffStroke` | 采用 |
 | 滑杆未激活轨道 | `sesl_seekbar_control_color_default(_dark)` | `#73C9C9CC` | `#66C9C9CC` | `extras.sliderInactiveTrack` | 采用 |
+| 圆角按钮底/文字 | `sesl_btn_background_color_*` / `sec_widget_default_round_button_text_color` | `#E4E4E7` / `#010102` | `#2D2D30` / `#FAFAFA` | `extras.tonalButtonBackground/Content` | 采用 |
+| 提示卡背景 | `banner_background_attention_*` | `#FFDAD5` / `#F0E3A8` / `#CFEBC0`（高/中/低） | `#3B2D2C` / `#333121` / `#2B3328` | `extras.bannerBackground*` | 采用（normal 用 surface） |
+| 提示卡强调 | `banner_accent_attention_*` | `#BB3322` / `#895900` / `#1D7233` | `#F28B82` / `#FDD663` / `#81C995` | `extras.bannerAccent*` | 已提取，卡片内按钮仍走主色 |
+| 单选圈 | `sesl_control_normal_color_light` | `#CC99999E` | `#CC8F8F8F`（深色未实测，取近似） | `extras.radioRing` | 采用 |
 | 涟漪 | `sesl_ripple_color_light/dark` | `#1A000000` | `#33FFFFFF` | `extras.ripple` | 已提取，涟漪仍走 Material |
 | 灰阶 | `sesl_gray_L1…L10` / `D1…D10` | `#FCFCFF #F6F6F8 #F1F1F3 #EEEEF0 #E9E9EC …` | `#010102 #101013 #17171A #2D2D30 #3A3A3D …` | — | 参考 |
 
@@ -54,14 +58,20 @@
 | 尾部控件内边距 | 6dp / 14dp | `sesl_list_widget_start_padding` / `…_end_padding` | |
 | 分组标题 | 13sp、上 13dp、下 5dp、最小高 20dp | `sesl_list_subheader_*` | |
 | 分割线 | 1px、左右内缩 10dp | `sesl_list_divider_height` / `…_inset` | 代码用 1dp |
-| 分组/面板圆角 | 26dp | `sesl_rounded_corner_radius` | 对话框同样 26dp |
+| 分组卡片圆角 | 28dp | `homepage_preference_corner_radius` | 设置页卡片 |
+| 面板/对话框圆角 | 26dp | `sesl_rounded_corner_radius` | |
 | 按钮 | 圆角 18dp、文字 15sp、最小高 36dp（对话框内） | `sesl_button_corner_radius` / `sesl_button_text_size` / `sesl_dialog_button_min_height` | 页面按钮仍取 48dp 触控下限 |
-| 顶栏 | 默认高 64dp、顶部内边距 8dp、含内边距 72dp、标题内缩 28dp | `sesl_action_bar_*` | Material3 `LargeTopAppBar` 未对齐 |
+| 顶栏 | 收起 64dp、展开 179dp、顶部内边距 8dp、标题内缩 28dp | `sesl_action_bar_default_height`、`sesl_action_bar_top_padding`、`sesl_action_bar_content_inset`、`settingslib_toolbar_layout_height` | 已落到 `OneUIXTopAppBar`（34sp→22sp 折起） |
 | 大标题 | 34sp，带副标题 30sp，副标题 15sp，内边距 24dp | `sesl_appbar_extended_*` | 折起后应回到 22sp（未实现） |
 | 对话框 | 标题 17sp、正文 14sp、按钮 18sp、内边距 24dp | `sesl_dialog_*` | |
 | 页面开关条 | 最小高 72dp、圆角 28dp、左右 20dp、上下外边距 16dp、标题间距 24dp | `settingslib_min_switch_bar_height` / `settingslib_switch_bar_radius` / … | 背景 = `primaryContainer`（`settingslib_state_on/off_color`） |
 | 滑杆 | 轨道 3dp（按下 13dp）、滑块半径 6.5dp、描边 2dp、涟漪 16dp、左右内边距 16dp、数值区 36dp | `sesl_seekbar_*` / `sesl_preference_seekbar_value_width` | 按下展开未实现 |
-| 开关宽度 | 35dp | `sesl_switch_width` | 当前仍用 Material3 Switch（52dp） |
+| 动作按钮行 | 上 16dp / 下 24dp / 列间 16dp、两列等分 | `sec_widget_two_button_padding_top/bottom`、`sec_two_action_buttons` 的 Space | |
+| 圆角按钮 | 最小高 52dp、圆角 26dp、左右 16dp、文字 17sp | `sec_widget_round_button_*`、`body_contained_button_text_size` | Samsung 侧为灰调按钮，不是主色填充 |
+| 单选 | 32dp 画布、外圈半径 9dp（描边 1.5dp）、选中内点半径 5dp、选中描边 2dp | `preference_widget_radiobutton.xml`、`sec_widget_list_with_checkbox_size`、`sesl_btn_radio_to_on_000/_026.xml` | |
+| 提示卡 | 圆角 28dp、内边距 20/20/20/8dp、上下外边距 8dp、图标 24dp、标题 20sp、正文 14sp | `settingslib_card_background`、`Banner.Preference/Title/Summary.SettingsLib` | |
+| 说明段 | 行高 58.5dp、文本上 16dp / 下 8dp、图标槽 56dp + 尾 12dp | `preference_footer.xml`、`sesl_list_preferred_item_height` | |
+| 开关 | 轨道 35x20dp、圆角 10dp；滑块 20dp 圆 + 2dp 描边；打开时轨道与描边取 `?colorPrimary` | `sesl_switch_width`、`sesl_switch_track_off.xml`、`sesl_switch_thumb_on.xml` | 已自绘（`OneUIXSwitch`） |
 | QS 磁贴 | 高 80dp、横向间距 8dp、内边距 12dp、文字 14sp、触控 50dp | `qs_tile_*` | 已入表，未实现 |
 | 通知行 | 最小高 106dp（`_before_s`）、货架 60dp | `notification_min_height_*` / `sec_notification_shelf_height` | 已入表，未实现 |
 | 亮度条 | 高 146dp | `brightness_bar_height` | 已入表，未实现 |
