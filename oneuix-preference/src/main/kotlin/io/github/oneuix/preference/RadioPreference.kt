@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.oneuix.compose.component.OneUIXRadioButton
+import io.github.oneuix.compose.component.oneUIXSelectable
 import io.github.oneuix.compose.theme.OneUIXTheme
 
 /**
@@ -38,7 +39,7 @@ fun RadioPreference(
         summary = summary,
         summaryColor = summaryColor,
         enabled = enabled,
-        modifier = modifier.selectable(
+        modifier = modifier.oneUIXSelectable(
             selected = selected,
             enabled = enabled,
             role = Role.RadioButton,
@@ -56,7 +57,7 @@ fun RadioPreference(
                 }
             }
         },
-        controlDivider = true,
+        controlDivider = onDetailClick != null,
     )
 }
 

@@ -18,6 +18,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.oneuix.compose.component.OneUIXCard
 import io.github.oneuix.compose.component.OneUIXSwitch
+import io.github.oneuix.compose.component.oneUIXClickable
+import io.github.oneuix.compose.component.oneUIXToggleable
 import io.github.oneuix.compose.theme.OneUIXTheme
 
 @Composable
@@ -84,7 +86,7 @@ fun Preference(
         enabled = enabled, leading = leading, trailing = trailing,
         controlDivider = false,
         modifier = modifier.then(
-            if (onClick != null) Modifier.clickable(enabled = enabled, onClick = onClick) else Modifier,
+            if (onClick != null) Modifier.oneUIXClickable(enabled = enabled, onClick = onClick) else Modifier,
         ),
     )
 }
@@ -98,15 +100,30 @@ fun SwitchPreference(
     summary: String? = null,
     summaryColor: Color? = null,
     enabled: Boolean = true,
+    onDetailClick: (() -> Unit)? = null,
 ) {
-    PreferenceRow(
-        title = title, summary = summary, summaryColor = summaryColor, enabled = enabled,
-        modifier = modifier.toggleable(
-            value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange,
-        ),
-        trailing = { OneUIXSwitch(checked = checked, onCheckedChange = null, enabled = enabled) },
-        controlDivider = true,
-    )
+    // 竖线只在行本身能进入二级页时出现（点行进二级页、点开关才切换）；普通开关行整行切换、没有竖线。
+    if (onDetailClick == null) {
+        PreferenceRow(
+            title = title, summary = summary, summaryColor = summaryColor, enabled = enabled,
+            modifier = modifier.oneUIXToggleable(
+                value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange,
+            ),
+            trailing = { OneUIXSwitch(checked = checked, onCheckedChange = null, enabled = enabled) },
+            controlDivider = false,
+        )
+    } else {
+        PreferenceRow(
+            title = title, summary = summary, summaryColor = summaryColor, enabled = enabled,
+            modifier = modifier.oneUIXClickable(enabled = enabled, onClick = onDetailClick),
+            trailing = {
+                Box(Modifier.padding(horizontal = 6.dp, vertical = 12.dp)) {
+                    OneUIXSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
+                }
+            },
+            controlDivider = true,
+        )
+    }
 }
 
 /**

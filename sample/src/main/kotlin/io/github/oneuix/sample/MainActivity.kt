@@ -45,11 +45,19 @@ class MainActivity : ComponentActivity() {
                     targetState = screen,
                     transitionSpec = {
                         val forward = targetState != "home"
-                        val dir = if (forward) 1 else -1
-                        (androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(320, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it * dir / 4 } +
-                            androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(320))) togetherWith
-                            (androidx.compose.animation.slideOutHorizontally(androidx.compose.animation.core.tween(320, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { -it * dir / 4 } +
-                                androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(200)))
+                        // 真机录屏：新页整页从右滑入（约 400ms），旧页向左小幅视差并变暗；返回时反向。
+                        // 曲线为 [D] 估值。
+                        val spec = androidx.compose.animation.core.tween<androidx.compose.ui.unit.IntOffset>(400, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 0.25f, 0f, 1f))
+                        val fadeSpec = androidx.compose.animation.core.tween<Float>(400)
+                        if (forward) {
+                            (androidx.compose.animation.slideInHorizontally(spec) { it } togetherWith
+                                (androidx.compose.animation.slideOutHorizontally(spec) { -it / 4 } + androidx.compose.animation.fadeOut(fadeSpec, targetAlpha = 0.6f)))
+                                .apply { targetContentZIndex = 1f }
+                        } else {
+                            ((androidx.compose.animation.slideInHorizontally(spec) { -it / 4 } + androidx.compose.animation.fadeIn(fadeSpec, initialAlpha = 0.6f)) togetherWith
+                                androidx.compose.animation.slideOutHorizontally(spec) { it })
+                                .apply { targetContentZIndex = -1f }
+                        }
                     },
                     label = "screen",
                 ) { current ->
@@ -304,12 +312,14 @@ private fun DetailScreen(onBack: () -> Unit) {
                         "Wi-Fi", wifi, { wifi = it },
                         summary = "OneUIX-Demo",
                         summaryColor = OneUIXTheme.colors.primary,
+                        onDetailClick = {},
                     )
                     PreferenceDivider()
                     SwitchPreference(
                         "蓝牙", bluetooth, { bluetooth = it },
                         summary = "已连接的设备",
                         summaryColor = OneUIXTheme.colors.primary,
+                        onDetailClick = {},
                     )
                     PreferenceDivider()
                     SwitchPreference("NFC 和非接触式支付", nfc, { nfc = it })

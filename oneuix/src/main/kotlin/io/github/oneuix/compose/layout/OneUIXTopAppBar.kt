@@ -85,7 +85,21 @@ fun rememberOneUIXTopAppBarNestedScrollConnection(
     val density = LocalDensity.current
     return remember(state, density) {
         object : NestedScrollConnection {
+            // 向上滑：先折叠大标题，再滚列表。
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                if (available.y >= 0f) return Offset.Zero
+                val rangePx = with(density) { (state.expandedHeight - state.collapsedHeight).toPx() }
+                if (rangePx <= 0f) return Offset.Zero
+                val old = state.collapseFraction
+                val target = (old - available.y / rangePx).coerceIn(0f, 1f)
+                if (target == old) return Offset.Zero
+                state.fraction = target
+                return Offset(0f, -(target - old) * rangePx)
+            }
+
+            // 向下拉：列表先滚，滚到顶后手指继续拉才展开大标题；惯性滑动到顶不展开。
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                if (available.y <= 0f || source != NestedScrollSource.UserInput) return Offset.Zero
                 val rangePx = with(density) { (state.expandedHeight - state.collapsedHeight).toPx() }
                 if (rangePx <= 0f) return Offset.Zero
                 val old = state.collapseFraction

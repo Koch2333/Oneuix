@@ -9,6 +9,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.oneuix.compose.component.oneUIXClickable
 import io.github.oneuix.compose.theme.OneUIXTheme
 
 /**
@@ -30,7 +31,7 @@ fun TipLinkPreference(
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
             .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
+            .oneUIXClickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 48.dp)
             .padding(horizontal = dimensions.rowPaddingStart, vertical = dimensions.footerTextPaddingBottom),
     )
