@@ -20,7 +20,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
 import io.github.oneuix.preference.PreferenceGroup
 
 /** 示例里用到的简笔图标（不引入图标库）。 */
-enum class GlyphKind { Home, Palette, Text, Settings, Back, Search, More }
+enum class GlyphKind { Home, Palette, Text, Settings, Back, Search, More, Info }
 
 @Composable
 fun Glyph(kind: GlyphKind, modifier: Modifier = Modifier) {
@@ -58,6 +58,11 @@ fun Glyph(kind: GlyphKind, modifier: Modifier = Modifier) {
                 drawLine(color, Offset(s * 0.64f, s * 0.64f), Offset(s * 0.86f, s * 0.86f), w, StrokeCap.Round)
             }
             GlyphKind.More -> repeat(3) { i -> drawCircle(color, s * 0.07f, Offset(s / 2, s * (0.25f + 0.25f * i))) }
+            GlyphKind.Info -> {
+                drawCircle(color, s * 0.38f, Offset(s / 2, s / 2), style = stroke)
+                drawCircle(color, s * 0.055f, Offset(s / 2, s * 0.32f))
+                drawLine(color, Offset(s / 2, s * 0.46f), Offset(s / 2, s * 0.7f), w, StrokeCap.Round)
+            }
         }
     }
 }

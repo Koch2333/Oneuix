@@ -55,8 +55,10 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
     // 转场、预测性返回、各层页面状态保存都由 OneuixPageHost 处理
     OneuixPageHost(backStack = stack.split("/"), onBack = { pop() }) { route ->
         when (route) {
-            "main" -> MainShell(tab = tab, onTabChange = { tab = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) })
+            "main" -> MainShell(tab = tab, onTabChange = { tab = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) }, onAbout = { push("about") })
             "search" -> SearchPage(onBack = { pop() }, open = { push(it.name) })
+            "about" -> AboutPage(onBack = { pop() }, onLicenses = { push("licenses") })
+            "licenses" -> LicensesPage(onBack = { pop() })
             else -> DemoPage(demo = Demo.valueOf(route), onBack = { pop() }, onSearch = { push("search") })
         }
     }
@@ -69,6 +71,7 @@ private fun MainShell(
     mode: ThemeMode,
     onModeChange: (ThemeMode) -> Unit,
     open: (Demo) -> Unit,
+    onAbout: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().background(OneuixTheme.colors.background)) {
         Box(
@@ -84,7 +87,7 @@ private fun MainShell(
                         0 -> HomePage(open = open)
                         1 -> ColorPage()
                         2 -> TextStylePage()
-                        else -> SettingsPage(mode = mode, onModeChange = onModeChange)
+                        else -> SettingsPage(mode = mode, onModeChange = onModeChange, onAbout = onAbout)
                     }
                 }
             }

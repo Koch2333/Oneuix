@@ -131,3 +131,5 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 | WindowDropdownPreference / WindowSpinnerPreference | `ListPreference` | One UI 的“窗口式”选择即对话框单选 |
 | BreadcrumbBar | — | 解包的 One UI 资源中没有对应控件 |
 | CaptionButton（Close / Maximize / Minimize） | — | 桌面窗口标题栏按钮，手机上没有 |
+| —（miuix 无） | `OneuixAboutPage`、`OneuixAboutLink` | One UI 应用的"关于"页：版本、更新状态、底部链接按钮 |
+| —（miuix 无） | `OpenSourceLicensesPage` | 开源许可列表 + 许可文本对话框 |

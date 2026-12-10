@@ -104,7 +104,7 @@ private fun StyleRow(label: String, style: TextStyle) {
 }
 
 @Composable
-fun SettingsPage(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
+fun SettingsPage(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit, onAbout: () -> Unit) {
     TabPage(title = "设置") {
         section("外观") {
             ThemeSelectPreference(
@@ -122,7 +122,7 @@ fun SettingsPage(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
             )
         }
         section("关于") {
-            Preference("Oneuix", summary = "Jetpack Compose 的 One UI 风格组件库")
+            Preference("关于 Oneuix 示例", summary = "版本、更新与开源许可", onClick = onAbout)
             PreferenceDivider()
             Preference("参考", summary = "Samsung One UI 设计文档 · compose-miuix-ui/miuix")
         }

@@ -188,6 +188,14 @@ public final class io/github/oneuix/compose/component/TooltipKt {
 	public static final fun OneuixTooltipBox (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class io/github/oneuix/compose/layout/ComposableSingletons$OneuixAboutPageKt {
+	public static final field INSTANCE Lio/github/oneuix/compose/layout/ComposableSingletons$OneuixAboutPageKt;
+	public fun <init> ()V
+	public final fun getLambda$1272303904$oneuix_release ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1282536999$oneuix_release ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$1794649148$oneuix_release ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class io/github/oneuix/compose/layout/ComposableSingletons$OneuixScaffoldKt {
 	public static final field INSTANCE Lio/github/oneuix/compose/layout/ComposableSingletons$OneuixScaffoldKt;
 	public fun <init> ()V
@@ -198,6 +206,11 @@ public final class io/github/oneuix/compose/layout/ComposableSingletons$OneuixTo
 	public static final field INSTANCE Lio/github/oneuix/compose/layout/ComposableSingletons$OneuixTopAppBarKt;
 	public fun <init> ()V
 	public final fun getLambda$-1213428405$oneuix_release ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class io/github/oneuix/compose/layout/OneuixAboutPageKt {
+	public static final fun OneuixAboutLink (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun OneuixAboutPage (Ljava/lang/String;Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Lio/github/oneuix/compose/layout/OneuixUpdateState;Ljava/lang/String;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class io/github/oneuix/compose/layout/OneuixPageHostKt {
@@ -234,6 +247,70 @@ public final class io/github/oneuix/compose/layout/OneuixTransitions {
 	public static synthetic fun backward$default (Lio/github/oneuix/compose/layout/OneuixTransitions;ZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
 	public final fun forward (Z)Landroidx/compose/animation/ContentTransform;
 	public static synthetic fun forward$default (Lio/github/oneuix/compose/layout/OneuixTransitions;ZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
+}
+
+public abstract interface class io/github/oneuix/compose/layout/OneuixUpdateState {
+}
+
+public final class io/github/oneuix/compose/layout/OneuixUpdateState$Available : io/github/oneuix/compose/layout/OneuixUpdateState {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Lio/github/oneuix/compose/layout/OneuixUpdateState$Available;
+	public static synthetic fun copy$default (Lio/github/oneuix/compose/layout/OneuixUpdateState$Available;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lio/github/oneuix/compose/layout/OneuixUpdateState$Available;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getButtonText ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getOnUpdate ()Lkotlin/jvm/functions/Function0;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/oneuix/compose/layout/OneuixUpdateState$Checking : io/github/oneuix/compose/layout/OneuixUpdateState {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/oneuix/compose/layout/OneuixUpdateState$Checking;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/oneuix/compose/layout/OneuixUpdateState$Failed : io/github/oneuix/compose/layout/OneuixUpdateState {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlin/jvm/functions/Function0;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)Lio/github/oneuix/compose/layout/OneuixUpdateState$Failed;
+	public static synthetic fun copy$default (Lio/github/oneuix/compose/layout/OneuixUpdateState$Failed;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)Lio/github/oneuix/compose/layout/OneuixUpdateState$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getOnRetry ()Lkotlin/jvm/functions/Function0;
+	public final fun getRetryText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/oneuix/compose/layout/OneuixUpdateState$Latest : io/github/oneuix/compose/layout/OneuixUpdateState {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/oneuix/compose/layout/OneuixUpdateState$Latest;
+	public static synthetic fun copy$default (Lio/github/oneuix/compose/layout/OneuixUpdateState$Latest;Ljava/lang/String;ILjava/lang/Object;)Lio/github/oneuix/compose/layout/OneuixUpdateState$Latest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/oneuix/compose/layout/OneuixUpdateState$None : io/github/oneuix/compose/layout/OneuixUpdateState {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/oneuix/compose/layout/OneuixUpdateState$None;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class io/github/oneuix/compose/theme/OneuixDimensions {

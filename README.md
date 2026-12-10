@@ -28,7 +28,7 @@
 
 | 分类 | 组件 |
 | --- | --- |
-| 页面 | `OneuixTheme`、`OneuixScaffold`、`OneuixPageHost`（返回栈转场 + 预测性返回）、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixBottomBar`、`OneuixTabRow` |
+| 页面 | `OneuixTheme`、`OneuixScaffold`、`OneuixPageHost`（返回栈转场 + 预测性返回）、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixBottomBar`、`OneuixTabRow`、`OneuixAboutPage` + `OneuixAboutLink`（"关于应用"页，带检查更新状态） |
 | 基础 | `OneuixButton`、`OneuixIconButton`、`OneuixCard`、`OneuixBadge`、`OneuixTooltipBox` |
 | 选择 | `OneuixSwitch`（可拖动）、`OneuixCheckbox`、`OneuixRadioButton`、`OneuixSlider`、`OneuixNumberPicker`、`OneuixColorPicker` |
 | 输入 | `OneuixTextField`、`OneuixSearchField`（带清除键）、`OneuixSearchBar`（工具栏搜索模式） |
@@ -40,7 +40,7 @@
 
 `PreferenceGroup`、`PreferenceHeader`、`SubHeaderPreference`、`PreferenceDivider`、`Preference`、`SwitchPreference`、`SwitchBarPreference`、
 `CheckboxPreference`、`RadioPreference`、`DropdownPreference`、`SpinnerPreference`（选项带图标与说明）、`ListPreference`（对话框单选）、`SliderPreference`、`SegmentedButtonPreference`、`ThemeSelectPreference`、
-`ActionButtonsPreference`、`BannerPreference`、`TipLinkPreference`、`FooterPreference`。
+`ActionButtonsPreference`、`BannerPreference`、`TipLinkPreference`、`FooterPreference`，以及整页的 `OpenSourceLicensesPage`（开源许可列表 + 许可文本对话框，`OpenSourceLibrary.apache2 / mit` 生成常见声明）。
 
 动效时长与曲线集中在 `OneuixMotion`（页面切换 450ms、按压 100ms / 回弹 350ms、对话框、弹出菜单、提示等），取自解包的 SESL `anim` / `interpolator` 资源。
 设计依据见 [docs/architecture.md](docs/architecture.md)。
