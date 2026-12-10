@@ -20,7 +20,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.oneuix.compose.component.OneUIXButton
+import io.github.oneuix.compose.component.OneUIXSnackbarHost
 import io.github.oneuix.compose.component.OneUIXCircularProgressIndicator
 import io.github.oneuix.compose.component.OneUIXLinearProgressIndicator
 import io.github.oneuix.compose.layout.OneUIXScaffold
@@ -137,6 +139,8 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
     var timeout by rememberSaveable { mutableStateOf("30") }
     var bannerVisible by rememberSaveable { mutableStateOf(true) }
 
+    val snackbar = io.github.oneuix.compose.component.rememberOneUIXSnackbarState()
+    Box(Modifier.fillMaxSize()) {
     OneUIXScaffold(
         title = "组件展示",
         collapsedByDefault = true,
@@ -360,6 +364,37 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
                 }
             }
             item {
+                PreferenceGroup(title = "滚轮、面板与提示条") {
+                    var hour by rememberSaveable { mutableStateOf(7) }
+                    var minute by rememberSaveable { mutableStateOf(30) }
+                    var sheet by remember { mutableStateOf(false) }
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        io.github.oneuix.compose.component.OneUIXNumberPicker(hour, 0..23, { hour = it }, wrap = true)
+                        Text(":", fontSize = 32.sp, color = OneUIXTheme.colors.onSurface)
+                        io.github.oneuix.compose.component.OneUIXNumberPicker(minute, 0..59, { minute = it }, wrap = true)
+                    }
+                    PreferenceDivider()
+                    Preference("闹钟时间", summary = "%02d:%02d".format(hour, minute), summaryColor = OneUIXTheme.colors.primary)
+                    PreferenceDivider()
+                    Preference("打开底部面板", summary = "可下拉关闭", onClick = { sheet = true })
+                    PreferenceDivider()
+                    Preference("显示提示条", summary = "Snackbar · 带操作按钮", onClick = {
+                        snackbar.show("已删除 1 个项目", "撤销") {}
+                    })
+                    if (sheet) {
+                        io.github.oneuix.compose.component.OneUIXBottomSheet(onDismissRequest = { sheet = false }, title = "共享") {
+                            Preference("复制链接", onClick = { sheet = false })
+                            Preference("快速共享", onClick = { sheet = false })
+                            Preference("附近设备", onClick = { sheet = false })
+                        }
+                    }
+                }
+            }
+            item {
                 TipLinkPreference(text = "了解更多", onClick = onOpenDetail)
             }
             item {
@@ -369,6 +404,8 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
             }
         }
     }
+    OneUIXSnackbarHost(snackbar)
+    }
 }
 
 @Composable
@@ -377,6 +414,8 @@ private fun DetailScreen(onBack: () -> Unit) {
     var bluetooth by rememberSaveable { mutableStateOf(true) }
     var nfc by rememberSaveable { mutableStateOf(false) }
     var airplane by rememberSaveable { mutableStateOf(false) }
+    var refreshing by remember { mutableStateOf(false) }
+    LaunchedEffect(refreshing) { if (refreshing) { kotlinx.coroutines.delay(1500); refreshing = false } }
 
     OneUIXScaffold(
         title = "连接",
@@ -384,8 +423,10 @@ private fun DetailScreen(onBack: () -> Unit) {
         navigationIcon = { BackButton(onBack) },
         actions = { SearchGlyph() },
     ) { insets ->
+        // 下拉刷新演示：松手后 1.5s 结束
+        io.github.oneuix.compose.component.OneUIXPullToRefresh(refreshing, { refreshing = true }, Modifier.padding(insets)) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(insets),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = OneUIXTheme.dimensions.pagePadding, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(OneUIXTheme.dimensions.groupSpacing),
         ) {
@@ -440,6 +481,7 @@ private fun DetailScreen(onBack: () -> Unit) {
                     }
                 }
             }
+        }
         }
     }
 }

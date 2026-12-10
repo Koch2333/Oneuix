@@ -144,3 +144,7 @@
 | 徽标 | `sesl_badge_*`、`sesl_tab_badge_*` | #E65B17；圆点 6dp；数字高 17dp、11sp |
 | 输入框 | `sesl_textfield_*_alpha.9.png`（xxhdpi 逐像素读取）、`sesl_edit_text_*` | 下划线 未聚焦 1dp / 聚焦 2dp；文字 17sp |
 | 搜索框 | `sesl_textfield_search_*`、`sesl_search_plate_*` | 高 44dp、圆角 22dp、#0D000000 / #2BFAFAFF |
+| 提示条 | `Widget.Design.Snackbar`、`sem_snackbar_frame_mtrl`、`sesl_design_snackbar_*` | #E647474A、圆角 22dp；文字 16sp 白；操作 18sp #598FFF；距底 55dp；fade 模式 |
+| 底部面板 | `design_bottom_sheet_slide_in/out`、`bottom_sheet_slide_duration` | 自下 20% 位移 + 淡入，150ms fast_out_linear_in |
+| 滚轮 | `sesl_number_picker_*`、`sesl_time_picker_spinner_text_size` | 宽 90dp、行高 56dp、文字 28sp、选中行 #0D000000 |
+| 下拉刷新 | `sesl_swipe_refresh_background_*` | 圆形底板 #FAFAFF / #252528（直径与下移距离为 [D]） |

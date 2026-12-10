@@ -76,5 +76,6 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 7. ~~对话框~~ 已按 `sesl_dialog_*` 与 `sesl_dialog_enter/exit` 实现（`OneUIXDialog`，支持 1–3 个按钮与红色破坏性按钮）。
 8. 按压态统一为 SeslRecoil：平的高亮 + 回弹缩放，见 `Press.kt` 与 `OneUIXMotion`。
 9. 对齐 miuix 已有组件：`OneUIXCheckbox` + `CheckboxPreference`、`OneUIXBadge`、`OneUIXTabRow`、`OneUIXBottomNavigation`、`OneUIXPopupMenu` + `DropdownPreference`、`OneUIXTextField`、`OneUIXSearchField`、`OneUIXTooltipBox`、`OneUIXTransitions`（页面切换）。
-10. miuix 有、本库仍未做：BottomSheet、NumberPicker、Snackbar、PullToRefresh、ColorPicker、FAB、NavigationRail、Glass 系列（毛玻璃是 HyperOS 风格，不属 One UI）。
+10. 第二批对齐 miuix：`OneUIXSnackbarHost`（sem_snackbar_frame_mtrl）、`OneUIXBottomSheet`（design_bottom_sheet_slide_*）、`OneUIXNumberPicker`（sesl_number_picker_*）、`OneUIXPullToRefresh`（sesl_swipe_refresh_background_*）。
+11. miuix 有、本库刻意不做：ColorPicker / ColorPalette（One UI 系统设置里没有通用取色器）、FAB 与 NavigationRail（One UI 不用）、Glass 系列（毛玻璃是 HyperOS 风格）、BreadcrumbBar（One UI 用 SubHeader 代替）。
 6. ~~QS 磁贴~~ 已决定不做（SystemUI 才用得到，见 device-measurements.md 的说明）。
