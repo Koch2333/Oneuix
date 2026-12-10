@@ -7,7 +7,7 @@ import androidx.compose.animation.core.LinearEasing
 /**
  * One UI 8 动效曲线与时长，全部取自 Settings 16 解包的 res/anim、res/interpolator、res/animator、values/integers。
  */
-object OneUIXMotion {
+object OneuixMotion {
     /** sesl_recoil_pressed：0,0,1,1 */
     val RecoilPress: Easing = LinearEasing
     /** sesl_recoil_released / sesl_elastic_50_menu_popup / interpolator_022_025_0_1 */

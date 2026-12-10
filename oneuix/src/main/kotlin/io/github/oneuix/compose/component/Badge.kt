@@ -12,7 +12,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * One UI 徽标（sesl_tab_badge_* / sesl_bottom_navigation_*_badge_* / sesl_badge_background_color #E65B17）：
@@ -20,11 +20,11 @@ import io.github.oneuix.compose.theme.OneUIXTheme
  * - 否则：高 17dp、最小宽 17dp 的胶囊，文字 11sp 白色（One UI 惯用"N"表示新内容）
  */
 @Composable
-fun OneUIXBadge(
+fun OneuixBadge(
     modifier: Modifier = Modifier,
     text: String? = null,
 ) {
-    val color = OneUIXTheme.extras.badge
+    val color = OneuixTheme.extras.badge
     if (text == null) {
         Box(modifier.size(6.dp).background(color, CircleShape))
     } else {
@@ -47,6 +47,6 @@ fun OneUIXBadge(
 
 /** 数字徽标：超过 99 显示 "99+"。 */
 @Composable
-fun OneUIXBadge(count: Int, modifier: Modifier = Modifier) {
-    OneUIXBadge(modifier = modifier, text = if (count > 99) "99+" else count.toString())
+fun OneuixBadge(count: Int, modifier: Modifier = Modifier) {
+    OneuixBadge(modifier = modifier, text = if (count > 99) "99+" else count.toString())
 }

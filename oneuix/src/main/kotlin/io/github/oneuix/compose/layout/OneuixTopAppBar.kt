@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 折叠顶栏状态。0 = 完全展开（大标题），1 = 完全收起（普通顶栏）。
@@ -28,7 +28,7 @@ import io.github.oneuix.compose.theme.OneUIXTheme
  * （`m3_comp_top_app_bar_small_container_height` / `sesl_action_bar_default_height`）。
  */
 @Stable
-class OneUIXTopAppBarState(
+class OneuixTopAppBarState(
     val collapsedHeight: Dp,
     val expandedHeight: Dp,
 ) {
@@ -64,25 +64,25 @@ class OneUIXTopAppBarState(
 }
 
 @Composable
-fun rememberOneUIXTopAppBarState(
-    collapsedHeight: Dp = OneUIXTheme.dimensions.appBarCollapsedHeight,
-    expandedHeight: Dp = OneUIXTheme.dimensions.appBarExpandedHeight,
+fun rememberOneuixTopAppBarState(
+    collapsedHeight: Dp = OneuixTheme.dimensions.appBarCollapsedHeight,
+    expandedHeight: Dp = OneuixTheme.dimensions.appBarExpandedHeight,
     /** 二级页默认收起（小标题），到顶后继续下拉才展开大标题。 */
     collapsedByDefault: Boolean = false,
-): OneUIXTopAppBarState = rememberSaveable(
+): OneuixTopAppBarState = rememberSaveable(
     collapsedHeight, expandedHeight,
     saver = Saver(
         save = { it.collapseFraction },
-        restore = { fraction -> OneUIXTopAppBarState(collapsedHeight, expandedHeight).also { it.fraction = fraction } },
+        restore = { fraction -> OneuixTopAppBarState(collapsedHeight, expandedHeight).also { it.fraction = fraction } },
     ),
 ) {
-    OneUIXTopAppBarState(collapsedHeight, expandedHeight).also { if (collapsedByDefault) it.fraction = 1f }
+    OneuixTopAppBarState(collapsedHeight, expandedHeight).also { if (collapsedByDefault) it.fraction = 1f }
 }
 
 /** 只消费改变折叠进度所需的位移，其余还给列表。 */
 @Composable
-fun rememberOneUIXTopAppBarNestedScrollConnection(
-    state: OneUIXTopAppBarState,
+fun rememberOneuixTopAppBarNestedScrollConnection(
+    state: OneuixTopAppBarState,
 ): NestedScrollConnection {
     val density = LocalDensity.current
     return remember(state, density) {
@@ -130,19 +130,19 @@ fun rememberOneUIXTopAppBarNestedScrollConnection(
  * [headerAction]（首页搜索入口）放在工具栏行的末端。
  */
 @Composable
-fun OneUIXTopAppBar(
+fun OneuixTopAppBar(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    state: OneUIXTopAppBarState = rememberOneUIXTopAppBarState(),
+    state: OneuixTopAppBarState = rememberOneuixTopAppBarState(),
     titleAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
     compact: Boolean = false,
     navigationIcon: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
     headerAction: (@Composable () -> Unit)? = null,
 ) {
-    val dimensions = OneUIXTheme.dimensions
-    val colors = OneUIXTheme.colors
+    val dimensions = OneuixTheme.dimensions
+    val colors = OneuixTheme.colors
     val centered = titleAlignment == Alignment.CenterHorizontally
     val fraction = if (compact) 1f else state.collapseFraction
 

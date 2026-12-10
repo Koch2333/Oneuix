@@ -1,6 +1,6 @@
 # APK 提取基线（One UI 8 / Android 16）
 
-本文件记录 OneUIX 视觉基线的**实测来源**：两份 Samsung 系统应用的解包结果、统计口径和局限。
+本文件记录 Oneuix 视觉基线的**实测来源**：两份 Samsung 系统应用的解包结果、统计口径和局限。
 Token 数值见 [design-tokens.md](design-tokens.md)，组件清单见 [component-catalog.md](component-catalog.md)。
 
 ## 样本
@@ -68,7 +68,7 @@ python emit_docs_data.py                          # 解析 @color 引用并输�
 4. **`glance_*` 前缀的 552 个布局与 One UI 视觉无关**：它们是 `androidx.glance`（Compose 写应用小组件）的
    内部布局与 `androidx.glance.oneui` 扩展，属于实现细节，不作为设计依据。
 5. **设置页是平铺列表，不是卡片列表**：`preference_background` 解析为 `?android:colorBackground`，
-   行内没有卡片容器，分组靠 13sp 分组标题 + 1dp 内缩分割线表达。OneUIX 仍保留分组卡片模型（见 design-tokens.md 的偏离说明）。
+   行内没有卡片容器，分组靠 13sp 分组标题 + 1dp 内缩分割线表达。Oneuix 仍保留分组卡片模型（见 design-tokens.md 的偏离说明）。
 
 ## 局限
 

@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.abs
 
@@ -24,7 +24,7 @@ import kotlin.math.abs
  * 显示 3 行、上下行随距离淡出缩小，滑动结束吸附到整行。淡出幅度为 [D]。
  */
 @Composable
-fun OneUIXNumberPicker(
+fun OneuixNumberPicker(
     value: Int,
     range: IntRange,
     onValueChange: (Int) -> Unit,
@@ -81,7 +81,7 @@ fun OneUIXNumberPicker(
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(label(v), fontSize = 28.sp, color = OneUIXTheme.colors.onSurface)
+                    Text(label(v), fontSize = 28.sp, color = OneuixTheme.colors.onSurface)
                 }
             }
         }
@@ -89,4 +89,4 @@ fun OneUIXNumberPicker(
 }
 
 @Composable
-private fun isDark(): Boolean = OneUIXTheme.colors.background.let { it.red + it.green + it.blue < 1.5f }
+private fun isDark(): Boolean = OneuixTheme.colors.background.let { it.red + it.green + it.blue < 1.5f }

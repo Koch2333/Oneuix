@@ -15,8 +15,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
-import io.github.oneuix.compose.theme.OneUIXMotion
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixMotion
+import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.flow.collectLatest
 
 /*
@@ -30,21 +30,21 @@ import kotlinx.coroutines.flow.collectLatest
  */
 
 /** 按压时的缩放幅度。 */
-enum class OneUIXRecoil(internal val scale: Float) {
+enum class OneuixRecoil(internal val scale: Float) {
     None(1f),
-    List(OneUIXMotion.RecoilScaleList),
-    Button(OneUIXMotion.RecoilScaleButton),
+    List(OneuixMotion.RecoilScaleList),
+    Button(OneuixMotion.RecoilScaleButton),
 }
 
 internal fun Modifier.pressOverlay(
     source: MutableInteractionSource,
     onTop: Boolean = false,
-    recoil: OneUIXRecoil = OneUIXRecoil.None,
+    recoil: OneuixRecoil = OneuixRecoil.None,
 ): Modifier = composed {
     val progress = remember { Animatable(0f) }
     LaunchedEffect(source) {
-        val press = tween<Float>(OneUIXMotion.RecoilPressMillis, easing = OneUIXMotion.RecoilPress)
-        val release = tween<Float>(OneUIXMotion.RecoilReleaseMillis, easing = OneUIXMotion.Elastic50)
+        val press = tween<Float>(OneuixMotion.RecoilPressMillis, easing = OneuixMotion.RecoilPress)
+        val release = tween<Float>(OneuixMotion.RecoilReleaseMillis, easing = OneuixMotion.Elastic50)
         source.interactions.collectLatest { interaction ->
             when (interaction) {
                 is PressInteraction.Press -> progress.animateTo(1f, press)
@@ -55,8 +55,8 @@ internal fun Modifier.pressOverlay(
             }
         }
     }
-    val color = OneUIXTheme.extras.ripple
-    val scaled = if (recoil == OneUIXRecoil.None) this else graphicsLayer {
+    val color = OneuixTheme.extras.ripple
+    val scaled = if (recoil == OneuixRecoil.None) this else graphicsLayer {
         val s = 1f - (1f - recoil.scale) * progress.value
         scaleX = s
         scaleY = s
@@ -68,32 +68,32 @@ internal fun Modifier.pressOverlay(
     }
 }
 
-fun Modifier.oneUIXClickable(
+fun Modifier.oneuixClickable(
     enabled: Boolean = true,
     role: Role? = null,
-    recoil: OneUIXRecoil = OneUIXRecoil.List,
+    recoil: OneuixRecoil = OneuixRecoil.List,
     onClick: () -> Unit,
 ): Modifier = composed {
     val source = remember { MutableInteractionSource() }
     pressOverlay(source, recoil = recoil).clickable(interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
 }
 
-fun Modifier.oneUIXToggleable(
+fun Modifier.oneuixToggleable(
     value: Boolean,
     enabled: Boolean = true,
     role: Role? = null,
-    recoil: OneUIXRecoil = OneUIXRecoil.List,
+    recoil: OneuixRecoil = OneuixRecoil.List,
     onValueChange: (Boolean) -> Unit,
 ): Modifier = composed {
     val source = remember { MutableInteractionSource() }
     pressOverlay(source, recoil = recoil).toggleable(value = value, interactionSource = source, indication = null, enabled = enabled, role = role, onValueChange = onValueChange)
 }
 
-fun Modifier.oneUIXSelectable(
+fun Modifier.oneuixSelectable(
     selected: Boolean,
     enabled: Boolean = true,
     role: Role? = null,
-    recoil: OneUIXRecoil = OneUIXRecoil.List,
+    recoil: OneuixRecoil = OneuixRecoil.List,
     onClick: () -> Unit,
 ): Modifier = composed {
     val source = remember { MutableInteractionSource() }

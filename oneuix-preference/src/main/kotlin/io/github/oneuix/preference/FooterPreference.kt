@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 说明段，对应 SettingsLib 的 FooterPreference / `preference_footer.xml`。
@@ -20,7 +20,7 @@ fun FooterPreference(
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
 ) {
-    val dimensions = OneUIXTheme.dimensions
+    val dimensions = OneuixTheme.dimensions
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -38,8 +38,8 @@ fun FooterPreference(
         }
         Text(
             text = text,
-            style = OneUIXTheme.typography.bodyMedium,
-            color = OneUIXTheme.colors.onSurfaceVariant,
+            style = OneuixTheme.typography.bodyMedium,
+            color = OneuixTheme.colors.onSurfaceVariant,
             modifier = Modifier.padding(
                 top = dimensions.footerTextPaddingTop,
                 bottom = dimensions.footerTextPaddingBottom,

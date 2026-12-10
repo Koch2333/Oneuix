@@ -1,7 +1,7 @@
 package io.github.oneuix.compose.theme
 
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.component.OneUIXProgressSize
+import io.github.oneuix.compose.component.OneuixProgressSize
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -10,7 +10,7 @@ import org.junit.Test
  * 截图校准覆盖项见 docs/screenshot-alignment.md；资源默认值不等于最终运行布局。
  */
 class MetricTest {
-    private val dimensions = OneUIXDimensions()
+    private val dimensions = OneuixDimensions()
 
     @Test fun preferenceRowMetrics() {
         assertEquals(56.dp, dimensions.rowMinHeight)          // sesl_list_preferred_item_height_small
@@ -98,10 +98,10 @@ class MetricTest {
     @Test fun progressMetrics() {
         assertEquals(4.dp, dimensions.progressBarHeight)     // sesl_progress_bar_height
         assertEquals(21.dp, dimensions.progressBarMinHeight) // sesl_progress_bar_min_height
-        assertEquals(24.dp, OneUIXProgressSize.Small.diameter)      // sesl_progress_circle_size
-        assertEquals(3.5.dp, OneUIXProgressSize.Small.strokeWidth)  // sesl_progress_circle_thickness
-        assertEquals(16.dp, OneUIXProgressSize.SmallTitle.diameter) // sesl_progress_bar_size_small_title
-        assertEquals(60.dp, OneUIXProgressSize.Large.diameter)      // sesl_progress_bar_size_large
-        assertEquals(75.dp, OneUIXProgressSize.XLarge.diameter)     // sesl_progress_bar_size_xlarge
+        assertEquals(24.dp, OneuixProgressSize.Small.diameter)      // sesl_progress_circle_size
+        assertEquals(3.5.dp, OneuixProgressSize.Small.strokeWidth)  // sesl_progress_circle_thickness
+        assertEquals(16.dp, OneuixProgressSize.SmallTitle.diameter) // sesl_progress_bar_size_small_title
+        assertEquals(60.dp, OneuixProgressSize.Large.diameter)      // sesl_progress_bar_size_large
+        assertEquals(75.dp, OneuixProgressSize.XLarge.diameter)     // sesl_progress_bar_size_xlarge
     }
 }

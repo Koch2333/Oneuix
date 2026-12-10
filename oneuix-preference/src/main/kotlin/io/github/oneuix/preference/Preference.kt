@@ -16,11 +16,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.component.OneUIXCard
-import io.github.oneuix.compose.component.OneUIXSwitch
-import io.github.oneuix.compose.component.oneUIXClickable
-import io.github.oneuix.compose.component.oneUIXToggleable
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.OneuixCard
+import io.github.oneuix.compose.component.OneuixSwitch
+import io.github.oneuix.compose.component.oneuixClickable
+import io.github.oneuix.compose.component.oneuixToggleable
+import io.github.oneuix.compose.theme.OneuixTheme
 
 @Composable
 fun PreferenceGroup(
@@ -32,9 +32,9 @@ fun PreferenceGroup(
         if (title != null) {
             PreferenceHeader(title = title)
         }
-        OneUIXCard(
+        OneuixCard(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(OneUIXTheme.dimensions.groupCornerRadius),
+            shape = RoundedCornerShape(OneuixTheme.dimensions.groupCornerRadius),
             content = content,
         )
     }
@@ -45,18 +45,18 @@ fun PreferenceGroup(
  * 上内边距 13dp、下内边距 5dp、最小高度 20dp。
  *
  * 该实测色在浅色主题下对页面底色约 3.3:1、深色约 7.4:1；需要 AA 时传
- * `color = OneUIXTheme.colors.onSurfaceVariant`（#636368，约 5.0:1）。
+ * `color = OneuixTheme.colors.onSurfaceVariant`（#636368，约 5.0:1）。
  */
 @Composable
 fun PreferenceHeader(
     title: String,
     modifier: Modifier = Modifier,
-    color: androidx.compose.ui.graphics.Color = OneUIXTheme.extras.sectionHeader,
+    color: androidx.compose.ui.graphics.Color = OneuixTheme.extras.sectionHeader,
 ) {
-    val dimensions = OneUIXTheme.dimensions
+    val dimensions = OneuixTheme.dimensions
     Text(
         text = title,
-        style = OneUIXTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+        style = OneuixTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
         color = color,
         modifier = modifier
             .fillMaxWidth()
@@ -86,7 +86,7 @@ fun Preference(
         enabled = enabled, leading = leading, trailing = trailing,
         controlDivider = false,
         modifier = modifier.then(
-            if (onClick != null) Modifier.oneUIXClickable(enabled = enabled, onClick = onClick) else Modifier,
+            if (onClick != null) Modifier.oneuixClickable(enabled = enabled, onClick = onClick) else Modifier,
         ),
     )
 }
@@ -106,17 +106,17 @@ fun SwitchPreference(
     if (onDetailClick == null) {
         PreferenceRow(
             title = title, summary = summary, summaryColor = summaryColor, enabled = enabled,
-            modifier = modifier.oneUIXToggleable(
+            modifier = modifier.oneuixToggleable(
                 value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange,
             ),
-            trailing = { OneUIXSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, tapToToggle = false) },
+            trailing = { OneuixSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, tapToToggle = false) },
             controlDivider = false,
         )
     } else {
         PreferenceRow(
             title = title, summary = summary, summaryColor = summaryColor, enabled = enabled,
-            modifier = modifier.oneUIXClickable(enabled = enabled, onClick = onDetailClick),
-            trailing = { OneUIXSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled) },
+            modifier = modifier.oneuixClickable(enabled = enabled, onClick = onDetailClick),
+            trailing = { OneuixSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled) },
             controlDivider = true,
         )
     }
@@ -138,7 +138,7 @@ internal fun PreferenceRow(
     summaryColor: Color? = null,
     controlDivider: Boolean = false,
 ) {
-    val dimensions = OneUIXTheme.dimensions
+    val dimensions = OneuixTheme.dimensions
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -156,12 +156,12 @@ internal fun PreferenceRow(
             ) { leading() }
         }
         Column(modifier = Modifier.weight(1f).padding(vertical = dimensions.rowPaddingVertical)) {
-            Text(title, style = OneUIXTheme.typography.bodyLarge, color = OneUIXTheme.colors.onSurface)
+            Text(title, style = OneuixTheme.typography.bodyLarge, color = OneuixTheme.colors.onSurface)
             if (summary != null) {
                 Text(
                     summary,
-                    style = OneUIXTheme.typography.bodyMedium,
-                    color = summaryColor ?: OneUIXTheme.colors.onSurfaceVariant,
+                    style = OneuixTheme.typography.bodyMedium,
+                    color = summaryColor ?: OneuixTheme.colors.onSurfaceVariant,
                 )
             }
         }
@@ -171,7 +171,7 @@ internal fun PreferenceRow(
                     .padding(horizontal = dimensions.controlDividerPadding)
                     .width(dimensions.controlDividerWidth)
                     .height(dimensions.controlDividerHeight)
-                    .background(OneUIXTheme.colors.outlineVariant),
+                    .background(OneuixTheme.colors.outlineVariant),
             )
         }
         if (trailing != null) {
@@ -190,15 +190,15 @@ internal fun PreferenceRow(
 @Composable
 fun PreferenceDivider(
     modifier: Modifier = Modifier,
-    inset: Dp = OneUIXTheme.dimensions.dividerInset,
+    inset: Dp = OneuixTheme.dimensions.dividerInset,
     hasLeadingIcon: Boolean = false,
 ) {
     HorizontalDivider(
         modifier = modifier.padding(
-            start = if (hasLeadingIcon) OneUIXTheme.dimensions.rowPaddingStart + OneUIXTheme.dimensions.iconFrameMinWidth else inset,
+            start = if (hasLeadingIcon) OneuixTheme.dimensions.rowPaddingStart + OneuixTheme.dimensions.iconFrameMinWidth else inset,
             end = inset,
         ),
-        thickness = OneUIXTheme.dimensions.dividerThickness,
-        color = OneUIXTheme.colors.outlineVariant,
+        thickness = OneuixTheme.dimensions.dividerThickness,
+        color = OneuixTheme.colors.outlineVariant,
     )
 }

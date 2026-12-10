@@ -13,7 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 提示等级，对应实测的 banner_background_attention_* / banner_accent_attention_* 两组颜色。
@@ -37,9 +37,9 @@ fun BannerPreference(
     onDismiss: (() -> Unit)? = null,
     actions: (@Composable RowScope.() -> Unit)? = null,
 ) {
-    val dimensions = OneUIXTheme.dimensions
-    val colors = OneUIXTheme.colors
-    val extras = OneUIXTheme.extras
+    val dimensions = OneuixTheme.dimensions
+    val colors = OneuixTheme.colors
+    val extras = OneuixTheme.extras
     val background = when (level) {
         BannerLevel.Normal -> colors.surface
         BannerLevel.Low -> extras.bannerBackgroundLow
@@ -78,14 +78,14 @@ fun BannerPreference(
             }
             Text(
                 text = title,
-                style = OneUIXTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 26.sp),
+                style = OneuixTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 26.sp),
                 color = colors.onSurface,
                 modifier = Modifier.padding(bottom = 4.dp),
             )
             if (summary != null) {
                 Text(
                     text = summary,
-                    style = OneUIXTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp),
+                    style = OneuixTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp),
                     color = colors.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
                 )

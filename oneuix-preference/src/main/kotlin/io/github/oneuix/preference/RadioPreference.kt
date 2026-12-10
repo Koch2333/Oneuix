@@ -12,9 +12,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.component.OneUIXRadioButton
-import io.github.oneuix.compose.component.oneUIXSelectable
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.OneuixRadioButton
+import io.github.oneuix.compose.component.oneuixSelectable
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 单选设置项，对应 Samsung 的 SecRadioButtonPreference 与 AOSP 的 SelectorWithWidgetPreference。
@@ -39,7 +39,7 @@ fun RadioPreference(
         summary = summary,
         summaryColor = summaryColor,
         enabled = enabled,
-        modifier = modifier.oneUIXSelectable(
+        modifier = modifier.oneuixSelectable(
             selected = selected,
             enabled = enabled,
             role = Role.RadioButton,
@@ -47,13 +47,13 @@ fun RadioPreference(
         ),
         trailing = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                OneUIXRadioButton(selected = selected, enabled = enabled)
+                OneuixRadioButton(selected = selected, enabled = enabled)
                 if (onDetailClick != null) {
                     IconButton(
                         onClick = onDetailClick,
                         enabled = enabled,
                         modifier = Modifier.size(40.dp),
-                    ) { MoreGlyph(color = OneUIXTheme.colors.onSurfaceVariant) }
+                    ) { MoreGlyph(color = OneuixTheme.colors.onSurfaceVariant) }
                 }
             }
         },

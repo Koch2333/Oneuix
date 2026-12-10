@@ -23,7 +23,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /*
  * 时间线逐项取自 sesl_btn_check（animated-selector）→ sesl_btn_check_to_on_024 的 7 个 target：
@@ -48,7 +48,7 @@ private fun scaleAt(t: Float): Float = when {
  * 未选为半径 9dp、1.5dp 描边的外圈（?colorControlNormal）；已选为半径 10dp 的主色实心圆 + 镂空勾号。
  */
 @Composable
-fun OneUIXCheckbox(
+fun OneuixCheckbox(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
@@ -60,14 +60,14 @@ fun OneUIXCheckbox(
         val remaining = kotlin.math.abs(target - time.value).toInt()
         time.animateTo(target, tween(remaining, easing = LinearEasing))
     }
-    val primary = OneUIXTheme.colors.primary
-    val ring = OneUIXTheme.extras.radioRing
+    val primary = OneuixTheme.colors.primary
+    val ring = OneuixTheme.extras.radioRing
     val interaction = if (onCheckedChange != null) {
         modifier.toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange)
     } else modifier
     Canvas(
         interaction
-            .size(OneUIXTheme.dimensions.radioSize)
+            .size(OneuixTheme.dimensions.radioSize)
             .alpha(if (enabled) 1f else 0.4f)
             // 勾号是镂空，需要离屏合成
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen },

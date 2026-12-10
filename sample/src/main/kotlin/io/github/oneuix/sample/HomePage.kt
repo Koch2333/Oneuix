@@ -8,7 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.oneuix.compose.component.*
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 import io.github.oneuix.preference.*
 
 /** 单独演示页，对应 miuix example 的 ComponentDemo。 */
@@ -30,18 +30,18 @@ enum class Demo(val title: String, val group: String) {
 fun HomePage(open: (Demo) -> Unit) {
     var menu by remember { mutableStateOf(false) }
     TabPage(
-        title = "OneUIX",
+        title = "Oneuix",
         subtitle = "One UI 风格的 Compose 组件",
         actions = {
             Box {
-                OneUIXIconButton(onClick = { menu = true }) { Glyph(GlyphKind.More) }
-                OneUIXPopupMenu(
+                OneuixIconButton(onClick = { menu = true }) { Glyph(GlyphKind.More) }
+                OneuixPopupMenu(
                     expanded = menu,
                     onDismissRequest = { menu = false },
                     items = listOf(
-                        OneUIXMenuItem("刷新") {},
-                        OneUIXMenuItem("排序方式", dividerAfter = true) {},
-                        OneUIXMenuItem("关于") {},
+                        OneuixMenuItem("刷新") {},
+                        OneuixMenuItem("排序方式", dividerAfter = true) {},
+                        OneuixMenuItem("关于") {},
                     ),
                 )
             }
@@ -49,7 +49,7 @@ fun HomePage(open: (Demo) -> Unit) {
     ) {
         item(key = "search") {
             var query by rememberSaveable { mutableStateOf("") }
-            OneUIXSearchField(query, { query = it }, hint = "搜索组件")
+            OneuixSearchField(query, { query = it }, hint = "搜索组件")
         }
         basicSection()
         switchSection(open)
@@ -78,7 +78,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.basicSection() = sect
     PreferenceDivider()
     Preference("标题", summary = "摘要文字")
     PreferenceDivider()
-    Preference("带主色摘要", summary = "已连接", summaryColor = OneUIXTheme.colors.primary)
+    Preference("带主色摘要", summary = "已连接", summaryColor = OneuixTheme.colors.primary)
     PreferenceDivider()
     Preference("可点击", summary = "按下：平的高亮 + 0.98 回弹", onClick = {})
     PreferenceDivider()
@@ -97,10 +97,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.switchSection(open: (
     PreferenceDivider()
     Padded {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OneUIXSwitch(c, { c = it })
-            OneUIXSwitch(!c, { c = !it })
-            OneUIXSwitch(true, {}, enabled = false)
-            OneUIXSwitch(false, {}, enabled = false)
+            OneuixSwitch(c, { c = it })
+            OneuixSwitch(!c, { c = !it })
+            OneuixSwitch(true, {}, enabled = false)
+            OneuixSwitch(false, {}, enabled = false)
         }
     }
 }
@@ -115,10 +115,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.checkboxSection() = s
     Padded {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             var c by rememberSaveable { mutableStateOf(true) }
-            OneUIXCheckbox(c, { c = it })
-            OneUIXCheckbox(!c, { c = !it })
-            OneUIXCheckbox(true, {}, enabled = false)
-            OneUIXCheckbox(false, {}, enabled = false)
+            OneuixCheckbox(c, { c = it })
+            OneuixCheckbox(!c, { c = !it })
+            OneuixCheckbox(true, {}, enabled = false)
+            OneuixCheckbox(false, {}, enabled = false)
         }
     }
 }
@@ -133,64 +133,64 @@ private fun androidx.compose.foundation.lazy.LazyListScope.radioSection() = sect
 
 private fun androidx.compose.foundation.lazy.LazyListScope.buttonSection() = section("Button") {
     Padded {
-        OneUIXButton(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("按钮") }
-        OneUIXButton(onClick = {}, modifier = Modifier.fillMaxWidth(), enabled = false) { Text("不可用") }
+        OneuixButton(onClick = {}, modifier = Modifier.fillMaxWidth()) { Text("按钮") }
+        OneuixButton(onClick = {}, modifier = Modifier.fillMaxWidth(), enabled = false) { Text("不可用") }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            OneUIXIconButton(onClick = {}) { Glyph(GlyphKind.Search) }
-            OneUIXIconButton(onClick = {}) { Glyph(GlyphKind.More) }
-            OneUIXIconButton(onClick = {}, enabled = false) { Glyph(GlyphKind.Settings) }
+            OneuixIconButton(onClick = {}) { Glyph(GlyphKind.Search) }
+            OneuixIconButton(onClick = {}) { Glyph(GlyphKind.More) }
+            OneuixIconButton(onClick = {}, enabled = false) { Glyph(GlyphKind.Settings) }
         }
     }
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.tabRowSection() = section("TabRow") {
     var tab by rememberSaveable { mutableStateOf(0) }
-    Padded { OneUIXTabRow(listOf("全部", "已安装", "更新"), tab, { tab = it }) }
+    Padded { OneuixTabRow(listOf("全部", "已安装", "更新"), tab, { tab = it }) }
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.textFieldSection() = section("TextField") {
     var a by rememberSaveable { mutableStateOf("") }
     var b by rememberSaveable { mutableStateOf("Galaxy Z Flip") }
     Padded {
-        OneUIXTextField(a, { a = it }, hint = "设备名称", modifier = Modifier.fillMaxWidth())
-        OneUIXTextField(b, { b = it }, modifier = Modifier.fillMaxWidth())
-        OneUIXTextField("不可用", {}, enabled = false, modifier = Modifier.fillMaxWidth())
+        OneuixTextField(a, { a = it }, hint = "设备名称", modifier = Modifier.fillMaxWidth())
+        OneuixTextField(b, { b = it }, modifier = Modifier.fillMaxWidth())
+        OneuixTextField("不可用", {}, enabled = false, modifier = Modifier.fillMaxWidth())
     }
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.progressSection() = section("ProgressIndicator") {
     Padded {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            OneUIXCircularProgressIndicator(size = OneUIXProgressSize.SmallTitle)
-            OneUIXCircularProgressIndicator(size = OneUIXProgressSize.Small)
-            OneUIXCircularProgressIndicator(size = OneUIXProgressSize.Large)
+            OneuixCircularProgressIndicator(size = OneuixProgressSize.SmallTitle)
+            OneuixCircularProgressIndicator(size = OneuixProgressSize.Small)
+            OneuixCircularProgressIndicator(size = OneuixProgressSize.Large)
         }
-        OneUIXLinearProgressIndicator(progress = 0.65f)
-        OneUIXLinearProgressIndicator()
+        OneuixLinearProgressIndicator(progress = 0.65f)
+        OneuixLinearProgressIndicator()
     }
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.cardSection() = section("Card") {
     Padded {
-        Text("卡片", style = OneUIXTheme.typography.titleMedium, color = OneUIXTheme.colors.onSurface)
+        Text("卡片", style = OneuixTheme.typography.titleMedium, color = OneuixTheme.colors.onSurface)
         Text(
             "分组卡片圆角 28dp（homepage_preference_corner_radius），对话框与面板 26dp。",
-            style = OneUIXTheme.typography.bodyMedium,
-            color = OneUIXTheme.colors.onSurfaceVariant,
+            style = OneuixTheme.typography.bodyMedium,
+            color = OneuixTheme.colors.onSurfaceVariant,
         )
     }
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.tooltipBadgeSection() = section("Tooltip & Badge") {
-    OneUIXTooltipBox(text = "长按出现的提示气泡") {
+    OneuixTooltipBox(text = "长按出现的提示气泡") {
         Preference("长按显示提示", summary = "淡入 150ms")
     }
     PreferenceDivider()
-    Preference("新内容", trailing = { OneUIXBadge(text = "N") })
+    Preference("新内容", trailing = { OneuixBadge(text = "N") })
     PreferenceDivider()
-    Preference("未读消息", trailing = { OneUIXBadge(count = 128) })
+    Preference("未读消息", trailing = { OneuixBadge(count = 128) })
     PreferenceDivider()
-    Preference("有更新", trailing = { OneUIXBadge() })
+    Preference("有更新", trailing = { OneuixBadge() })
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.numberPickerSection() = section("NumberPicker") {
@@ -201,8 +201,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.numberPickerSection()
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        OneUIXNumberPicker(hour, 0..23, { hour = it }, wrap = true)
-        Text(":", style = OneUIXTheme.typography.headlineMedium, color = OneUIXTheme.colors.onSurface)
-        OneUIXNumberPicker(minute, 0..59, { minute = it }, wrap = true)
+        OneuixNumberPicker(hour, 0..23, { hour = it }, wrap = true)
+        Text(":", style = OneuixTheme.typography.headlineMedium, color = OneuixTheme.colors.onSurface)
+        OneuixNumberPicker(minute, 0..59, { minute = it }, wrap = true)
     }
 }

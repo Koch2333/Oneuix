@@ -9,7 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /** [ActionButtonsPreference] 的单个按钮。 */
 data class ActionButton(
@@ -38,7 +38,7 @@ fun ActionButtonsPreference(
     buttons: List<ActionButton>,
     modifier: Modifier = Modifier,
 ) {
-    val dimensions = OneUIXTheme.dimensions
+    val dimensions = OneuixTheme.dimensions
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -56,14 +56,14 @@ fun ActionButtonsPreference(
 
 @Composable
 private fun ActionButtonSurface(button: ActionButton, modifier: Modifier) {
-    val dimensions = OneUIXTheme.dimensions
+    val dimensions = OneuixTheme.dimensions
     Surface(
         onClick = button.onClick,
         enabled = button.enabled,
         modifier = modifier.heightIn(min = dimensions.roundButtonMinHeight),
         shape = RoundedCornerShape(dimensions.roundButtonCornerRadius),
-        color = OneUIXTheme.extras.tonalButtonBackground,
-        contentColor = OneUIXTheme.extras.tonalButtonContent,
+        color = OneuixTheme.extras.tonalButtonBackground,
+        contentColor = OneuixTheme.extras.tonalButtonContent,
     ) {
         Box(
             modifier = Modifier
@@ -73,7 +73,7 @@ private fun ActionButtonSurface(button: ActionButton, modifier: Modifier) {
         ) {
             Text(
                 text = button.label,
-                style = OneUIXTheme.typography.bodyLarge,
+                style = OneuixTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
                 maxLines = 2,
             )

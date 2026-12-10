@@ -12,13 +12,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 import io.github.oneuix.preference.*
 
 @Composable
 fun ColorPage() {
-    val c = OneUIXTheme.colors
-    val e = OneUIXTheme.extras
+    val c = OneuixTheme.colors
+    val e = OneuixTheme.extras
     TabPage(title = "颜色", subtitle = "当前主题的色值") {
         section("ColorScheme") {
             ColorRow("primary", c.primary)
@@ -64,7 +64,7 @@ private fun ColorRow(name: String, color: Color) {
                 Modifier
                     .size(32.dp)
                     .background(color, RoundedCornerShape(10.dp))
-                    .border(0.5.dp, OneUIXTheme.colors.outlineVariant, RoundedCornerShape(10.dp)),
+                    .border(0.5.dp, OneuixTheme.colors.outlineVariant, RoundedCornerShape(10.dp)),
             )
         },
     )
@@ -72,7 +72,7 @@ private fun ColorRow(name: String, color: Color) {
 
 @Composable
 fun TextStylePage() {
-    val t = OneUIXTheme.typography
+    val t = OneuixTheme.typography
     TabPage(title = "文字", subtitle = "字号取自 SESL 资源") {
         section("Typography") {
             StyleRow("displaySmall · 34sp", t.displaySmall)
@@ -97,9 +97,9 @@ fun TextStylePage() {
 
 @Composable
 private fun StyleRow(label: String, style: TextStyle) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = OneUIXTheme.dimensions.rowPaddingStart, vertical = 12.dp)) {
-        Text("一加二 OneUIX", style = style, color = OneUIXTheme.colors.onSurface, maxLines = 1)
-        Text(label, style = OneUIXTheme.typography.bodyMedium, color = OneUIXTheme.colors.onSurfaceVariant)
+    Column(Modifier.fillMaxWidth().padding(horizontal = OneuixTheme.dimensions.rowPaddingStart, vertical = 12.dp)) {
+        Text("一加二 Oneuix", style = style, color = OneuixTheme.colors.onSurface, maxLines = 1)
+        Text(label, style = OneuixTheme.typography.bodyMedium, color = OneuixTheme.colors.onSurfaceVariant)
     }
 }
 
@@ -122,7 +122,7 @@ fun SettingsPage(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
             )
         }
         section("关于") {
-            Preference("OneUIX", summary = "Jetpack Compose 的 One UI 风格组件库")
+            Preference("Oneuix", summary = "Jetpack Compose 的 One UI 风格组件库")
             PreferenceDivider()
             Preference("参考", summary = "Samsung One UI 设计文档 · compose-miuix-ui/miuix")
         }

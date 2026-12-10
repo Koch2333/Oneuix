@@ -30,7 +30,7 @@ python tools/apk-inventory/emit_docs_data.py apk-analysis/dumps docs/data
 
 ## 约定
 
-- 脚本里的资源清单（`DIMENS` / `COLORS`）就是 OneUIX 代码采用的 token；新增 token 时同步修改
+- 脚本里的资源清单（`DIMENS` / `COLORS`）就是 Oneuix 代码采用的 token；新增 token 时同步修改
   `docs/design-tokens.md` 与 `oneuix/src/test/.../MetricTest.kt`。
 - 输出目录（`apk-analysis/`）已在 `.gitignore` 中；只有 `docs/data/*.tsv` 入库。
 - `emit_docs_data.py` 遇到查不到的资源名会写 `missing`，不会静默跳过。

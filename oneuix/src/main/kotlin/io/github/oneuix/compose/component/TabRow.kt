@@ -18,8 +18,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXMotion
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixMotion
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * One UI 子标签栏（SeslTabLayout subtab 样式）：
@@ -28,19 +28,19 @@ import io.github.oneuix.compose.theme.OneUIXTheme
  * 胶囊在标签间滑动：350ms cubic(0.22,0.25,0,1) 为 [D]（SESL 在代码中实现，沿用 recoil 回弹曲线）。
  */
 @Composable
-fun OneUIXTabRow(
+fun OneuixTabRow(
     tabs: List<String>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val extras = OneUIXTheme.extras
+    val extras = OneuixTheme.extras
     val density = LocalDensity.current
     var width by remember { mutableStateOf(0) }
     val tabWidth = with(density) { (width / tabs.size.coerceAtLeast(1)).toDp() }
     val offset by animateDpAsState(
         tabWidth * selectedIndex,
-        tween(OneUIXMotion.RecoilReleaseMillis, easing = OneUIXMotion.Elastic50),
+        tween(OneuixMotion.RecoilReleaseMillis, easing = OneuixMotion.Elastic50),
         label = "tabIndicator",
     )
     Box(
@@ -64,7 +64,7 @@ fun OneUIXTabRow(
                 val selected = index == selectedIndex
                 val color by animateColorAsState(
                     if (selected) extras.tabTextSelected else extras.tabTextDefault,
-                    tween(OneUIXMotion.PopupFadeMillis),
+                    tween(OneuixMotion.PopupFadeMillis),
                     label = "tabText",
                 )
                 Box(
@@ -72,7 +72,7 @@ fun OneUIXTabRow(
                         .weight(1f)
                         .height(40.dp)
                         .clip(RoundedCornerShape(20.dp))
-                        .oneUIXSelectable(selected = selected, role = Role.Tab, recoil = OneUIXRecoil.None) { onSelect(index) },
+                        .oneuixSelectable(selected = selected, role = Role.Tab, recoil = OneuixRecoil.None) { onSelect(index) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

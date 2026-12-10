@@ -13,10 +13,10 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.component.oneUIXScrollbar
-import io.github.oneuix.compose.component.OneUIXIconButton
-import io.github.oneuix.compose.layout.OneUIXScaffold
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.oneuixScrollbar
+import io.github.oneuix.compose.component.OneuixIconButton
+import io.github.oneuix.compose.layout.OneuixScaffold
+import io.github.oneuix.compose.theme.OneuixTheme
 import io.github.oneuix.preference.PreferenceGroup
 
 /** 示例里用到的简笔图标（不引入图标库）。 */
@@ -64,7 +64,7 @@ fun Glyph(kind: GlyphKind, modifier: Modifier = Modifier) {
 
 @Composable
 fun BackButton(onClick: () -> Unit) {
-    OneUIXIconButton(onClick = onClick) { Glyph(GlyphKind.Back) }
+    OneuixIconButton(onClick = onClick) { Glyph(GlyphKind.Back) }
 }
 
 /** 一级页：居中大标题、可折叠。 */
@@ -75,7 +75,7 @@ fun TabPage(
     actions: @Composable RowScope.() -> Unit = {},
     content: LazyListScope.() -> Unit,
 ) {
-    OneUIXScaffold(title = title, subtitle = subtitle, actions = actions) { insets ->
+    OneuixScaffold(title = title, subtitle = subtitle, actions = actions) { insets ->
         PageList(insets, content)
     }
 }
@@ -85,9 +85,9 @@ fun PageList(insets: PaddingValues, content: LazyListScope.() -> Unit) {
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     LazyColumn(
         state = state,
-        modifier = Modifier.fillMaxSize().padding(insets).oneUIXScrollbar(state),
-        contentPadding = PaddingValues(start = OneUIXTheme.dimensions.pagePadding, end = OneUIXTheme.dimensions.pagePadding, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(OneUIXTheme.dimensions.groupSpacing),
+        modifier = Modifier.fillMaxSize().padding(insets).oneuixScrollbar(state),
+        contentPadding = PaddingValues(start = OneuixTheme.dimensions.pagePadding, end = OneuixTheme.dimensions.pagePadding, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(OneuixTheme.dimensions.groupSpacing),
         content = content,
     )
 }
@@ -101,7 +101,7 @@ fun LazyListScope.section(title: String?, content: @Composable ColumnScope.() ->
 @Composable
 fun Padded(content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = OneUIXTheme.dimensions.rowPaddingStart, vertical = 14.dp),
+        Modifier.fillMaxWidth().padding(horizontal = OneuixTheme.dimensions.rowPaddingStart, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content,
     )

@@ -31,7 +31,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * One UI 输入框（sesl_edit_text_background_* + sesl_textfield_*_alpha.9.png）：
@@ -40,7 +40,7 @@ import io.github.oneuix.compose.theme.OneUIXTheme
  * 内缩 左右 4dp、上 10dp、下 7dp（sesl_edit_text_inset_*_material）。
  */
 @Composable
-fun OneUIXTextField(
+fun OneuixTextField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -51,14 +51,14 @@ fun OneUIXTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
-    val extras = OneUIXTheme.extras
+    val extras = OneuixTheme.extras
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
     val lineColor by animateColorAsState(
         if (focused) extras.textFieldUnderlineFocused else extras.textFieldUnderline, tween(150), label = "line",
     )
     val lineWidth by animateDpAsState(if (focused) 2.dp else 1.dp, tween(150), label = "lineWidth")
-    val textColor = OneUIXTheme.colors.onSurface
+    val textColor = OneuixTheme.colors.onSurface
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
@@ -68,7 +68,7 @@ fun OneUIXTextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         visualTransformation = visualTransformation,
-        cursorBrush = SolidColor(OneUIXTheme.colors.primary),
+        cursorBrush = SolidColor(OneuixTheme.colors.primary),
         textStyle = TextStyle(fontSize = 17.sp, color = if (enabled) textColor else textColor.copy(alpha = 0.4f)),
         modifier = modifier,
         decorationBox = { inner ->
@@ -99,7 +99,7 @@ private fun Modifier.drawUnderline(color: androidx.compose.ui.graphics.Color, wi
  * 高 44dp、圆角 22dp、底色 #0D000000 / #2BFAFAFF、左侧 24dp 放大镜。
  */
 @Composable
-fun OneUIXSearchField(
+fun OneuixSearchField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -107,14 +107,14 @@ fun OneUIXSearchField(
     onSearch: ((String) -> Unit)? = null,
     textSize: androidx.compose.ui.unit.TextUnit = 17.sp,
 ) {
-    val extras = OneUIXTheme.extras
+    val extras = OneuixTheme.extras
     val iconColor = extras.textFieldHint
     BasicTextField(
         value = value,
         onValueChange = onValueChange,
         singleLine = true,
-        cursorBrush = SolidColor(OneUIXTheme.colors.primary),
-        textStyle = TextStyle(fontSize = textSize, color = OneUIXTheme.colors.onSurface),
+        cursorBrush = SolidColor(OneuixTheme.colors.primary),
+        textStyle = TextStyle(fontSize = textSize, color = OneuixTheme.colors.onSurface),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch?.invoke(value) }),
         modifier = modifier,
@@ -144,7 +144,7 @@ fun OneUIXSearchField(
                         Modifier
                             .size(36.dp)
                             .clip(CircleShape)
-                            .oneUIXClickable(role = Role.Button, recoil = OneUIXRecoil.Button) { onValueChange("") }
+                            .oneuixClickable(role = Role.Button, recoil = OneuixRecoil.Button) { onValueChange("") }
                             .semantics { contentDescription = "清除" },
                         contentAlignment = Alignment.Center,
                     ) {

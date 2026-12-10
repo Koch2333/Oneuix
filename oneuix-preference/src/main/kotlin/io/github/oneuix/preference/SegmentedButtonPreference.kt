@@ -12,7 +12,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 分段按钮 / 横向单选，对应 `settingslib_preference_segmentedbutton` 与 SecHorizontalRadioPreference。
@@ -28,7 +28,7 @@ fun SegmentedButtonPreference(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val dimensions = OneUIXTheme.dimensions
+    val dimensions = OneuixTheme.dimensions
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -43,13 +43,13 @@ fun SegmentedButtonPreference(
                     .heightIn(min = dimensions.roundButtonMinHeight)
                     .selectable(selected = selected, enabled = enabled, role = Role.RadioButton) { onSelect(index) },
                 shape = RoundedCornerShape(dimensions.roundButtonCornerRadius),
-                color = if (selected) OneUIXTheme.colors.primary else OneUIXTheme.extras.tonalButtonBackground,
-                contentColor = if (selected) OneUIXTheme.colors.onPrimary else OneUIXTheme.extras.tonalButtonContent,
+                color = if (selected) OneuixTheme.colors.primary else OneuixTheme.extras.tonalButtonBackground,
+                contentColor = if (selected) OneuixTheme.colors.onPrimary else OneuixTheme.extras.tonalButtonContent,
             ) {
                 Box(Modifier.padding(horizontal = 12.dp, vertical = 14.dp), contentAlignment = Alignment.Center) {
                     Text(
                         text = label,
-                        style = OneUIXTheme.typography.bodyLarge,
+                        style = OneuixTheme.typography.bodyLarge,
                         textAlign = TextAlign.Center,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

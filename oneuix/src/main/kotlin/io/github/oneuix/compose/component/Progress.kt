@@ -14,13 +14,13 @@ import androidx.compose.ui.unit.Dp
 import kotlin.math.cos
 import kotlin.math.sin
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 环状进度尺寸，实测 `sesl_progress_circle_size*` 与 `sesl_progress_circle_size_*_width`：
  * small 24dp / 3.5dp、small_title 16dp / 2.3dp、large 60dp / 8.8dp、xlarge 75dp / 10.9dp。
  */
-enum class OneUIXProgressSize(val diameter: Dp, val strokeWidth: Dp) {
+enum class OneuixProgressSize(val diameter: Dp, val strokeWidth: Dp) {
     SmallTitle(16.dp, 2.3.dp),
     Small(24.dp, 3.5.dp),
     Large(60.dp, 8.8.dp),
@@ -36,11 +36,11 @@ enum class OneUIXProgressSize(val diameter: Dp, val strokeWidth: Dp) {
  * `anim3/anim5` 的 translateX/Y 在 500ms 内 35 → 15，再在 483ms 回到 35（sine_in_out_70）。
  */
 @Composable
-fun OneUIXCircularProgressIndicator(
+fun OneuixCircularProgressIndicator(
     modifier: Modifier = Modifier,
-    size: OneUIXProgressSize = OneUIXProgressSize.Small,
-    color: Color = OneUIXTheme.extras.progressColor,
-    headColor: Color = OneUIXTheme.extras.progressDotHead,
+    size: OneuixProgressSize = OneuixProgressSize.Small,
+    color: Color = OneuixTheme.extras.progressColor,
+    headColor: Color = OneuixTheme.extras.progressDotHead,
 ) {
     val transition = rememberInfiniteTransition(label = "oneuix-circular-progress")
     val rotation by transition.animateFloat(
@@ -91,13 +91,13 @@ fun OneUIXCircularProgressIndicator(
  * @param progress 0f..1f 为确定态；传 null 表示不确定态（循环滑动块）。
  */
 @Composable
-fun OneUIXLinearProgressIndicator(
+fun OneuixLinearProgressIndicator(
     modifier: Modifier = Modifier,
     progress: Float? = null,
-    color: Color = OneUIXTheme.extras.progressColor,
-    trackColor: Color = OneUIXTheme.extras.progressTrack,
+    color: Color = OneuixTheme.extras.progressColor,
+    trackColor: Color = OneuixTheme.extras.progressTrack,
 ) {
-    val height = OneUIXTheme.dimensions.progressBarHeight
+    val height = OneuixTheme.dimensions.progressBarHeight
     val slide = if (progress == null) {
         val transition = rememberInfiniteTransition(label = "oneuix-linear-progress")
         val offset by transition.animateFloat(

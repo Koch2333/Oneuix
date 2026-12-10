@@ -15,7 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 import kotlin.math.roundToInt
 
 /**
@@ -41,8 +41,8 @@ fun SliderPreference(
     /** 亮度滑杆样式：粗轨道 14dp + 滑块 18dp（真机显示页实测），默认是普通 seekbar 样式。 */
     thick: Boolean = false,
 ) {
-    val dimensions = OneUIXTheme.dimensions
-    val colors = OneUIXTheme.colors
+    val dimensions = OneuixTheme.dimensions
+    val colors = OneuixTheme.colors
     fun fractionOf(raw: Float): Float {
         val span = valueRange.endInclusive - valueRange.start
         return if (span == 0f) 0f else ((raw - valueRange.start) / span).coerceIn(0f, 1f)
@@ -58,22 +58,22 @@ fun SliderPreference(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = title,
-                style = OneUIXTheme.typography.bodyLarge,
+                style = OneuixTheme.typography.bodyLarge,
                 color = colors.onSurface,
                 modifier = Modifier.weight(1f),
             )
             Text(
                 text = valueLabel?.invoke(value) ?: "${(fractionOf(value) * 100).roundToInt()}%",
-                style = OneUIXTheme.typography.bodyLarge,
+                style = OneuixTheme.typography.bodyLarge,
                 color = colors.onSurfaceVariant,
                 textAlign = TextAlign.End,
                 modifier = Modifier.widthIn(min = dimensions.sliderValueWidth),
             )
         }
         if (summary != null) {
-            Text(summary, style = OneUIXTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            Text(summary, style = OneuixTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
-        io.github.oneuix.compose.component.OneUIXSlider(
+        io.github.oneuix.compose.component.OneuixSlider(
             value = value,
             onValueChange = onValueChange,
             modifier = Modifier.padding(horizontal = (dimensions.sliderPaddingHorizontal - dimensions.rowPaddingStart).coerceAtLeast(0.dp)),

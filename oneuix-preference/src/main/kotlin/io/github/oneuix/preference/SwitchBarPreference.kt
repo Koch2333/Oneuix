@@ -11,8 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.component.OneUIXSwitch
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.OneuixSwitch
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 页面级开关条，对应 SettingsLib 的 MainSwitchBar。
@@ -29,14 +29,14 @@ fun SwitchBarPreference(
     summary: String? = null,
     enabled: Boolean = true,
 ) {
-    val dimensions = OneUIXTheme.dimensions
+    val dimensions = OneuixTheme.dimensions
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .padding(vertical = dimensions.switchBarMargin),
         shape = RoundedCornerShape(dimensions.switchBarCornerRadius),
-        color = OneUIXTheme.colors.primaryContainer,
-        contentColor = OneUIXTheme.colors.onPrimaryContainer,
+        color = OneuixTheme.colors.primaryContainer,
+        contentColor = OneuixTheme.colors.onPrimaryContainer,
     ) {
         Row(
             modifier = Modifier
@@ -51,16 +51,16 @@ fun SwitchBarPreference(
                     .weight(1f)
                     .padding(end = dimensions.switchBarTitleMargin),
             ) {
-                Text(title, style = OneUIXTheme.typography.bodyLarge, color = OneUIXTheme.colors.onPrimaryContainer)
+                Text(title, style = OneuixTheme.typography.bodyLarge, color = OneuixTheme.colors.onPrimaryContainer)
                 if (summary != null) {
                     Text(
                         summary,
-                        style = OneUIXTheme.typography.bodyMedium,
-                        color = OneUIXTheme.colors.onPrimaryContainer,
+                        style = OneuixTheme.typography.bodyMedium,
+                        color = OneuixTheme.colors.onPrimaryContainer,
                     )
                 }
             }
-            OneUIXSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, tapToToggle = false)
+            OneuixSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, tapToToggle = false)
         }
     }
 }

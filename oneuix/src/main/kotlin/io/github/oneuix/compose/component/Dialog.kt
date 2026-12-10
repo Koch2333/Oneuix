@@ -22,12 +22,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import io.github.oneuix.compose.theme.OneUIXMotion
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixMotion
+import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.launch
 
 /** 对话框按钮。[destructive] 用 sesl_functional_red（如"删除"）。 */
-data class OneUIXDialogButton(
+data class OneuixDialogButton(
     val text: String,
     val destructive: Boolean = false,
     val onClick: () -> Unit,
@@ -42,16 +42,16 @@ data class OneUIXDialogButton(
  * 退出为下移 300ms + 淡出 100ms。竖屏手机贴底显示、横屏或宽屏居中为 [D]（SESL 在代码里设置 gravity）。
  */
 /**
- * 在 [OneUIXDialog] 的 content 里读取：带退场动画关闭对话框，动画结束后执行 after。
+ * 在 [OneuixDialog] 的 content 里读取：带退场动画关闭对话框，动画结束后执行 after。
  * 例如单选列表点某项后立即选中并关闭（ListPreference 的行为）。
  */
-val LocalOneUIXDialogDismiss = staticCompositionLocalOf<(after: () -> Unit) -> Unit> { { it() } }
+val LocalOneuixDialogDismiss = staticCompositionLocalOf<(after: () -> Unit) -> Unit> { { it() } }
 
 @Composable
-fun OneUIXDialog(
+fun OneuixDialog(
     onDismissRequest: () -> Unit,
     title: String?,
-    buttons: List<OneUIXDialogButton>,
+    buttons: List<OneuixDialogButton>,
     modifier: Modifier = Modifier,
     message: String? = null,
     content: (@Composable ColumnScope.() -> Unit)? = null,
@@ -61,15 +61,15 @@ fun OneUIXDialog(
     val scope = rememberCoroutineScope()
     var closing by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        launch { alpha.animateTo(1f, tween(OneUIXMotion.DialogEnterFadeMillis, easing = OneUIXMotion.SineOut80)) }
-        progress.animateTo(1f, tween(OneUIXMotion.DialogTranslateMillis, easing = OneUIXMotion.SineOut80))
+        launch { alpha.animateTo(1f, tween(OneuixMotion.DialogEnterFadeMillis, easing = OneuixMotion.SineOut80)) }
+        progress.animateTo(1f, tween(OneuixMotion.DialogTranslateMillis, easing = OneuixMotion.SineOut80))
     }
     fun close(after: () -> Unit) {
         if (closing) return
         closing = true
         scope.launch {
-            launch { alpha.animateTo(0f, tween(OneUIXMotion.DialogExitFadeMillis, easing = LinearEasing)) }
-            progress.animateTo(0f, tween(OneUIXMotion.DialogTranslateMillis, easing = OneUIXMotion.SineOut80))
+            launch { alpha.animateTo(0f, tween(OneuixMotion.DialogExitFadeMillis, easing = LinearEasing)) }
+            progress.animateTo(0f, tween(OneuixMotion.DialogTranslateMillis, easing = OneuixMotion.SineOut80))
             after()
             onDismissRequest()
         }
@@ -86,15 +86,15 @@ fun OneUIXDialog(
                 .padding(horizontal = 10.dp, vertical = 16.dp),
             contentAlignment = if (bottom) Alignment.BottomCenter else Alignment.Center,
         ) {
-            val colors = OneUIXTheme.colors
-            val extras = OneUIXTheme.extras
+            val colors = OneuixTheme.colors
+            val extras = OneuixTheme.extras
             Column(
                 modifier = modifier
                     // 手机竖屏只保留 10dp 内缩；宽屏限宽 380dp（sesl_dialog_width_with_small_screen）
                     .then(if (bottom) Modifier else Modifier.widthIn(max = 380.dp))
                     .fillMaxWidth()
                     .graphicsLayer {
-                        translationY = (1f - progress.value) * OneUIXMotion.DialogTranslatePx
+                        translationY = (1f - progress.value) * OneuixMotion.DialogTranslatePx
                         this.alpha = alpha.value
                     }
                     .clip(RoundedCornerShape(26.dp))
@@ -105,7 +105,7 @@ fun OneUIXDialog(
                 if (title != null) {
                     Text(
                         title,
-                        style = OneUIXTheme.typography.titleMedium.copy(fontSize = 17.sp),
+                        style = OneuixTheme.typography.titleMedium.copy(fontSize = 17.sp),
                         color = colors.onSurface,
                         modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 12.dp),
                     )
@@ -113,14 +113,14 @@ fun OneUIXDialog(
                 if (message != null) {
                     Text(
                         message,
-                        style = OneUIXTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 22.sp),
+                        style = OneuixTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 22.sp),
                         color = extras.dialogBody,
                         modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = if (title == null) 24.dp else 0.dp, bottom = 16.dp),
                     )
                 }
                 if (content != null) {
                     val column = this
-                    CompositionLocalProvider(LocalOneUIXDialogDismiss provides { after -> close(after) }) { content(column) }
+                    CompositionLocalProvider(LocalOneuixDialogDismiss provides { after -> close(after) }) { content(column) }
                 }
                 if (buttons.isNotEmpty()) {
                     Row(
@@ -142,7 +142,7 @@ fun OneUIXDialog(
 
 /** 单按钮/双按钮的便捷重载。 */
 @Composable
-fun OneUIXDialog(
+fun OneuixDialog(
     onDismissRequest: () -> Unit,
     title: String,
     confirmText: String,
@@ -152,32 +152,32 @@ fun OneUIXDialog(
     dismissText: String? = null,
     destructive: Boolean = false,
 ) {
-    OneUIXDialog(
+    OneuixDialog(
         onDismissRequest = onDismissRequest,
         title = title,
         message = message,
         modifier = modifier,
         buttons = listOfNotNull(
-            dismissText?.let { OneUIXDialogButton(it) {} },
-            OneUIXDialogButton(confirmText, destructive = destructive, onClick = onConfirm),
+            dismissText?.let { OneuixDialogButton(it) {} },
+            OneuixDialogButton(confirmText, destructive = destructive, onClick = onConfirm),
         ),
     )
 }
 
 @Composable
-private fun DialogButton(button: OneUIXDialogButton, textSize: androidx.compose.ui.unit.TextUnit, modifier: Modifier, onClick: () -> Unit) {
-    val extras = OneUIXTheme.extras
+private fun DialogButton(button: OneuixDialogButton, textSize: androidx.compose.ui.unit.TextUnit, modifier: Modifier, onClick: () -> Unit) {
+    val extras = OneuixTheme.extras
     // sesl_dialog_btn_default_borderless_recoil_background：左右内缩 4dp、圆角 26dp 的高亮 + 0.96 回弹
     Text(
         button.text,
-        style = OneUIXTheme.typography.labelLarge.copy(fontSize = textSize),
-        color = if (button.destructive) extras.destructive else OneUIXTheme.colors.onSurface,
+        style = OneuixTheme.typography.labelLarge.copy(fontSize = textSize),
+        color = if (button.destructive) extras.destructive else OneuixTheme.colors.onSurface,
         textAlign = TextAlign.Center,
         maxLines = 2,
         modifier = modifier
             .padding(horizontal = 4.dp)
             .clip(RoundedCornerShape(26.dp))
-            .oneUIXClickable(role = Role.Button, recoil = OneUIXRecoil.Button, onClick = onClick)
+            .oneuixClickable(role = Role.Button, recoil = OneuixRecoil.Button, onClick = onClick)
             .heightIn(min = 36.dp)
             .padding(horizontal = 14.dp, vertical = 8.dp),
     )

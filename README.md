@@ -1,4 +1,4 @@
-# OneUIX
+# Oneuix
 
 面向 Android 的 One UI 风格 Jetpack Compose 组件库。当前为 **0.1.0 基础原型**，API 尚不稳定，未发布 Maven 制品。
 
@@ -18,13 +18,13 @@
 
 | 分类 | 组件 |
 | --- | --- |
-| 页面 | `OneUIXTheme`、`OneUIXScaffold`、`OneUIXTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneUIXBottomNavigation`、`OneUIXBottomBar`、`OneUIXTabRow` |
-| 基础 | `OneUIXButton`、`OneUIXIconButton`、`OneUIXCard`、`OneUIXBadge`、`OneUIXTooltipBox` |
-| 选择 | `OneUIXSwitch`（可拖动）、`OneUIXCheckbox`、`OneUIXRadioButton`、`OneUIXSlider`、`OneUIXNumberPicker`、`OneUIXColorPicker` |
-| 输入 | `OneUIXTextField`、`OneUIXSearchField`（带清除键）、`OneUIXSearchBar`（工具栏搜索模式） |
-| 浮层 | `OneUIXDialog`、`OneUIXColorPickerDialog`、`OneUIXBottomSheet`、`OneUIXPopupMenu`、`OneUIXSnackbarHost` |
-| 反馈 | `OneUIXCircularProgressIndicator`、`OneUIXLinearProgressIndicator`、`OneUIXPullToRefresh`、`Modifier.oneUIXScrollbar` |
-| 交互 | `Modifier.oneUIXClickable / oneUIXToggleable / oneUIXSelectable`：One UI 按压高亮 + 回弹缩放 |
+| 页面 | `OneuixTheme`、`OneuixScaffold`、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixBottomBar`、`OneuixTabRow` |
+| 基础 | `OneuixButton`、`OneuixIconButton`、`OneuixCard`、`OneuixBadge`、`OneuixTooltipBox` |
+| 选择 | `OneuixSwitch`（可拖动）、`OneuixCheckbox`、`OneuixRadioButton`、`OneuixSlider`、`OneuixNumberPicker`、`OneuixColorPicker` |
+| 输入 | `OneuixTextField`、`OneuixSearchField`（带清除键）、`OneuixSearchBar`（工具栏搜索模式） |
+| 浮层 | `OneuixDialog`、`OneuixColorPickerDialog`、`OneuixBottomSheet`、`OneuixPopupMenu`、`OneuixSnackbarHost` |
+| 反馈 | `OneuixCircularProgressIndicator`、`OneuixLinearProgressIndicator`、`OneuixPullToRefresh`、`Modifier.oneuixScrollbar` |
+| 交互 | `Modifier.oneuixClickable / oneuixToggleable / oneuixSelectable`：One UI 按压高亮 + 回弹缩放 |
 
 ### oneuix-preference 组件
 
@@ -32,7 +32,7 @@
 `CheckboxPreference`、`RadioPreference`、`DropdownPreference`、`SpinnerPreference`（选项带图标与说明）、`ListPreference`（对话框单选）、`SliderPreference`、`SegmentedButtonPreference`、`ThemeSelectPreference`、
 `ActionButtonsPreference`、`BannerPreference`、`TipLinkPreference`、`FooterPreference`。
 
-动效时长与曲线集中在 `OneUIXMotion`（页面切换 450ms、按压 100ms / 回弹 350ms、对话框、弹出菜单、提示等），取自解包的 SESL `anim` / `interpolator` 资源。
+动效时长与曲线集中在 `OneuixMotion`（页面切换 450ms、按压 100ms / 回弹 350ms、对话框、弹出菜单、提示等），取自解包的 SESL `anim` / `interpolator` 资源。
 设计依据见 [docs/architecture.md](docs/architecture.md)。
 
 ## 环境与构建
@@ -67,16 +67,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import io.github.oneuix.compose.layout.OneUIXScaffold
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.layout.OneuixScaffold
+import io.github.oneuix.compose.theme.OneuixTheme
 import io.github.oneuix.preference.*
 
 @Composable
 fun Settings() {
     var enabled by rememberSaveable { mutableStateOf(true) }
     var volume by rememberSaveable { mutableStateOf(0.4f) }
-    OneUIXTheme {
-        OneUIXScaffold(title = "设置") { padding ->
+    OneuixTheme {
+        OneuixScaffold(title = "设置") { padding ->
             LazyColumn(Modifier.padding(padding)) {
                 item {
                     SwitchBarPreference("WLAN", enabled, { enabled = it }, summary = "已连接")
@@ -109,7 +109,7 @@ fun Settings() {
 
 - 设置项：最小高 56dp、行内边距 12dp/2dp、图标 36dp（槽 56dp）、文本上下 14dp。
 - 分组标题：13sp 半粗，起点 12dp，上 13dp / 下 5dp，颜色 `#848487`（浅）/ `#99999E`（深）；该实测色对页面底色约 3.3:1，
-  需要 WCAG AA 时改传 `OneUIXTheme.colors.onSurfaceVariant`。
+  需要 WCAG AA 时改传 `OneuixTheme.colors.onSurfaceVariant`。
 - 分割线：1dp，左右各内缩 10dp。
 - 顶栏：收起 64dp、展开 179dp、顶部内边距 8dp、标题内缩 28dp，大标题 34sp 折起到 22sp，副标题 15sp。
 - 开关：轨道 35×20dp、圆角 10dp，滑块 20dp 圆 + 2dp 描边，打开时轨道与描边取主色。
@@ -136,5 +136,5 @@ fun Settings() {
 对外命名空间 `io.github.oneuix` 为暂定，不代表对应 GitHub 组织或制品已注册。
 ## 致谢
 
-- [miuix](https://github.com/miuix-kotlin-multiplatform/miuix)：OneUIX 的模块划分（基础 UI / 设置组件 / 示例）、组件覆盖范围和示例应用的组织方式都参考了 miuix。miuix 是一个出色的 HyperOS 风格 Compose 组件库，感谢它的作者与贡献者。OneUIX 不依赖 miuix，也没有复制它的代码。
+- [miuix](https://github.com/miuix-kotlin-multiplatform/miuix)：本项目很大程度上参考了Miuix的思路和经验，感谢该项目的所有贡献者所做出的努力，Miuix是一个出色的项目，我们向其学习。
 - Samsung One UI 公开的设计规范，为组件的样式与交互提供了依据。

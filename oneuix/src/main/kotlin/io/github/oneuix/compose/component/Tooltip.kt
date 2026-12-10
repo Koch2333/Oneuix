@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
-import io.github.oneuix.compose.theme.OneUIXMotion
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixMotion
+import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.delay
 
 /**
@@ -33,7 +33,7 @@ import kotlinx.coroutines.delay
  * 文字 14sp 与停留 1.5s 为 [D]。
  */
 @Composable
-fun OneUIXTooltipBox(
+fun OneuixTooltipBox(
     text: String,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
@@ -44,11 +44,11 @@ fun OneUIXTooltipBox(
     LaunchedEffect(visible) {
         if (visible) {
             showing = true
-            alpha.animateTo(1f, tween(OneUIXMotion.TooltipFadeMillis, easing = LinearOutSlowInEasing))
+            alpha.animateTo(1f, tween(OneuixMotion.TooltipFadeMillis, easing = LinearOutSlowInEasing))
             delay(1500)
             visible = false
         } else if (showing) {
-            alpha.animateTo(0f, tween(OneUIXMotion.TooltipFadeMillis, easing = FastOutLinearInEasing))
+            alpha.animateTo(0f, tween(OneuixMotion.TooltipFadeMillis, easing = FastOutLinearInEasing))
             showing = false
         }
     }
@@ -57,7 +57,7 @@ fun OneUIXTooltipBox(
         content()
         if (showing) {
             Popup(alignment = Alignment.TopCenter, offset = IntOffset(0, offsetY), onDismissRequest = { visible = false }) {
-                val extras = OneUIXTheme.extras
+                val extras = OneuixTheme.extras
                 Box(
                     Modifier
                         .graphicsLayer { this.alpha = alpha.value; translationY = -size.height }

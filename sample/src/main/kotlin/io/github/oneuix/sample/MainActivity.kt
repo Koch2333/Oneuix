@@ -16,10 +16,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
-import io.github.oneuix.compose.component.OneUIXBottomNavigation
-import io.github.oneuix.compose.component.OneUIXNavItem
-import io.github.oneuix.compose.layout.OneUIXTransitions
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.OneuixBottomNavigation
+import io.github.oneuix.compose.component.OneuixNavItem
+import io.github.oneuix.compose.layout.OneuixTransitions
+import io.github.oneuix.compose.theme.OneuixTheme
 
 enum class ThemeMode(val label: String) { System("跟随系统"), Light("浅色"), Dark("深色") }
 
@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
                 else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            OneUIXTheme(darkTheme = dark) {
+            OneuixTheme(darkTheme = dark) {
                 SampleApp(mode = mode, onModeChange = { mode = it })
             }
         }
@@ -60,7 +60,7 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
     AnimatedContent(
         targetState = stack,
         transitionSpec = {
-            if (targetState.length > initialState.length) OneUIXTransitions.forward() else OneUIXTransitions.backward()
+            if (targetState.length > initialState.length) OneuixTransitions.forward() else OneuixTransitions.backward()
         },
         label = "route",
     ) { current ->
@@ -82,7 +82,7 @@ private fun MainShell(
     onModeChange: (ThemeMode) -> Unit,
     open: (Demo) -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().background(OneUIXTheme.colors.background)) {
+    Column(Modifier.fillMaxSize().background(OneuixTheme.colors.background)) {
         Box(
             Modifier
                 .weight(1f)
@@ -101,12 +101,12 @@ private fun MainShell(
                 }
             }
         }
-        OneUIXBottomNavigation(
+        OneuixBottomNavigation(
             items = listOf(
-                OneUIXNavItem("主页", icon = { Glyph(GlyphKind.Home) }),
-                OneUIXNavItem("颜色", icon = { Glyph(GlyphKind.Palette) }),
-                OneUIXNavItem("文字", icon = { Glyph(GlyphKind.Text) }),
-                OneUIXNavItem("设置", icon = { Glyph(GlyphKind.Settings) }),
+                OneuixNavItem("主页", icon = { Glyph(GlyphKind.Home) }),
+                OneuixNavItem("颜色", icon = { Glyph(GlyphKind.Palette) }),
+                OneuixNavItem("文字", icon = { Glyph(GlyphKind.Text) }),
+                OneuixNavItem("设置", icon = { Glyph(GlyphKind.Settings) }),
             ),
             selectedIndex = tab,
             onSelect = onTabChange,

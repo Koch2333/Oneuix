@@ -45,7 +45,7 @@ import kotlin.math.roundToInt
  * 色板的具体色值在 SESL 代码里硬编码，此处按「首列灰阶 + 10 个色相 × 10 档明度」生成 [D]。
  */
 @Composable
-fun OneUIXColorPicker(
+fun OneuixColorPicker(
     color: Color,
     onColorChange: (Color) -> Unit,
     modifier: Modifier = Modifier,
@@ -69,7 +69,7 @@ fun OneUIXColorPicker(
     val current = hsvToColor(hsv, alpha)
 
     Column(modifier.widthIn(max = 320.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        OneUIXTabRow(listOf("色板", "光谱"), tab, { tab = it })
+        OneuixTabRow(listOf("色板", "光谱"), tab, { tab = it })
         Spacer(Modifier.height(16.dp))
         Box(Modifier.height(277.dp), contentAlignment = Alignment.Center) {
             if (tab == 0) {
@@ -106,7 +106,7 @@ fun OneUIXColorPicker(
 
 /** 弹出式颜色选择对话框：取消 / 完成。 */
 @Composable
-fun OneUIXColorPickerDialog(
+fun OneuixColorPickerDialog(
     initialColor: Color,
     onDismissRequest: () -> Unit,
     onColorSelected: (Color) -> Unit,
@@ -115,15 +115,15 @@ fun OneUIXColorPickerDialog(
     showOpacity: Boolean = true,
 ) {
     var picked by remember { mutableStateOf(initialColor) }
-    OneUIXDialog(
+    OneuixDialog(
         onDismissRequest = onDismissRequest,
         title = title,
         buttons = listOf(
-            OneUIXDialogButton("取消") { onDismissRequest() },
-            OneUIXDialogButton("完成") { onColorSelected(picked); onDismissRequest() },
+            OneuixDialogButton("取消") { onDismissRequest() },
+            OneuixDialogButton("完成") { onColorSelected(picked); onDismissRequest() },
         ),
     ) {
-        OneUIXColorPicker(
+        OneuixColorPicker(
             color = picked,
             onColorChange = { picked = it },
             initialColor = initialColor,
@@ -355,7 +355,7 @@ private fun RecentColors(colors: List<Color>, onPick: (Color) -> Unit) {
                         .size(40.dp)
                         .clip(CircleShape)
                         .background(c ?: if (dark) Color(0xFF3B3B3B) else Color(0xFFE6E6E6))
-                        .then(if (c != null) Modifier.oneUIXClickable(recoil = OneUIXRecoil.Button) { onPick(c) } else Modifier),
+                        .then(if (c != null) Modifier.oneuixClickable(recoil = OneuixRecoil.Button) { onPick(c) } else Modifier),
                 )
             }
         }

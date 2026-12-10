@@ -7,7 +7,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 页面骨架：自绘折叠顶栏 + Material3 Scaffold 的侵入与 Insets 处理。
@@ -19,7 +19,7 @@ import io.github.oneuix.compose.theme.OneUIXTheme
  * 二级页保持默认的起点对齐。
  */
 @Composable
-fun OneUIXScaffold(
+fun OneuixScaffold(
     title: String,
     modifier: Modifier = Modifier,
     navigationIcon: (@Composable () -> Unit)? = null,
@@ -37,14 +37,14 @@ fun OneUIXScaffold(
     val expandedHeight = (configuration.screenHeightDp.dp * 0.39f -
         WindowInsets.statusBars.asPaddingValues().calculateTopPadding())
         .coerceIn(220.dp, 420.dp)
-    val state = rememberOneUIXTopAppBarState(expandedHeight = expandedHeight, collapsedByDefault = collapsedByDefault)
-    val connection = rememberOneUIXTopAppBarNestedScrollConnection(state)
+    val state = rememberOneuixTopAppBarState(expandedHeight = expandedHeight, collapsedByDefault = collapsedByDefault)
+    val connection = rememberOneuixTopAppBarNestedScrollConnection(state)
     Scaffold(
         modifier = modifier.nestedScroll(connection),
-        containerColor = OneUIXTheme.colors.background,
-        contentColor = OneUIXTheme.colors.onBackground,
+        containerColor = OneuixTheme.colors.background,
+        contentColor = OneuixTheme.colors.onBackground,
         topBar = {
-            OneUIXTopAppBar(
+            OneuixTopAppBar(
                 title = title,
                 subtitle = subtitle,
                 state = state,

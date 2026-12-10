@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * One UI 滑杆（SeslSeekBar）。普通样式：轨道 3dp（sesl_seekbar_track_height）、滑块 13dp 带 2dp 主色描边；
@@ -19,7 +19,7 @@ import io.github.oneuix.compose.theme.OneUIXTheme
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OneUIXSlider(
+fun OneuixSlider(
     value: Float,
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
@@ -29,9 +29,9 @@ fun OneUIXSlider(
     thick: Boolean = false,
     onValueChangeFinished: (() -> Unit)? = null,
 ) {
-    val dimensions = OneUIXTheme.dimensions
-    val colors = OneUIXTheme.colors
-    val extras = OneUIXTheme.extras
+    val dimensions = OneuixTheme.dimensions
+    val colors = OneuixTheme.colors
+    val extras = OneuixTheme.extras
     val trackHeight = if (thick) dimensions.thickSliderTrackHeight else dimensions.sliderTrackHeight
     val thumbSize = if (thick) dimensions.thickSliderThumbSize else dimensions.sliderThumbSize
     fun fractionOf(raw: Float): Float {

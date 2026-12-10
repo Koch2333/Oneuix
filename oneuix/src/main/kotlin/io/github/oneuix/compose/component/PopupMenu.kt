@@ -22,12 +22,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
-import io.github.oneuix.compose.theme.OneUIXMotion
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixMotion
+import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.launch
 
 /** 弹出菜单的一项。[checked] 为 true 时文字用主色（sesl_popup_menu_item_text_color_checked）。 */
-data class OneUIXMenuItem(
+data class OneuixMenuItem(
     val text: String,
     val checked: Boolean = false,
     val enabled: Boolean = true,
@@ -42,7 +42,7 @@ data class OneUIXMenuItem(
 
 /**
  * One UI 弹出菜单 / 下拉列表（SeslMenuPopupHelper / SeslListPopupWindow）。
- * 放在锚点的父布局里（如 `Box { 锚点; OneUIXPopupMenu(...) }`），默认贴锚点的右上角弹出。
+ * 放在锚点的父布局里（如 `Box { 锚点; OneuixPopupMenu(...) }`），默认贴锚点的右上角弹出。
  *
  * 几何（sesl_menu_popup_* / sesl_popup_menu_*）：圆角 26dp、阴影 8dp、最小宽 168dp、最大高 464dp、
  * 首末项额外上下 6dp；每项最小高 44dp、左右 24dp、上下 11.5dp、文字 16sp；
@@ -52,30 +52,30 @@ data class OneUIXMenuItem(
  * 收起缩放到 0.8 200ms sine_in_out_33 + 淡出 200ms；缩放支点在锚点一侧。
  */
 @Composable
-fun OneUIXPopupMenu(
+fun OneuixPopupMenu(
     expanded: Boolean,
     onDismissRequest: () -> Unit,
-    items: List<OneUIXMenuItem>,
+    items: List<OneuixMenuItem>,
     modifier: Modifier = Modifier,
     alignment: Alignment = Alignment.TopEnd,
     offset: IntOffset = IntOffset.Zero,
 ) {
-    val scale = remember { Animatable(OneUIXMotion.PopupInitialScale) }
+    val scale = remember { Animatable(OneuixMotion.PopupInitialScale) }
     val alpha = remember { Animatable(0f) }
     var showing by remember { mutableStateOf(false) }
     LaunchedEffect(expanded) {
         if (expanded) {
             showing = true
-            launch { alpha.animateTo(1f, tween(OneUIXMotion.PopupFadeMillis, easing = LinearEasing)) }
-            scale.animateTo(1f, tween(OneUIXMotion.PopupEnterScaleMillis, easing = OneUIXMotion.Elastic50))
+            launch { alpha.animateTo(1f, tween(OneuixMotion.PopupFadeMillis, easing = LinearEasing)) }
+            scale.animateTo(1f, tween(OneuixMotion.PopupEnterScaleMillis, easing = OneuixMotion.Elastic50))
         } else if (showing) {
-            launch { alpha.animateTo(0f, tween(OneUIXMotion.PopupFadeMillis, easing = LinearEasing)) }
-            scale.animateTo(OneUIXMotion.PopupInitialScale, tween(OneUIXMotion.PopupExitScaleMillis, easing = OneUIXMotion.SineInOut33))
+            launch { alpha.animateTo(0f, tween(OneuixMotion.PopupFadeMillis, easing = LinearEasing)) }
+            scale.animateTo(OneuixMotion.PopupInitialScale, tween(OneuixMotion.PopupExitScaleMillis, easing = OneuixMotion.SineInOut33))
             showing = false
         }
     }
     if (!showing) return
-    val extras = OneUIXTheme.extras
+    val extras = OneuixTheme.extras
     val origin = TransformOrigin(
         pivotFractionX = if (alignment == Alignment.TopStart || alignment == Alignment.BottomStart) 0f else 1f,
         pivotFractionY = if (alignment == Alignment.BottomStart || alignment == Alignment.BottomEnd) 1f else 0f,
@@ -106,14 +106,14 @@ fun OneUIXPopupMenu(
         ) {
             items.forEach { item ->
                 val textColor = when {
-                        !item.enabled -> OneUIXTheme.colors.onSurface.copy(alpha = 0.4f)
-                        item.checked -> OneUIXTheme.colors.primary
-                        else -> OneUIXTheme.colors.onSurface
+                        !item.enabled -> OneuixTheme.colors.onSurface.copy(alpha = 0.4f)
+                        item.checked -> OneuixTheme.colors.primary
+                        else -> OneuixTheme.colors.onSurface
                 }
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .oneUIXClickable(enabled = item.enabled, role = Role.Button, recoil = OneUIXRecoil.None) {
+                        .oneuixClickable(enabled = item.enabled, role = Role.Button, recoil = OneuixRecoil.None) {
                             item.onClick()
                             onDismissRequest()
                         }
@@ -131,7 +131,7 @@ fun OneUIXPopupMenu(
                             Text(
                                 item.summary,
                                 fontSize = 13.sp,
-                                color = OneUIXTheme.colors.onSurfaceVariant.copy(alpha = if (item.enabled) 1f else 0.4f),
+                                color = OneuixTheme.colors.onSurfaceVariant.copy(alpha = if (item.enabled) 1f else 0.4f),
                             )
                         }
                     }
@@ -141,7 +141,7 @@ fun OneUIXPopupMenu(
                         Modifier
                             .padding(horizontal = 12.dp, vertical = 7.25.dp)
                             .fillMaxWidth()
-                            .height(OneUIXTheme.dimensions.dividerThickness)
+                            .height(OneuixTheme.dimensions.dividerThickness)
                             .background(extras.popupDivider),
                     )
                 }

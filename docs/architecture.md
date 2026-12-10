@@ -21,7 +21,7 @@
 - 实际阅读范围：仓库 README、根目录 `settings.gradle.kts`。未完成内部组件实现审计；不能把本工程描述为移植版。
 - 上游标注 Apache-2.0。当前仅参考分层思想，没有复制上游源码或素材。若后续引入代码，必须核对对应版本许可证并保留所需声明。
 
-miuix 当前按 core、ui、preference、材质效果、导航及各平台示例划分多个模块。OneUIX 第一阶段仅保留与 Android 基础库直接相关的 UI、preference、sample 三层。不照搬跨平台及效果模块，避免空壳架构。
+miuix 当前按 core、ui、preference、材质效果、导航及各平台示例划分多个模块。Oneuix 第一阶段仅保留与 Android 基础库直接相关的 UI、preference、sample 三层。不照搬跨平台及效果模块，避免空壳架构。
 
 ## 依赖方向
 
@@ -56,7 +56,7 @@ sample → oneuix-preference → oneuix → Compose Foundation / Material 3
 
 ## API 原则
 
-- `OneUIXTheme` 同时提供颜色、字体、形状、尺寸及附加语义色（`extras`），桥接 MaterialTheme，使现有 Material 组件能自然嵌入。
+- `OneuixTheme` 同时提供颜色、字体、形状、尺寸及附加语义色（`extras`），桥接 MaterialTheme，使现有 Material 组件能自然嵌入。
 - 状态提升，组件不读写业务设置，不私自持久化。
 - 保留 Modifier 与内容插槽，允许业务扩展；不在基础阶段设计全能的配置对象。
 - 优先复用成熟的滚动、触摸及语义实现，再逐步替换需要差异化的绘制和动效。

@@ -9,13 +9,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.component.LocalOneUIXDialogDismiss
-import io.github.oneuix.compose.component.OneUIXDialog
-import io.github.oneuix.compose.component.OneUIXDialogButton
-import io.github.oneuix.compose.component.OneUIXMenuItem
-import io.github.oneuix.compose.component.OneUIXPopupMenu
-import io.github.oneuix.compose.component.oneUIXClickable
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.LocalOneuixDialogDismiss
+import io.github.oneuix.compose.component.OneuixDialog
+import io.github.oneuix.compose.component.OneuixDialogButton
+import io.github.oneuix.compose.component.OneuixMenuItem
+import io.github.oneuix.compose.component.OneuixPopupMenu
+import io.github.oneuix.compose.component.oneuixClickable
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /** [SpinnerPreference] 的一个选项：标题 + 可选说明 + 可选图标。 */
 data class SpinnerEntry(
@@ -26,7 +26,7 @@ data class SpinnerEntry(
 
 /**
  * 带图标 / 说明的下拉选择行（SettingsSpinnerPreference 的富内容版本，对应 miuix 的 SpinnerPreference）。
- * 行本身显示当前项标题（主色摘要）；弹出的 [OneUIXPopupMenu] 每项可带 24dp 图标与 13sp 说明。
+ * 行本身显示当前项标题（主色摘要）；弹出的 [OneuixPopupMenu] 每项可带 24dp 图标与 13sp 说明。
  */
 @Composable
 fun SpinnerPreference(
@@ -43,17 +43,17 @@ fun SpinnerPreference(
         PreferenceRow(
             title = title,
             summary = entries.getOrNull(selectedIndex)?.title,
-            summaryColor = OneUIXTheme.colors.primary,
+            summaryColor = OneuixTheme.colors.primary,
             enabled = enabled,
             leading = leading,
-            modifier = Modifier.oneUIXClickable(enabled = enabled, role = Role.DropdownList) { expanded = true },
+            modifier = Modifier.oneuixClickable(enabled = enabled, role = Role.DropdownList) { expanded = true },
         )
-        OneUIXPopupMenu(
+        OneuixPopupMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             alignment = Alignment.TopEnd,
             items = entries.mapIndexed { index, entry ->
-                OneUIXMenuItem(
+                OneuixMenuItem(
                     entry.title,
                     checked = index == selectedIndex,
                     summary = entry.summary,
@@ -66,7 +66,7 @@ fun SpinnerPreference(
 
 /**
  * 对话框单选（androidx ListPreference 在 One UI 上的样子，对应 miuix 的 Window 版 Dropdown/Spinner）：
- * 行的摘要以主色显示当前项；点按弹出 [OneUIXDialog]，里面是单选列表，点某项即选中并带动画关闭，只有一个「取消」按钮。
+ * 行的摘要以主色显示当前项；点按弹出 [OneuixDialog]，里面是单选列表，点某项即选中并带动画关闭，只有一个「取消」按钮。
  */
 @Composable
 fun ListPreference(
@@ -84,17 +84,17 @@ fun ListPreference(
     PreferenceRow(
         title = title,
         summary = entries.getOrNull(selectedIndex),
-        summaryColor = OneUIXTheme.colors.primary,
+        summaryColor = OneuixTheme.colors.primary,
         enabled = enabled,
-        modifier = modifier.oneUIXClickable(enabled = enabled, role = Role.DropdownList) { open = true },
+        modifier = modifier.oneuixClickable(enabled = enabled, role = Role.DropdownList) { open = true },
     )
     if (open) {
-        OneUIXDialog(
+        OneuixDialog(
             onDismissRequest = { open = false },
             title = dialogTitle,
-            buttons = listOf(OneUIXDialogButton(dismissText) {}),
+            buttons = listOf(OneuixDialogButton(dismissText) {}),
         ) {
-            val dismiss = LocalOneUIXDialogDismiss.current
+            val dismiss = LocalOneuixDialogDismiss.current
             entries.forEachIndexed { index, entry ->
                 RadioPreference(
                     entry,

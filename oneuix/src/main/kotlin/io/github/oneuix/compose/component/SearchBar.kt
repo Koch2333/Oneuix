@@ -17,7 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * One UI 工具栏搜索模式（SeslSearchView 放进 Toolbar 时的样子，对应 miuix 的 SearchBar）。
@@ -30,7 +30,7 @@ import io.github.oneuix.compose.theme.OneUIXTheme
  * 自带状态栏 inset；出现时自动聚焦并弹出键盘。
  */
 @Composable
-fun OneUIXSearchBar(
+fun OneuixSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     onClose: () -> Unit,
@@ -42,17 +42,17 @@ fun OneUIXSearchBar(
     val focus = remember { FocusRequester() }
     if (autoFocus) LaunchedEffect(Unit) { focus.requestFocus() }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val iconColor = OneUIXTheme.colors.onSurface
+    val iconColor = OneuixTheme.colors.onSurface
     Row(
         modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.statusBars)
-            .padding(top = OneUIXTheme.dimensions.appBarTopPadding)
+            .padding(top = OneuixTheme.dimensions.appBarTopPadding)
             .height(64.dp)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        OneUIXIconButton(onClick = onClose, modifier = Modifier.semantics { contentDescription = "返回" }) {
+        OneuixIconButton(onClick = onClose, modifier = Modifier.semantics { contentDescription = "返回" }) {
             Canvas(Modifier.size(24.dp)) {
                 val s = size.minDimension
                 val stroke = 2.dp.toPx()
@@ -63,7 +63,7 @@ fun OneUIXSearchBar(
             }
         }
         Spacer(Modifier.width(4.dp))
-        OneUIXSearchField(
+        OneuixSearchField(
             value = query,
             onValueChange = onQueryChange,
             hint = hint,

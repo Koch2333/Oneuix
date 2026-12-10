@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 分组内小标题，对应 SecSubHeaderPreference。放在卡片内部、行与行之间，
@@ -17,10 +17,10 @@ import io.github.oneuix.compose.theme.OneUIXTheme
 fun SubHeaderPreference(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = OneUIXTheme.typography.bodyMedium.copy(fontSize = 14.sp),
-        color = OneUIXTheme.colors.primary,
+        style = OneuixTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+        color = OneuixTheme.colors.primary,
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = OneUIXTheme.dimensions.rowPaddingStart, end = OneUIXTheme.dimensions.rowPaddingEnd, top = 12.dp, bottom = 4.dp),
+            .padding(start = OneuixTheme.dimensions.rowPaddingStart, end = OneuixTheme.dimensions.rowPaddingEnd, top = 12.dp, bottom = 4.dp),
     )
 }

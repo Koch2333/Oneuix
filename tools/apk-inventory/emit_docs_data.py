@@ -3,7 +3,7 @@
 
 Usage: python emit_docs_data.py <dumps_root> <docs_data_dir>
 
-注意：下面的资源清单就是 OneUIX 代码实际采用的 token，新增 token 时同步改这里和 docs/design-tokens.md。
+注意：下面的资源清单就是 Oneuix 代码实际采用的 token，新增 token 时同步改这里和 docs/design-tokens.md。
 """
 import csv
 import os

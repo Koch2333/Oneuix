@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
-import io.github.oneuix.compose.component.OneUIXCheckbox
-import io.github.oneuix.compose.component.oneUIXToggleable
+import io.github.oneuix.compose.component.OneuixCheckbox
+import io.github.oneuix.compose.component.oneuixToggleable
 
 /**
  * 勾选行（SeslCheckBoxPreference）：整行可点，圆形勾选框在行尾（widget_frame）。
@@ -26,7 +26,7 @@ fun CheckboxPreference(
         summary = summary,
         summaryColor = summaryColor,
         enabled = enabled,
-        modifier = modifier.oneUIXToggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange),
-        trailing = { OneUIXCheckbox(checked = checked, onCheckedChange = null, enabled = enabled) },
+        modifier = modifier.oneuixToggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange),
+        trailing = { OneuixCheckbox(checked = checked, onCheckedChange = null, enabled = enabled) },
     )
 }

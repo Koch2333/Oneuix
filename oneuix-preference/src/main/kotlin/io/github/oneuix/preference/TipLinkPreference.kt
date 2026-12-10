@@ -9,8 +9,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.component.oneUIXClickable
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.oneuixClickable
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * "了解更多"式提示链接（对应 SecTipLinkView / `TextAppearance.Footer.Title.SettingsLib`）。
@@ -22,16 +22,16 @@ fun TipLinkPreference(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val dimensions = OneUIXTheme.dimensions
+    val dimensions = OneuixTheme.dimensions
     Text(
         text = text,
-        style = OneUIXTheme.typography.bodyMedium.copy(fontSize = 14.sp),
-        color = OneUIXTheme.colors.primary,
+        style = OneuixTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+        color = OneuixTheme.colors.primary,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
             .fillMaxWidth()
-            .oneUIXClickable(role = Role.Button, onClick = onClick)
+            .oneuixClickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 48.dp)
             .padding(horizontal = dimensions.rowPaddingStart, vertical = dimensions.footerTextPaddingBottom),
     )

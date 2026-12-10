@@ -5,14 +5,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import io.github.oneuix.compose.component.OneUIXMenuItem
-import io.github.oneuix.compose.component.OneUIXPopupMenu
-import io.github.oneuix.compose.component.oneUIXClickable
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.OneuixMenuItem
+import io.github.oneuix.compose.component.OneuixPopupMenu
+import io.github.oneuix.compose.component.oneuixClickable
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 下拉选择行（SeslDropDownPreference / SettingsSpinnerPreference）：
- * 摘要以主色显示当前选项；点按在行尾弹出 [OneUIXPopupMenu]，当前项以主色标出。
+ * 摘要以主色显示当前选项；点按在行尾弹出 [OneuixPopupMenu]，当前项以主色标出。
  */
 @Composable
 fun DropdownPreference(
@@ -28,16 +28,16 @@ fun DropdownPreference(
         PreferenceRow(
             title = title,
             summary = entries.getOrNull(selectedIndex),
-            summaryColor = OneUIXTheme.colors.primary,
+            summaryColor = OneuixTheme.colors.primary,
             enabled = enabled,
-            modifier = Modifier.oneUIXClickable(enabled = enabled, role = Role.DropdownList) { expanded = true },
+            modifier = Modifier.oneuixClickable(enabled = enabled, role = Role.DropdownList) { expanded = true },
         )
-        OneUIXPopupMenu(
+        OneuixPopupMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             alignment = Alignment.TopEnd,
             items = entries.mapIndexed { index, entry ->
-                OneUIXMenuItem(entry, checked = index == selectedIndex) { onSelect(index) }
+                OneuixMenuItem(entry, checked = index == selectedIndex) { onSelect(index) }
             },
         )
     }

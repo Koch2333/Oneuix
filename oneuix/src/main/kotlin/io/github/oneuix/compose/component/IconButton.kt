@@ -12,14 +12,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /**
  * 图标按钮（标题栏动作按钮，Base.V29.Widget.AppCompat.ActionButton）：48dp 触控区、圆形 SeslRecoil 高亮、
  * 按下回弹 0.96（stateListAnimator = sesl_recoil_button_selector）。图标建议 24dp。
  */
 @Composable
-fun OneUIXIconButton(
+fun OneuixIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -29,10 +29,10 @@ fun OneUIXIconButton(
         modifier
             .size(48.dp)
             .clip(CircleShape)
-            .oneUIXClickable(enabled = enabled, role = Role.Button, recoil = OneUIXRecoil.Button, onClick = onClick)
+            .oneuixClickable(enabled = enabled, role = Role.Button, recoil = OneuixRecoil.Button, onClick = onClick)
             .alpha(if (enabled) 1f else 0.4f),
         contentAlignment = Alignment.Center,
     ) {
-        CompositionLocalProvider(LocalContentColor provides OneUIXTheme.colors.onSurface) { content() }
+        CompositionLocalProvider(LocalContentColor provides OneuixTheme.colors.onSurface) { content() }
     }
 }

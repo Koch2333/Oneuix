@@ -13,8 +13,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.component.OneUIXRadioButton
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.OneuixRadioButton
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /** [ThemeSelectPreference] 的一个选项。 */
 data class ThemeOption(
@@ -45,9 +45,9 @@ fun ThemeSelectPreference(
             ) {
                 option.preview()
                 Spacer(Modifier.height(8.dp))
-                Text(option.label, style = OneUIXTheme.typography.bodyLarge, color = OneUIXTheme.colors.onSurface)
+                Text(option.label, style = OneuixTheme.typography.bodyLarge, color = OneuixTheme.colors.onSurface)
                 Spacer(Modifier.height(8.dp))
-                OneUIXRadioButton(selected = option.selected)
+                OneuixRadioButton(selected = option.selected)
             }
         }
     }
@@ -72,7 +72,7 @@ fun ThemePreviewMock(dark: Boolean, modifier: Modifier = Modifier) {
         ) {
             repeat(2) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.size(8.dp).clip(CircleShape).background(OneUIXTheme.colors.primary))
+                    Box(Modifier.size(8.dp).clip(CircleShape).background(OneuixTheme.colors.primary))
                     Box(Modifier.weight(1f).height(5.dp).clip(RoundedCornerShape(3.dp)).background(line))
                 }
             }

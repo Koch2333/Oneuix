@@ -16,12 +16,12 @@ import androidx.compose.ui.unit.dp
 
 /**
  * 下拉刷新（SeslSwipeRefreshLayout）：圆形底板 sesl_swipe_refresh_background_*（#FAFAFF / #252528）
- * 中放四点环 [OneUIXCircularProgressIndicator]，随下拉距离下移并淡入，松手后停在顶部转动。
+ * 中放四点环 [OneuixCircularProgressIndicator]，随下拉距离下移并淡入，松手后停在顶部转动。
  * 底板 40dp 与下移距离为 [D]（SeslSwipeRefreshLayout 的尺寸写在代码里）。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OneUIXPullToRefresh(
+fun OneuixPullToRefresh(
     isRefreshing: Boolean,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
@@ -48,7 +48,7 @@ fun OneUIXPullToRefresh(
                     .background(if (dark) Color(0xFF252528) else Color(0xFFFAFAFF), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                OneUIXCircularProgressIndicator()
+                OneuixCircularProgressIndicator()
             }
         },
         content = content,
@@ -57,4 +57,4 @@ fun OneUIXPullToRefresh(
 
 @Composable
 private fun isDarkBackground(): Boolean =
-    io.github.oneuix.compose.theme.OneUIXTheme.colors.background.let { it.red + it.green + it.blue < 1.5f }
+    io.github.oneuix.compose.theme.OneuixTheme.colors.background.let { it.red + it.green + it.blue < 1.5f }

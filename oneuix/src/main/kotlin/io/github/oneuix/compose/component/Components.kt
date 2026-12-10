@@ -30,12 +30,12 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /** 实测 sesl_button_corner_radius = 18dp、sesl_button_text_size = 15sp（labelLarge）。 */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OneUIXButton(
+fun OneuixButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -46,14 +46,14 @@ fun OneUIXButton(
     CompositionLocalProvider(LocalRippleConfiguration provides null) {
     Button(
         onClick = onClick, modifier = modifier
-            .heightIn(min = OneUIXTheme.dimensions.buttonMinHeight)
-            .clip(RoundedCornerShape(OneUIXTheme.dimensions.buttonCornerRadius))
-            .pressOverlay(source, onTop = true, recoil = OneUIXRecoil.Button),
+            .heightIn(min = OneuixTheme.dimensions.buttonMinHeight)
+            .clip(RoundedCornerShape(OneuixTheme.dimensions.buttonCornerRadius))
+            .pressOverlay(source, onTop = true, recoil = OneuixRecoil.Button),
         enabled = enabled,
         interactionSource = source,
-        shape = RoundedCornerShape(OneUIXTheme.dimensions.buttonCornerRadius),
+        shape = RoundedCornerShape(OneuixTheme.dimensions.buttonCornerRadius),
         contentPadding = PaddingValues(
-            horizontal = OneUIXTheme.dimensions.roundButtonPaddingHorizontal,
+            horizontal = OneuixTheme.dimensions.roundButtonPaddingHorizontal,
             vertical = 12.dp,
         ),
         content = content,
@@ -62,12 +62,12 @@ fun OneUIXButton(
 }
 
 @Composable
-fun OneUIXCard(
+fun OneuixCard(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(OneUIXTheme.dimensions.cardCornerRadius),
+    shape: Shape = RoundedCornerShape(OneuixTheme.dimensions.cardCornerRadius),
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Surface(modifier = modifier, shape = shape, color = OneUIXTheme.colors.surface) {
+    Surface(modifier = modifier, shape = shape, color = OneuixTheme.colors.surface) {
         Column(content = content)
     }
 }
@@ -82,16 +82,16 @@ fun OneUIXCard(
  * 触控区在轨道外上下 12dp、左右 6dp。
  */
 @Composable
-fun OneUIXSwitch(
+fun OneuixSwitch(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     tapToToggle: Boolean = true,
 ) {
-    val dimensions = OneUIXTheme.dimensions
-    val colors = OneUIXTheme.colors
-    val extras = OneUIXTheme.extras
+    val dimensions = OneuixTheme.dimensions
+    val colors = OneuixTheme.colors
+    val extras = OneuixTheme.extras
     // 真机录屏（15fps）：点按时滑块与轨道变色约 3 帧完成，约 200ms；同时支持手指拖动滑块。
     val anim = remember { androidx.compose.animation.core.Animatable(if (checked) 1f else 0f) }
     LaunchedEffect(checked) { anim.animateTo(if (checked) 1f else 0f, androidx.compose.animation.core.tween(200)) }
@@ -104,7 +104,7 @@ fun OneUIXSwitch(
     val tapped by source.collectIsPressedAsState()
     var dragging by remember { androidx.compose.runtime.mutableStateOf(false) }
     val pressed = tapped || dragging
-    val halo by animateFloatAsState(if (pressed) 1f else 0f, androidx.compose.animation.core.tween(if (pressed) io.github.oneuix.compose.theme.OneUIXMotion.RecoilPressMillis else io.github.oneuix.compose.theme.OneUIXMotion.RecoilReleaseMillis, easing = if (pressed) io.github.oneuix.compose.theme.OneUIXMotion.RecoilPress else io.github.oneuix.compose.theme.OneUIXMotion.Elastic50), label = "halo")
+    val halo by animateFloatAsState(if (pressed) 1f else 0f, androidx.compose.animation.core.tween(if (pressed) io.github.oneuix.compose.theme.OneuixMotion.RecoilPressMillis else io.github.oneuix.compose.theme.OneuixMotion.RecoilReleaseMillis, easing = if (pressed) io.github.oneuix.compose.theme.OneuixMotion.RecoilPress else io.github.oneuix.compose.theme.OneuixMotion.Elastic50), label = "halo")
     val travelPx = with(androidx.compose.ui.platform.LocalDensity.current) { (dimensions.switchWidth - dimensions.switchTrackHeight).toPx() }
     val interaction = if (onCheckedChange != null) {
         (if (tapToToggle) modifier.toggleable(value = checked, interactionSource = source, indication = null, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange) else modifier)
@@ -170,17 +170,17 @@ fun OneUIXSwitch(
  * （描边 1.5dp，colorControlNormal = #CC99999E）、选中后外圈转主色并加深到 2dp、内点半径 5dp。
  */
 @Composable
-fun OneUIXRadioButton(
+fun OneuixRadioButton(
     selected: Boolean,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
     val progress by animateFloatAsState(targetValue = if (selected) 1f else 0f, label = "radio")
-    val primary = OneUIXTheme.colors.primary
-    val ring = OneUIXTheme.extras.radioRing
+    val primary = OneuixTheme.colors.primary
+    val ring = OneuixTheme.extras.radioRing
     Canvas(
         modifier = modifier
-            .size(OneUIXTheme.dimensions.radioSize)
+            .size(OneuixTheme.dimensions.radioSize)
             .alpha(if (enabled) 1f else 0.38f),
     ) {
         val center = Offset(size.width / 2f, size.height / 2f)

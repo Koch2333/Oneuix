@@ -2,14 +2,14 @@
 
 数值全部来自 [apk-baseline.md](apk-baseline.md) 描述的解包结果，原始表在
 [`data/sesl-dimens.tsv`](data/sesl-dimens.tsv) 与 [`data/sesl-colors.tsv`](data/sesl-colors.tsv)（`value` 列已把 `@color/…`
-引用解析成 ARGB）。代码侧的落点集中在 `OneUIXTheme.kt` 的 `ColorScheme`、`OneUIXDimensions`、`OneUIXExtraColors`
+引用解析成 ARGB）。代码侧的落点集中在 `OneuixTheme.kt` 的 `ColorScheme`、`OneuixDimensions`、`OneuixExtraColors`
 与 `Typography`；`oneuix/src/test/.../MetricTest.kt` 逐条锁定下表的尺寸，防止无声漂移。
 
 ## 颜色
 
 浅色取自 `values/colors.xml`（`sesl_*_light`），深色取自 `values-night/colors.xml`（`sesl_*_dark`）。
 
-| 语义 | 实测资源 | 浅色 | 深色 | OneUIX 落点 | 是否采用 |
+| 语义 | 实测资源 | 浅色 | 深色 | Oneuix 落点 | 是否采用 |
 | --- | --- | --- | --- | --- | --- |
 | 页面底色 | `sesl_background_color_light/dark` | `#FCFCFF` | `#17171A` | `background` | 保留 `#F2F2F2` / `#000000`（见"刻意偏离"） |
 | 圆角面板底色 | `sesl_round_and_bgcolor_light/dark` | `#F1F1F3` | `#010102` | — | 未采用（与卡片模型冲突） |
@@ -17,7 +17,7 @@
 | 主文字 | `sesl_text1_light/dark` | `#010102` | `#FAFAFF` | `onBackground` / `onSurface` | 采用 |
 | 次文字 | `sesl_text4_light/dark` | `#636368` | `#B7B7BB` | `onSurfaceVariant` | 采用 |
 | 分割线 | `sesl_list_divider_color_light/dark` | `#E4E4E7` | `#3A3A3D` | `outlineVariant` | 采用 |
-| 分组标题 | `sesl_list_subheader_text_color(_dark)` | `#848487` | `#99999E` | `OneUIXExtraColors.sectionHeader` | 采用 |
+| 分组标题 | `sesl_list_subheader_text_color(_dark)` | `#848487` | `#99999E` | `OneuixExtraColors.sectionHeader` | 采用 |
 | 强调蓝 | `sesl_blue_color_light/dark` | `#387AFF` | `#387AFF` | `primary` | 未采用（见"刻意偏离"） |
 | 加深强调蓝 | `sesl_blue_dark_color_light` | `#376FDE` | — | — | 未采用 |
 | 控件激活色 | `sesl_control_activated_color` | `#376FDE` | — | — | 未采用 |
@@ -42,7 +42,7 @@
 ### 已知不达 AA 的实测色
 
 分组标题 `#848487` 对 `#F2F2F2` 约 **3.3:1**，对实测页面 `#FCFCFF` 约 3.6:1；深色 `#99999E` 对 `#000000` 约 7.4:1。
-`PreferenceHeader` 因此提供了 `color` 参数，需要 AA 时传 `OneUIXTheme.colors.onSurfaceVariant`（对 `#F2F2F2` 约 5.3:1）。
+`PreferenceHeader` 因此提供了 `color` 参数，需要 AA 时传 `OneuixTheme.colors.onSurfaceVariant`（对 `#F2F2F2` 约 5.3:1）。
 `ThemeTest.sectionHeaderKeepsMeasuredTone` 锁定该比值，避免被悄悄改掉又没人知道原因。
 
 ## 尺寸
@@ -61,7 +61,7 @@
 | 分组卡片圆角 | 28dp | `homepage_preference_corner_radius` | 设置页卡片 |
 | 面板/对话框圆角 | 26dp | `sesl_rounded_corner_radius` | |
 | 按钮 | 圆角 18dp、文字 15sp、最小高 36dp（对话框内） | `sesl_button_corner_radius` / `sesl_button_text_size` / `sesl_dialog_button_min_height` | 页面按钮仍取 48dp 触控下限 |
-| 顶栏 | 收起 64dp、展开 179dp、顶部内边距 8dp、标题内缩 28dp | `sesl_action_bar_default_height`、`sesl_action_bar_top_padding`、`sesl_action_bar_content_inset`、`settingslib_toolbar_layout_height` | 已落到 `OneUIXTopAppBar`（34sp→22sp 折起） |
+| 顶栏 | 收起 64dp、展开 179dp、顶部内边距 8dp、标题内缩 28dp | `sesl_action_bar_default_height`、`sesl_action_bar_top_padding`、`sesl_action_bar_content_inset`、`settingslib_toolbar_layout_height` | 已落到 `OneuixTopAppBar`（34sp→22sp 折起） |
 | 大标题 | 34sp，带副标题 30sp，副标题 15sp，内边距 24dp | `sesl_appbar_extended_*` | 折起后应回到 22sp（未实现） |
 | 对话框 | 标题 17sp、正文 14sp、按钮 18sp、内边距 24dp | `sesl_dialog_*` | |
 | 页面开关条 | 最小高 72dp、圆角 28dp、左右 20dp、上下外边距 16dp、标题间距 24dp | `settingslib_min_switch_bar_height` / `settingslib_switch_bar_radius` / … | 背景 = `primaryContainer`（`settingslib_state_on/off_color`） |
@@ -71,7 +71,7 @@
 | 单选 | 32dp 画布、外圈半径 9dp（描边 1.5dp）、选中内点半径 5dp、选中描边 2dp | `preference_widget_radiobutton.xml`、`sec_widget_list_with_checkbox_size`、`sesl_btn_radio_to_on_000/_026.xml` | |
 | 提示卡 | 圆角 28dp、内边距 20/20/20/8dp、上下外边距 8dp、图标 24dp、标题 20sp、正文 14sp | `settingslib_card_background`、`Banner.Preference/Title/Summary.SettingsLib` | |
 | 说明段 | 行高 58.5dp、文本上 16dp / 下 8dp、图标槽 56dp + 尾 12dp | `preference_footer.xml`、`sesl_list_preferred_item_height` | |
-| 开关 | 轨道 35x20dp、圆角 10dp；滑块 20dp 圆 + 2dp 描边；打开时轨道与描边取 `?colorPrimary` | `sesl_switch_width`、`sesl_switch_track_off.xml`、`sesl_switch_thumb_on.xml` | 已自绘（`OneUIXSwitch`） |
+| 开关 | 轨道 35x20dp、圆角 10dp；滑块 20dp 圆 + 2dp 描边；打开时轨道与描边取 `?colorPrimary` | `sesl_switch_width`、`sesl_switch_track_off.xml`、`sesl_switch_thumb_on.xml` | 已自绘（`OneuixSwitch`） |
 | QS 磁贴 | 真机实测宽磁贴 155×67dp 药丸、48dp 圆形图标（数据见 device-measurements.md） | 真机截图 | **不做**：QS 面板由 SystemUI 绘制，第三方 App 用不到，库内已移除 |
 | 通知行 | 最小高 106dp（`_before_s`）、货架 60dp | `notification_min_height_*` / `sec_notification_shelf_height` | 已入表，未实现 |
 | 亮度条 | 高 146dp | `brightness_bar_height` | 已入表，未实现 |

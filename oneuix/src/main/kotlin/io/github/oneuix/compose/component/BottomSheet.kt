@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.launch
 
 /**
@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
  * 可向下拖动关闭：拖过面板高度的 1/3 即收起。拖动手柄为 [D]。
  */
 @Composable
-fun OneUIXBottomSheet(
+fun OneuixBottomSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
@@ -70,7 +70,7 @@ fun OneUIXBottomSheet(
                         alpha = progress.value
                     }
                     .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                    .background(OneUIXTheme.colors.surface)
+                    .background(OneuixTheme.colors.surface)
                     .clickable(remember { MutableInteractionSource() }, indication = null) {}
                     .draggable(
                         orientation = Orientation.Vertical,
@@ -87,14 +87,14 @@ fun OneUIXBottomSheet(
                         .padding(top = 10.dp)
                         .align(Alignment.CenterHorizontally)
                         .size(width = 36.dp, height = 4.dp)
-                        .background(OneUIXTheme.colors.outline.copy(alpha = 0.4f), RoundedCornerShape(2.dp)),
+                        .background(OneuixTheme.colors.outline.copy(alpha = 0.4f), RoundedCornerShape(2.dp)),
                 )
                 if (title != null) {
                     Text(
                         title,
                         fontSize = 17.sp,
-                        style = OneUIXTheme.typography.titleMedium,
-                        color = OneUIXTheme.colors.onSurface,
+                        style = OneuixTheme.typography.titleMedium,
+                        color = OneuixTheme.colors.onSurface,
                         modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp),
                     )
                 }

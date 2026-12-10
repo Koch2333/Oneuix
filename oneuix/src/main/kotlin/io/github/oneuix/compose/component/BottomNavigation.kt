@@ -16,11 +16,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneUIXMotion
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.theme.OneuixMotion
+import io.github.oneuix.compose.theme.OneuixTheme
 
 /** 底部导航的一项。[icon] 为 null 时走纯文字模式。[badge]：null 无徽标，"" 圆点，其它为文字徽标。 */
-data class OneUIXNavItem(
+data class OneuixNavItem(
     val label: String,
     val icon: (@Composable () -> Unit)? = null,
     val badge: String? = null,
@@ -34,13 +34,13 @@ data class OneUIXNavItem(
  * - 每项最小宽 56dp、最大宽 96dp（图标模式）；圆点徽标 6dp
  */
 @Composable
-fun OneUIXBottomNavigation(
-    items: List<OneUIXNavItem>,
+fun OneuixBottomNavigation(
+    items: List<OneuixNavItem>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val extras = OneUIXTheme.extras
+    val extras = OneuixTheme.extras
     val iconMode = items.any { it.icon != null }
     Row(
         modifier
@@ -55,8 +55,8 @@ fun OneUIXBottomNavigation(
         items.forEachIndexed { index, item ->
             val selected = index == selectedIndex
             val color by animateColorAsState(
-                if (selected) OneUIXTheme.colors.onSurface else extras.bottomNavContent,
-                tween(OneUIXMotion.PopupFadeMillis),
+                if (selected) OneuixTheme.colors.onSurface else extras.bottomNavContent,
+                tween(OneuixMotion.PopupFadeMillis),
                 label = "navColor",
             )
             Box(
@@ -65,7 +65,7 @@ fun OneUIXBottomNavigation(
                     .widthIn(min = 56.dp)
                     .padding(vertical = 4.dp)
                     .clip(RoundedCornerShape(26.dp))
-                    .oneUIXSelectable(selected = selected, role = Role.Tab, recoil = OneUIXRecoil.Button) { onSelect(index) }
+                    .oneuixSelectable(selected = selected, role = Role.Tab, recoil = OneuixRecoil.Button) { onSelect(index) }
                     .fillMaxHeight(),
                 contentAlignment = Alignment.Center,
             ) {
@@ -86,7 +86,7 @@ fun OneUIXBottomNavigation(
                         )
                         if (item.badge != null) {
                             Spacer(Modifier.width(3.dp))
-                            OneUIXBadge(
+                            OneuixBadge(
                                 modifier = Modifier.padding(top = if (item.badge.isEmpty()) 2.dp else 0.dp),
                                 text = item.badge.ifEmpty { null },
                             )

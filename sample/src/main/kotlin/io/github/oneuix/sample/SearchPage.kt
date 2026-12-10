@@ -9,9 +9,9 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.github.oneuix.compose.component.OneUIXSearchBar
-import io.github.oneuix.compose.component.oneUIXScrollbar
-import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.compose.component.OneuixSearchBar
+import io.github.oneuix.compose.component.oneuixScrollbar
+import io.github.oneuix.compose.theme.OneuixTheme
 import io.github.oneuix.preference.*
 
 /** 工具栏搜索模式：搜索各演示页（对应 miuix example 的 SearchBar 用法）。 */
@@ -19,15 +19,15 @@ import io.github.oneuix.preference.*
 fun SearchPage(onBack: () -> Unit, open: (Demo) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     val results = Demo.entries.filter { it.group.isNotEmpty() && (query.isBlank() || it.title.contains(query.trim(), ignoreCase = true)) }
-    Column(Modifier.fillMaxSize().background(OneUIXTheme.colors.background)) {
-        OneUIXSearchBar(query, { query = it }, onClose = onBack, hint = "搜索演示页")
+    Column(Modifier.fillMaxSize().background(OneuixTheme.colors.background)) {
+        OneuixSearchBar(query, { query = it }, onClose = onBack, hint = "搜索演示页")
         val state = rememberLazyListState()
         LazyColumn(
             state = state,
-            modifier = Modifier.fillMaxSize().oneUIXScrollbar(state),
+            modifier = Modifier.fillMaxSize().oneuixScrollbar(state),
             contentPadding = PaddingValues(
-                start = OneUIXTheme.dimensions.pagePadding,
-                end = OneUIXTheme.dimensions.pagePadding,
+                start = OneuixTheme.dimensions.pagePadding,
+                end = OneuixTheme.dimensions.pagePadding,
                 top = 12.dp,
                 bottom = 24.dp,
             ) + WindowInsets.navigationBars.asPaddingValues(),
@@ -36,7 +36,7 @@ fun SearchPage(onBack: () -> Unit, open: (Demo) -> Unit) {
                 item {
                     Text(
                         "无结果",
-                        color = OneUIXTheme.colors.onSurfaceVariant,
+                        color = OneuixTheme.colors.onSurfaceVariant,
                         modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     )

@@ -15,8 +15,8 @@
 | 规则 | 原文（链接） | 落到代码 |
 | --- | --- | --- |
 | 左右页边距至少 24dp | “display information and place interactive components with margins of at least 24 dp on both the left and right sides” — [layout/grid](https://developer.samsung.com/one-ui/layout/grid.html) | `pagePadding = 24.dp` |
-| 展开态标题**水平居中** | “the title of the app or page appears right in the center of the expanded app bar” — [comp/app-bar](https://developer.samsung.com/one-ui/comp/app-bar.html) | `OneUIXTopAppBar(titleAlignment = Center)`；二级页回到起点对齐 |
-| 展开态顶栏随滚动收起、回滚展开 | “When the user scrolls down, the extended app bar condenses to the standard height … If the user scrolls up, then the app bar expands again” — 同上 | `OneUIXTopAppBarNestedScrollConnection` |
+| 展开态标题**水平居中** | “the title of the app or page appears right in the center of the expanded app bar” — [comp/app-bar](https://developer.samsung.com/one-ui/comp/app-bar.html) | `OneuixTopAppBar(titleAlignment = Center)`；二级页回到起点对齐 |
+| 展开态顶栏随滚动收起、回滚展开 | “When the user scrolls down, the extended app bar condenses to the standard height … If the user scrolls up, then the app bar expands again” — 同上 | `OneuixTopAppBarNestedScrollConnection` |
 | 顶栏结构：返回 / 标题 / 搜索 / 更多 | 同上，图注 1–4 | `navigationIcon`、`title`、`headerAction`、`actions` |
 | 观看区（标题区）居中排版 | “With center-aligned text in the viewing area, the top of the screen has greater visual stability” — [layout/basic](https://developer.samsung.com/one-ui/layout/basic.html) | 同上（居中标题的依据） |
 | 行内开关在右侧 | “If a setting can be turned on and off, a toggle switch should be provided on the right side of that row” — [comp/list](https://developer.samsung.com/one-ui/comp/list.html) | `SwitchPreference` 尾部开关 |
@@ -90,7 +90,7 @@
 | 行高 24sp / 18sp / 20sp、21sp | 按 1.4 倍字号推算 | 待以真机字形测量替换；目前只在 `Typography` 内 |
 | 分组间距 `groupSpacing = 24dp` | 沿用页边距 | 只有横向 24dp 有文档依据，纵向间距未找到规范 |
 | `buttonMinHeight = 48dp` 之外的按钮内容内边距（16dp） | 取 `roundButtonPaddingHorizontal` | 已改为引用实测值 |
-| `OneUIXTopAppBar` 的 `titleStart - 8.dp`、`8.dp` 行首内边距 | 与 28dp 内缩配套的算术 | 由 28dp（[R]）+ 行首 8dp（[D]：触控目标留白）推出 |
+| `OneuixTopAppBar` 的 `titleStart - 8.dp`、`8.dp` 行首内边距 | 与 28dp 内缩配套的算术 | 由 28dp（[R]）+ 行首 8dp（[D]：触控目标留白）推出 |
 | 提示卡按钮行右对齐、`FooterPreference` 图标尾 12dp | 布局观察 + 推断 | `preference_footer.xml` 中 `icon_frame paddingEnd` 明确是 12dp → 归入 [R] |
 
 ## 4. 执行规则
@@ -103,7 +103,7 @@
 | 取值 / 行为 | 出处 | 说明 |
 | --- | --- | --- |
 | 左右至少 24dp 边距（避开曲面屏边缘） | developer.samsung.com/one-ui/layout/grid.html | 文档中唯一的 dp 数值 → `minSafeSideMargin` |
-| 横屏避开摄像头挖孔 | 同上（Cutout area） | `OneUIXScaffold` 内容区叠加 `displayCutout` 水平 inset |
+| 横屏避开摄像头挖孔 | 同上（Cutout area） | `OneuixScaffold` 内容区叠加 `displayCutout` 水平 inset |
 | 顶部浏览区 / 下部交互区的分区思路 | developer.samsung.com/one-ui/layout/basic.html | 文字无数值；顶栏高度仍以截图校准的 39% 为准（[D]） |
 | 焦点块三类、多卡片六型、列表分组四型 | 同上 | 仅有类型描述，数值在图片中，**未取得** |
 
@@ -115,18 +115,18 @@
 | --- | --- |
 | `SegmentedButtonPreference` | 分段间距、选中/未选中配色、是否为整体胶囊而非独立按钮 |
 | `SubHeaderPreference` | 上下内边距（现为 12/4dp）、字号与颜色 |
-| `OneUIXBottomBar` | 外边距、按钮高度、是否带渐变遮罩 |
+| `OneuixBottomBar` | 外边距、按钮高度、是否带渐变遮罩 |
 | 三列 `ActionButtonsPreference` | 三列时的列间距与文字换行 |
-| `OneUIXDialog` | 竖屏手机是否贴底显示（SESL 在代码里设 gravity，资源里查不到） |
+| `OneuixDialog` | 竖屏手机是否贴底显示（SESL 在代码里设 gravity，资源里查不到） |
 | 列表行回弹 | 行按下是否真的缩到 0.98（资源有 sesl_recoil_list_selector 与 RecyclerView 的 mIsViewHolderRecoilEffectEnabled，但未在真机确认设置行启用） |
-| `OneUIXTabRow` | 胶囊滑动曲线与时长（现沿用 350ms recoil 曲线） |
-| `OneUIXCheckbox` | 26 帧过渡的中间形态（现为外圈淡出 → 实心圆放大 → 勾号画出的近似） |
-| `OneUIXTooltipBox` | 文字字号（现 14sp）与停留时长（现 1.5s） |
+| `OneuixTabRow` | 胶囊滑动曲线与时长（现沿用 350ms recoil 曲线） |
+| `OneuixCheckbox` | 26 帧过渡的中间形态（现为外圈淡出 → 实心圆放大 → 勾号画出的近似） |
+| `OneuixTooltipBox` | 文字字号（现 14sp）与停留时长（现 1.5s） |
 
 ## 7. 动效与弹出层的解包依据（2026-12-10 补充）
 
 以下数值都直接来自 Settings 16 解包的 `res/anim`、`res/animator`、`res/interpolator`、`values/integers.xml`、
-`values/dimens.xml` 与 `values/colors.xml`，由 [D] 改为 [R]，集中在 `OneUIXMotion`：
+`values/dimens.xml` 与 `values/colors.xml`，由 [D] 改为 [R]，集中在 `OneuixMotion`：
 
 | 项目 | 资源 | 取值 |
 | --- | --- | --- |
