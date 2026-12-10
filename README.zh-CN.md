@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-面向 Android 的 One UI 风格 Jetpack Compose 组件库。当前版本 **0.2.3**（0.x 阶段，API 仍可能调整），以 `io.github.oneuix` 为 groupId 发布 AAR，见[使用](#使用)。
+面向 Android 的 One UI 风格 Jetpack Compose 组件库。当前版本 **0.2.4**（0.x 阶段，API 仍可能调整），以 `io.github.oneuix` 为 groupId 发布 AAR，见[使用](#使用)。
 
 独立社区项目，与 Samsung 无隶属关系。不包含 Samsung 字体、图标或其他专有素材，也不声称像素级复刻任何特定 One UI 版本。
 尺寸与颜色基线来自对 **One UI 8 / Android 16 系统应用**（`com.android.settings` 16、`com.android.systemui` 16）的静态解包，
@@ -81,8 +81,8 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.koch2333:oneuix:0.2.3")
-    implementation("io.github.koch2333:oneuix-preference:0.2.3") // 设置页组件，按需
+    implementation("io.github.koch2333:oneuix:0.2.4")
+    implementation("io.github.koch2333:oneuix-preference:0.2.4") // 设置页组件，按需
 }
 ```
 
