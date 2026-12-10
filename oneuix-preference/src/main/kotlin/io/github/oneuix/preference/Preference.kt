@@ -102,12 +102,14 @@ public fun SwitchPreference(
     enabled: Boolean = true,
     onDetailClick: (() -> Unit)? = null,
 ) {
+    val haptics = io.github.oneuix.compose.component.rememberOneuixHaptics()
     // 竖线只在行本身能进入二级页时出现（点行进二级页、点开关才切换）；普通开关行整行切换、没有竖线。
     if (onDetailClick == null) {
         PreferenceRow(
             title = title, summary = summary, summaryColor = summaryColor, enabled = enabled,
             modifier = modifier.oneuixToggleable(
-                value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange,
+                value = checked, enabled = enabled, role = Role.Switch,
+                onValueChange = { haptics.perform(io.github.oneuix.compose.component.OneuixHaptic.Switch, it); onCheckedChange(it) },
             ),
             trailing = { OneuixSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, tapToToggle = false) },
             controlDivider = false,

@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -34,13 +35,24 @@ public fun OneuixSlider(
     val extras = OneuixTheme.extras
     val trackHeight = if (thick) dimensions.thickSliderTrackHeight else dimensions.sliderTrackHeight
     val thumbSize = if (thick) dimensions.thickSliderThumbSize else dimensions.sliderThumbSize
+    // SESL SeslAbsSeekBar：用户拖到最小 / 最大值时振动；分档滑杆每换一档振动（semGetVibrationIndex(41)）
+    val haptics = rememberOneuixHaptics()
+    val lastValue = remember { floatArrayOf(value) }
+    val userChange: (Float) -> Unit = { v ->
+        val prev = lastValue[0]
+        val atEdge = (v == valueRange.start || v == valueRange.endInclusive) && v != prev
+        if (v != prev && (steps > 0 || atEdge)) haptics.perform(OneuixHaptic.Tick)
+        lastValue[0] = v
+        onValueChange(v)
+    }
+    lastValue[0] = value
     fun fractionOf(raw: Float): Float {
         val span = valueRange.endInclusive - valueRange.start
         return if (span == 0f) 0f else ((raw - valueRange.start) / span).coerceIn(0f, 1f)
     }
     Slider(
         value = value,
-        onValueChange = onValueChange,
+        onValueChange = userChange,
         onValueChangeFinished = onValueChangeFinished,
         modifier = modifier
             .fillMaxWidth()

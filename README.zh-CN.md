@@ -35,7 +35,7 @@
 
 | 分类 | 组件 |
 | --- | --- |
-| 页面 | `OneuixTheme`（三星设备上自动使用系统字体 SamsungOne / One UI Sans 并跟随"字体样式"，见 `OneuixFonts`）、`OneuixScaffold`、`OneuixPageHost`（返回栈转场 + 预测性返回）、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixFloatingNavigationBar`（悬浮导航栏：默认同 Galaxy Store 半透明，可配合 `OneuixBackdrop` 做磨砂）、`OneuixBottomBar`、`OneuixTabRow`、`OneuixAboutPage` + `OneuixAboutLink`（"关于应用"页，带检查更新状态） 、`OneuixIcon`（返回 / 更多 / 搜索 / 清除：三星设备上用系统自带图标，其它设备用内置版本） |
+| 页面 | `OneuixTheme`（三星设备上自动使用系统字体 SamsungOne / One UI Sans 并跟随"字体样式"，见 `OneuixFonts`）、`OneuixScaffold`、`OneuixPageHost`（返回栈转场 + 预测性返回）、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixFloatingNavigationBar`（悬浮导航栏：默认同 Galaxy Store 半透明，可配合 `OneuixBackdrop` 做磨砂）、`OneuixBottomBar`、`OneuixTabRow`、`OneuixAboutPage` + `OneuixAboutLink`（"关于应用"页，带检查更新状态） 、`OneuixIcon`（返回 / 更多 / 搜索 / 清除：三星设备上用系统自带图标，其它设备用内置版本） 、`OneuixHaptics`（开关、滑杆、选择器、下拉刷新的触感反馈：三星设备上使用系统自带的振动效果，其它设备用 Android 标准振动） |
 | 基础 | `OneuixButton`、`OneuixIconButton`、`OneuixCard`、`OneuixBadge`、`OneuixTooltipBox` |
 | 选择 | `OneuixSwitch`（可拖动）、`OneuixCheckbox`、`OneuixRadioButton`、`OneuixSlider`、`OneuixNumberPicker`、`OneuixColorPicker` |
 | 输入 | `OneuixTextField`、`OneuixSearchField`（带清除键）、`OneuixSearchBar`（工具栏搜索模式） |

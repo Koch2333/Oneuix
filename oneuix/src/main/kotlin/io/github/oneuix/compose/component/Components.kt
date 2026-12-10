@@ -92,12 +92,15 @@ public fun OneuixSwitch(
     val dimensions = OneuixTheme.dimensions
     val colors = OneuixTheme.colors
     val extras = OneuixTheme.extras
-    // 真机录屏（15fps）：点按时滑块与轨道变色约 3 帧完成，约 200ms；同时支持手指拖动滑块。
+    // SESL SwitchCompat：THUMB_ANIMATION_DURATION_ABOVE_M = 300ms，PathInterpolator(0.22, 0.25, 0, 1)（= Elastic50）；同时支持手指拖动滑块。
     val anim = remember { androidx.compose.animation.core.Animatable(if (checked) 1f else 0f) }
-    LaunchedEffect(checked) { anim.animateTo(if (checked) 1f else 0f, androidx.compose.animation.core.tween(200)) }
+    LaunchedEffect(checked) { anim.animateTo(if (checked) 1f else 0f, androidx.compose.animation.core.tween(300, easing = io.github.oneuix.compose.theme.OneuixMotion.Elastic50)) }
     val progress = anim.value
     val scope = rememberCoroutineScope()
-    val currentChange = rememberUpdatedState(onCheckedChange)
+    // SESL SwitchCompat.setChecked：切换时 semGetVibrationIndex(27)
+    val haptics = rememberOneuixHaptics()
+    val userChange: ((Boolean) -> Unit)? = onCheckedChange?.let { change -> { on: Boolean -> haptics.perform(OneuixHaptic.Switch, on); change(on) } }
+    val currentChange = rememberUpdatedState(userChange)
     val currentChecked = rememberUpdatedState(checked)
     val rtl = LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
@@ -115,7 +118,7 @@ public fun OneuixSwitch(
                     onDragEnd = {
                         dragging = false
                         val on = anim.value > 0.5f
-                        scope.launch { anim.animateTo(if (on) 1f else 0f, androidx.compose.animation.core.tween(150)) }
+                        scope.launch { anim.animateTo(if (on) 1f else 0f, androidx.compose.animation.core.tween(300, easing = io.github.oneuix.compose.theme.OneuixMotion.Elastic50)) }
                         if (on != currentChecked.value) currentChange.value?.invoke(on)
                     },
                     onDragCancel = { dragging = false; scope.launch { anim.animateTo(if (currentChecked.value) 1f else 0f) } },

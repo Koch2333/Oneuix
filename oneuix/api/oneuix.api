@@ -46,6 +46,10 @@ public final class io/github/oneuix/compose/component/FloatingNavigationBarKt {
 	public static final fun OneuixFloatingNavigationBar (Ljava/util/List;ILkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lio/github/oneuix/compose/component/OneuixBackdrop;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class io/github/oneuix/compose/component/HapticsKt {
+	public static final fun rememberOneuixHaptics (Landroidx/compose/runtime/Composer;I)Lio/github/oneuix/compose/component/OneuixHaptics;
+}
+
 public final class io/github/oneuix/compose/component/IconButtonKt {
 	public static final fun OneuixIconButton (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
@@ -109,6 +113,28 @@ public final class io/github/oneuix/compose/component/OneuixFloatingNavigationDe
 	public final fun getHorizontalPadding-D9Ej5fM ()F
 	public final fun getIndicatorInset-D9Ej5fM ()F
 	public final fun getItemMinWidth-D9Ej5fM ()F
+}
+
+public final class io/github/oneuix/compose/component/OneuixHaptic : java/lang/Enum {
+	public static final field Click Lio/github/oneuix/compose/component/OneuixHaptic;
+	public static final field Picker Lio/github/oneuix/compose/component/OneuixHaptic;
+	public static final field Refresh Lio/github/oneuix/compose/component/OneuixHaptic;
+	public static final field Switch Lio/github/oneuix/compose/component/OneuixHaptic;
+	public static final field Tick Lio/github/oneuix/compose/component/OneuixHaptic;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/oneuix/compose/component/OneuixHaptic;
+	public static fun values ()[Lio/github/oneuix/compose/component/OneuixHaptic;
+}
+
+public final class io/github/oneuix/compose/component/OneuixHaptics {
+	public static final field $stable I
+	public static final field Companion Lio/github/oneuix/compose/component/OneuixHaptics$Companion;
+	public final fun perform (Lio/github/oneuix/compose/component/OneuixHaptic;Z)V
+	public static synthetic fun perform$default (Lio/github/oneuix/compose/component/OneuixHaptics;Lio/github/oneuix/compose/component/OneuixHaptic;ZILjava/lang/Object;)V
+}
+
+public final class io/github/oneuix/compose/component/OneuixHaptics$Companion {
+	public final fun isSamsungVibrationAvailable ()Z
 }
 
 public final class io/github/oneuix/compose/component/OneuixIconKt {
@@ -672,7 +698,7 @@ public final class io/github/oneuix/compose/theme/OneuixTheme {
 }
 
 public final class io/github/oneuix/compose/theme/OneuixThemeKt {
-	public static final fun OneuixTheme (ZLandroidx/compose/material3/ColorScheme;Landroidx/compose/material3/Typography;Lio/github/oneuix/compose/theme/OneuixDimensions;Lio/github/oneuix/compose/theme/OneuixExtraColors;Landroidx/compose/ui/text/font/FontFamily;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun OneuixTheme (ZLandroidx/compose/material3/ColorScheme;Landroidx/compose/material3/Typography;Lio/github/oneuix/compose/theme/OneuixDimensions;Lio/github/oneuix/compose/theme/OneuixExtraColors;Landroidx/compose/ui/text/font/FontFamily;ZZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 	public static final fun oneuixDarkColorScheme ()Landroidx/compose/material3/ColorScheme;
 	public static final fun oneuixDarkExtraColors-8_81llA (J)Lio/github/oneuix/compose/theme/OneuixExtraColors;
 	public static synthetic fun oneuixDarkExtraColors-8_81llA$default (JILjava/lang/Object;)Lio/github/oneuix/compose/theme/OneuixExtraColors;

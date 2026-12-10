@@ -336,6 +336,7 @@ public data class OneuixDimensions(
 private val LocalDimensions = staticCompositionLocalOf { OneuixDimensions() }
 private val LocalExtraColors = staticCompositionLocalOf { oneuixLightExtraColors() }
 internal val LocalSystemIcons = staticCompositionLocalOf { true }
+internal val LocalHapticsEnabled = staticCompositionLocalOf { true }
 
 public object OneuixTheme {
     public val colors: ColorScheme @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme
@@ -363,6 +364,7 @@ private val DefaultTypography = Typography(
  * [fontFamily]：默认在三星设备上用系统的 SamsungOne / One UI Sans 并跟随"字体样式"（见 [rememberOneuixFontFamily]），其它设备为 null 即系统默认字体；
  * 只填给 [typography] 中没有显式指定字体的样式。
  * [systemIcons]：为 true 时 [io.github.oneuix.compose.component.OneuixIcon] 在三星设备上优先使用系统自带的图标。
+ * [haptics]：控件的触感反馈（见 [io.github.oneuix.compose.component.OneuixHaptics]），三星设备上使用系统的 SEP 振动。
  */
 @Composable
 public fun OneuixTheme(
@@ -373,12 +375,14 @@ public fun OneuixTheme(
     extraColors: OneuixExtraColors = if (darkTheme) oneuixDarkExtraColors(colors.primary) else oneuixLightExtraColors(colors.primary),
     fontFamily: FontFamily? = rememberOneuixFontFamily(),
     systemIcons: Boolean = true,
+    haptics: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
         LocalDimensions provides dimensions,
         LocalExtraColors provides extraColors,
         LocalSystemIcons provides systemIcons,
+        LocalHapticsEnabled provides haptics,
     ) {
         MaterialTheme(
             colorScheme = colors,

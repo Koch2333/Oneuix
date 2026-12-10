@@ -30,6 +30,7 @@ public fun SwitchBarPreference(
     enabled: Boolean = true,
 ) {
     val dimensions = OneuixTheme.dimensions
+    val haptics = io.github.oneuix.compose.component.rememberOneuixHaptics()
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -40,7 +41,7 @@ public fun SwitchBarPreference(
     ) {
         Row(
             modifier = Modifier
-                .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+                .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = { haptics.perform(io.github.oneuix.compose.component.OneuixHaptic.Switch, it); onCheckedChange(it) })
                 .alpha(if (enabled) 1f else 0.38f)
                 .heightIn(min = dimensions.switchBarMinHeight)
                 .padding(horizontal = dimensions.switchBarPadding, vertical = 12.dp),

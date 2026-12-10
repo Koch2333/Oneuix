@@ -7,6 +7,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -29,6 +30,15 @@ public fun OneuixPullToRefresh(
 ) {
     val state = rememberPullToRefreshState()
     val dark = isDarkBackground()
+    // SESL SwipeRefreshLayout.moveSpinner：拉过触发阈值时振动（semGetVibrationIndex(108)）
+    val haptics = rememberOneuixHaptics()
+    val armed = remember { booleanArrayOf(false) }
+    androidx.compose.runtime.LaunchedEffect(state) {
+        androidx.compose.runtime.snapshotFlow { state.distanceFraction >= 1f }.collect { over ->
+            if (over && !armed[0] && !isRefreshing) haptics.perform(OneuixHaptic.Refresh)
+            armed[0] = over
+        }
+    }
     PullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,

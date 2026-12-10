@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlin.math.abs
 
 /**
@@ -39,6 +40,15 @@ public fun OneuixNumberPicker(
     val fling = rememberSnapFlingBehavior(state)
     val itemHeight = 56.dp
     val current by rememberUpdatedState(onValueChange)
+    // SESL SeslNumberPicker：滚过每一个值都振动（semGetVibrationIndex(32)）
+    val haptics = rememberOneuixHaptics()
+    LaunchedEffect(state) {
+        snapshotFlow {
+            val info = state.layoutInfo
+            val center = info.viewportStartOffset + info.viewportSize.height / 2f
+            info.visibleItemsInfo.minByOrNull { abs(it.offset + it.size / 2f - center) }?.index
+        }.distinctUntilChanged().drop(1).collect { if (state.isScrollInProgress) haptics.perform(OneuixHaptic.Picker) }
+    }
     LaunchedEffect(state) {
         snapshotFlow { state.isScrollInProgress }.distinctUntilChanged().collect { scrolling ->
             if (!scrolling) {
