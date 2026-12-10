@@ -84,6 +84,33 @@ data class OneUIXExtraColors(
     val bannerAccentLow: Color,
     val bannerAccentMedium: Color,
     val bannerAccentHigh: Color,
+    /** sesl_menu_popup_background_color(_dark) = gray_L1 / gray_D5 */
+    val popupBackground: Color,
+    /** sesl_popup_menu_divider_color_* */
+    val popupDivider: Color,
+    /** sesl_tooltip_background_* / foreground_* */
+    val tooltipBackground: Color,
+    val tooltipContent: Color,
+    /** sesl_badge_background_color */
+    val badge: Color,
+    /** sesl_tablayout_subtab_indicator_background(_dark) */
+    val tabIndicator: Color,
+    /** sesl_tablayout_text_color_selected / default */
+    val tabTextSelected: Color,
+    val tabTextDefault: Color,
+    /** sesl_bottom_navigation_background_* / icon_* / text_* */
+    val bottomNavBackground: Color,
+    val bottomNavContent: Color,
+    /** sesl_search_textfield_color(_dark) */
+    val searchField: Color,
+    /** sesl_edit_text_tint_color_* / hint_color_* */
+    val textFieldUnderlineFocused: Color,
+    val textFieldUnderline: Color,
+    val textFieldHint: Color,
+    /** sesl_dialog_body_text_color_*（text2） */
+    val dialogBody: Color,
+    /** sesl_functional_red_light / sesl_functional_red_text_dark */
+    val destructive: Color,
 )
 
 fun lightExtraColors(primary: Color = Color(0xFF0065CB)): OneUIXExtraColors = OneUIXExtraColors(
@@ -105,6 +132,22 @@ fun lightExtraColors(primary: Color = Color(0xFF0065CB)): OneUIXExtraColors = On
     bannerAccentLow = Color(0xFF1D7233),
     bannerAccentMedium = Color(0xFF895900),
     bannerAccentHigh = Color(0xFFBB3322),
+    popupBackground = Color(0xFFFCFCFF),
+    popupDivider = Color(0xFFA6A6A9),
+    tooltipBackground = Color(0xFFFCFCFF),
+    tooltipContent = Color(0xFF252528),
+    badge = Color(0xFFE65B17),
+    tabIndicator = Color(0xFFE4E4E7),
+    tabTextSelected = Color(0xFF010102),
+    tabTextDefault = Color(0xFF848487),
+    bottomNavBackground = Color(0xFFF1F1F3),
+    bottomNavContent = Color(0xFF4D4D52),
+    searchField = Color(0x0D000000),
+    textFieldUnderlineFocused = Color(0xFF252528),
+    textFieldUnderline = Color(0xFF8C8C91),
+    textFieldHint = Color(0xFF8C8C91),
+    dialogBody = Color(0xFF252528),
+    destructive = Color(0xFFD93E36),
 )
 
 fun darkExtraColors(primary: Color = Color(0xFF81B9FF)): OneUIXExtraColors = OneUIXExtraColors(
@@ -126,6 +169,22 @@ fun darkExtraColors(primary: Color = Color(0xFF81B9FF)): OneUIXExtraColors = One
     bannerAccentLow = Color(0xFF81C995),
     bannerAccentMedium = Color(0xFFFDD663),
     bannerAccentHigh = Color(0xFFF28B82),
+    popupBackground = Color(0xFF3A3A3D),
+    popupDivider = Color(0xFF77777A),
+    tooltipBackground = Color(0xFF3A3A3D),
+    tooltipContent = Color(0xFFFAFAFF),
+    badge = Color(0xFFE65B17),
+    tabIndicator = Color(0xFF2D2D30),
+    tabTextSelected = Color(0xFFEAEAEB),
+    tabTextDefault = Color(0xFF99999E),
+    bottomNavBackground = Color(0xFF010102),
+    bottomNavContent = Color(0xFFCCCCCE),
+    searchField = Color(0x2BFAFAFF),
+    textFieldUnderlineFocused = Color(0xFFFAFAFF),
+    textFieldUnderline = Color(0xFF999999),
+    textFieldHint = Color(0xFF999999),
+    dialogBody = Color(0xFFEAEAEB),
+    destructive = Color(0xFFFC6C65),
 )
 
 /**

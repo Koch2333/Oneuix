@@ -73,6 +73,8 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 3. ~~开关的拖动交互~~ 已实现（拖动跟手、松手按 0.5 吸附）；按下光晕已有 [D] 初版（约 27dp，前景色 10%）。
 4. ~~三列动作按钮与 `SecBottomBarButton`~~ 已实现（`ActionButtonsPreference(buttons)`、`OneUIXBottomBar`）；图标按钮仍待做。
 5. ~~分段按钮~~ 已实现为 `SegmentedButtonPreference`；横向单选（`SecHorizontalRadioPreference`）仍待做。
-7. `OneUIXDialog`：标题 17sp / 正文 14sp / 内边距 24dp 取自 `sesl_dialog_*`；圆角 28dp 与进出动画（淡入 + 0.9→1 缩放）为 [D]。
-8. 按压态统一：行、链接、对话框按钮、`OneUIXButton` 都用平的灰色高亮（无涟漪），见 `Press.kt`。
+7. ~~对话框~~ 已按 `sesl_dialog_*` 与 `sesl_dialog_enter/exit` 实现（`OneUIXDialog`，支持 1–3 个按钮与红色破坏性按钮）。
+8. 按压态统一为 SeslRecoil：平的高亮 + 回弹缩放，见 `Press.kt` 与 `OneUIXMotion`。
+9. 对齐 miuix 已有组件：`OneUIXCheckbox` + `CheckboxPreference`、`OneUIXBadge`、`OneUIXTabRow`、`OneUIXBottomNavigation`、`OneUIXPopupMenu` + `DropdownPreference`、`OneUIXTextField`、`OneUIXSearchField`、`OneUIXTooltipBox`、`OneUIXTransitions`（页面切换）。
+10. miuix 有、本库仍未做：BottomSheet、NumberPicker、Snackbar、PullToRefresh、ColorPicker、FAB、NavigationRail、Glass 系列（毛玻璃是 HyperOS 风格，不属 One UI）。
 6. ~~QS 磁贴~~ 已决定不做（SystemUI 才用得到，见 device-measurements.md 的说明）。

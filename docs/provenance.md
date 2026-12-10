@@ -117,7 +117,30 @@
 | `SubHeaderPreference` | 上下内边距（现为 12/4dp）、字号与颜色 |
 | `OneUIXBottomBar` | 外边距、按钮高度、是否带渐变遮罩 |
 | 三列 `ActionButtonsPreference` | 三列时的列间距与文字换行 |
-| `OneUIXDialog` | 圆角（现为 28dp）、进出动画时长与曲线（现为淡入 200ms + 缩放 0.9→1 250ms，退出 150ms）、遮罩透明度 |
-| `OneUIXSwitch` 光晕 | 直径（现为 27dp）、颜色与透明度（现为前景色 10%）、出现/消失时长 |
-| `OneUIXButton` 按压态 | 真机按钮按下是平的高亮还是涟漪、高亮深浅（现与列表行相同 10%） |
-| 按压高亮时长 | 渐入 80ms / 渐出 300ms / 最短显示 150ms |
+| `OneUIXDialog` | 竖屏手机是否贴底显示（SESL 在代码里设 gravity，资源里查不到） |
+| 列表行回弹 | 行按下是否真的缩到 0.98（资源有 sesl_recoil_list_selector 与 RecyclerView 的 mIsViewHolderRecoilEffectEnabled，但未在真机确认设置行启用） |
+| `OneUIXTabRow` | 胶囊滑动曲线与时长（现沿用 350ms recoil 曲线） |
+| `OneUIXCheckbox` | 26 帧过渡的中间形态（现为外圈淡出 → 实心圆放大 → 勾号画出的近似） |
+| `OneUIXTooltipBox` | 文字字号（现 14sp）与停留时长（现 1.5s） |
+
+## 7. 动效与弹出层的解包依据（2026-12-10 补充）
+
+以下数值都直接来自 Settings 16 解包的 `res/anim`、`res/animator`、`res/interpolator`、`values/integers.xml`、
+`values/dimens.xml` 与 `values/colors.xml`，由 [D] 改为 [R]，集中在 `OneUIXMotion`：
+
+| 项目 | 资源 | 取值 |
+| --- | --- | --- |
+| 按压高亮 | `SeslRecoilDrawable` + `sesl_ripple_color_light/dark` | #1A000000 / #33FFFFFF，平涂无涟漪 |
+| 按压时长 | `sesl_recoil_pressed` / `_released`、`sesl_recoil_effect_*_duration` | 按下 100ms 线性；松开 350ms cubic(0.22,0.25,0,1) |
+| 回弹缩放 | `sesl_recoil_list_selector` / `_card_` / `_button_` / `_dialog_button_selector` | 列表与卡片 0.98；按钮与对话框按钮 0.96 |
+| 开关光晕 | `sesl_switch_recoil_background_*` | 半径 13.5dp，颜色同按压高亮 |
+| 页面切换 | `sesl_fragment_open_*` / `_close_*` | 进入 450ms cubic(0.22,0.5,0,1)，旧页 -33.3% + 150ms 淡出；返回 400ms cubic(0.22,0.25,0,1) |
+| 对话框 | `sesl_dialog_enter/exit`、`sesl_dialog_*` 尺寸 | 自下 100px 上移 300ms sine_out_80 + 淡入 150ms；退出淡出 100ms；圆角 26dp、内缩 10/16dp、宽 ≤380dp、按钮 18sp text1 |
+| 弹出菜单 | `sesl_menu_popup_enter/exit`、`sesl_popup_menu_*` | 0.8→1 350ms + 淡入 200ms；收起 200ms sine_in_out_33；圆角 26dp、项高 44dp、文字 16sp、最小宽 168dp |
+| 提示气泡 | `sesl_tooltip_enter/exit`、`sesl_config_tooltipAnimTime`、`sesl_tooltip_*` | 淡入淡出 150ms；内边距 16/6.5dp；触摸时上移 16dp |
+| 勾选框 | `sesl_btn_check_to_on_000/026` | 未选 9dp 圈 1.5dp 描边；已选 10dp 主色实心圆 + 镂空勾号 |
+| 子标签 | `sesl_tablayout_subtab_indicator_*`、`sesl_tab_text_size` | 胶囊高 40dp、圆角 20dp、gray_L6/D4；文字 15sp |
+| 底部导航 | `sesl_bottom_navigation_*` | 文字模式 56dp/18sp；图标模式 60dp、图标 24dp、文字 12sp；背景 gray_L3/D1 |
+| 徽标 | `sesl_badge_*`、`sesl_tab_badge_*` | #E65B17；圆点 6dp；数字高 17dp、11sp |
+| 输入框 | `sesl_textfield_*_alpha.9.png`（xxhdpi 逐像素读取）、`sesl_edit_text_*` | 下划线 未聚焦 1dp / 聚焦 2dp；文字 17sp |
+| 搜索框 | `sesl_textfield_search_*`、`sesl_search_plate_*` | 高 44dp、圆角 22dp、#0D000000 / #2BFAFAFF |

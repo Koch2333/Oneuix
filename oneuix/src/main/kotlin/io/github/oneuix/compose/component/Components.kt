@@ -47,7 +47,7 @@ fun OneUIXButton(
         onClick = onClick, modifier = modifier
             .heightIn(min = OneUIXTheme.dimensions.buttonMinHeight)
             .clip(RoundedCornerShape(OneUIXTheme.dimensions.buttonCornerRadius))
-            .pressOverlay(source, onTop = true),
+            .pressOverlay(source, onTop = true, recoil = OneUIXRecoil.Button),
         enabled = enabled,
         interactionSource = source,
         shape = RoundedCornerShape(OneUIXTheme.dimensions.buttonCornerRadius),
@@ -97,7 +97,7 @@ fun OneUIXSwitch(
     val rtl = LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
-    val halo by animateFloatAsState(if (pressed) 1f else 0f, androidx.compose.animation.core.tween(if (pressed) 100 else 250), label = "halo")
+    val halo by animateFloatAsState(if (pressed) 1f else 0f, androidx.compose.animation.core.tween(if (pressed) io.github.oneuix.compose.theme.OneUIXMotion.RecoilPressMillis else io.github.oneuix.compose.theme.OneUIXMotion.RecoilReleaseMillis, easing = if (pressed) io.github.oneuix.compose.theme.OneUIXMotion.RecoilPress else io.github.oneuix.compose.theme.OneUIXMotion.Elastic50), label = "halo")
     val travelPx = with(androidx.compose.ui.platform.LocalDensity.current) { (dimensions.switchWidth - dimensions.switchTrackHeight).toPx() }
     val interaction = if (onCheckedChange != null) {
         modifier
@@ -136,9 +136,9 @@ fun OneUIXSwitch(
         val inset = (trackHeight - thumbRadius * 2f) / 2f
         val visualProgress = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) 1f - progress else progress
         val centerX = inset + thumbRadius + (size.width - 2f * (inset + thumbRadius)) * visualProgress
-        // 按下时滑块外圈出现约 27dp 的光晕（录屏观察，颜色与透明度为 [D] 估值）
+        // 按下光晕：sesl_switch_recoil_background_* = SeslRecoilDrawable(radius 13.5dp, sesl_ripple_color_*)
         if (halo > 0f) {
-            drawCircle(color = colors.onSurface.copy(alpha = 0.10f * halo), radius = 13.5.dp.toPx(), center = Offset(centerX, trackHeight / 2f))
+            drawCircle(color = extras.ripple.copy(alpha = extras.ripple.alpha * halo), radius = 13.5.dp.toPx(), center = Offset(centerX, trackHeight / 2f))
         }
         drawCircle(
             color = Color(0xFFFCFCFF),

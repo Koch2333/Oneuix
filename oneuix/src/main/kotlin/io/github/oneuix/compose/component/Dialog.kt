@@ -1,7 +1,7 @@
 package io.github.oneuix.compose.component
 
-import androidx.compose.animation.*
-import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,74 +12,162 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import io.github.oneuix.compose.theme.OneUIXMotion
 import io.github.oneuix.compose.theme.OneUIXTheme
+import kotlinx.coroutines.launch
+
+/** 对话框按钮。[destructive] 用 sesl_functional_red（如"删除"）。 */
+data class OneUIXDialogButton(
+    val text: String,
+    val destructive: Boolean = false,
+    val onClick: () -> Unit,
+)
 
 /**
- * One UI 风格对话框：圆角 28dp、内边距 24dp、标题 17sp / 正文 14sp，按钮行文字用主色。
- * 进出动画（淡入 + 0.9→1 缩放 / 遮罩渐显）的时长与曲线为 [D] 估值，待真机录屏校准。
+ * One UI 对话框，几何全部取自 sesl_dialog_*：
+ * 圆角 26dp、窗口内缩 左右 10dp / 上下 16dp、最大宽度 380dp（小屏）、内边距 24dp、
+ * 标题 17sp（上 24 / 下 12）、正文 14sp text2、按钮 18sp text1（三个按钮时 16sp）、按钮栏下内边距 20dp。
+ *
+ * 动效取自 sesl_dialog_enter / exit：自下方 100px 上移 300ms sine_out_80 + 淡入 150ms；
+ * 退出为下移 300ms + 淡出 100ms。竖屏手机贴底显示、横屏或宽屏居中为 [D]（SESL 在代码里设置 gravity）。
  */
 @Composable
 fun OneUIXDialog(
     onDismissRequest: () -> Unit,
-    title: String,
+    title: String?,
+    buttons: List<OneUIXDialogButton>,
     modifier: Modifier = Modifier,
     message: String? = null,
-    confirmText: String,
-    onConfirm: () -> Unit,
-    dismissText: String? = null,
+    content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
-    val visible = remember { MutableTransitionState(false).apply { targetState = true } }
+    val progress = remember { Animatable(0f) }
+    val alpha = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
     var closing by remember { mutableStateOf(false) }
-    var pendingAfter by remember { mutableStateOf<(() -> Unit)?>(null) }
-    fun close(after: () -> Unit) { closing = true; visible.targetState = false; pendingAfter = after }
-    LaunchedEffect(visible.currentState, visible.targetState) {
-        if (closing && !visible.currentState && !visible.targetState) { pendingAfter?.invoke(); onDismissRequest() }
+    LaunchedEffect(Unit) {
+        launch { alpha.animateTo(1f, tween(OneUIXMotion.DialogEnterFadeMillis, easing = OneUIXMotion.SineOut80)) }
+        progress.animateTo(1f, tween(OneUIXMotion.DialogTranslateMillis, easing = OneUIXMotion.SineOut80))
     }
+    fun close(after: () -> Unit) {
+        if (closing) return
+        closing = true
+        scope.launch {
+            launch { alpha.animateTo(0f, tween(OneUIXMotion.DialogExitFadeMillis, easing = LinearEasing)) }
+            progress.animateTo(0f, tween(OneUIXMotion.DialogTranslateMillis, easing = OneUIXMotion.SineOut80))
+            after()
+            onDismissRequest()
+        }
+    }
+    val configuration = LocalConfiguration.current
+    val bottom = configuration.screenWidthDp < 600 && configuration.screenHeightDp > configuration.screenWidthDp
     Dialog(onDismissRequest = { close {} }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        AnimatedVisibility(
-            visibleState = visible,
-            enter = fadeIn(tween(200)) + scaleIn(tween(250), initialScale = 0.9f),
-            exit = fadeOut(tween(150)) + scaleOut(tween(150), targetScale = 0.9f),
+        Box(
+            Modifier
+                .fillMaxSize()
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { close {} }
+                .windowInsetsPadding(WindowInsets.systemBars)
+                .padding(horizontal = 10.dp, vertical = 16.dp),
+            contentAlignment = if (bottom) Alignment.BottomCenter else Alignment.Center,
         ) {
             val colors = OneUIXTheme.colors
+            val extras = OneUIXTheme.extras
             Column(
                 modifier = modifier
-                    .padding(horizontal = 24.dp)
-                    .widthIn(max = 360.dp)
-                    .background(colors.surface, RoundedCornerShape(28.dp))
-                    .padding(top = 24.dp, start = 24.dp, end = 24.dp, bottom = 12.dp),
-            ) {
-                Text(title, style = OneUIXTheme.typography.titleMedium.copy(fontSize = 17.sp), color = colors.onSurface)
-                if (message != null) {
-                    Spacer(Modifier.height(12.dp))
-                    Text(message, style = OneUIXTheme.typography.bodyMedium.copy(fontSize = 14.sp), color = colors.onSurface)
-                }
-                Spacer(Modifier.height(12.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                    if (dismissText != null) {
-                        DialogButton(dismissText) { close {} }
+                    .widthIn(max = 380.dp)
+                    .fillMaxWidth()
+                    .graphicsLayer {
+                        translationY = (1f - progress.value) * OneUIXMotion.DialogTranslatePx
+                        this.alpha = alpha.value
                     }
-                    DialogButton(confirmText) { close(onConfirm) }
+                    .clip(RoundedCornerShape(26.dp))
+                    .background(colors.surface)
+                    // 吃掉卡片内的点击，避免穿透到外层的"点外部关闭"
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {},
+            ) {
+                if (title != null) {
+                    Text(
+                        title,
+                        style = OneUIXTheme.typography.titleMedium.copy(fontSize = 17.sp),
+                        color = colors.onSurface,
+                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 12.dp),
+                    )
+                }
+                if (message != null) {
+                    Text(
+                        message,
+                        style = OneUIXTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 22.sp),
+                        color = extras.dialogBody,
+                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = if (title == null) 24.dp else 0.dp, bottom = 16.dp),
+                    )
+                }
+                content?.invoke(this)
+                if (buttons.isNotEmpty()) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        val textSize = if (buttons.size >= 3) 16.sp else 18.sp
+                        buttons.forEach { button ->
+                            DialogButton(button, textSize, Modifier.weight(1f)) { close(button.onClick) }
+                        }
+                    }
                 }
             }
         }
     }
 }
 
+/** 单按钮/双按钮的便捷重载。 */
 @Composable
-private fun DialogButton(text: String, onClick: () -> Unit) {
+fun OneUIXDialog(
+    onDismissRequest: () -> Unit,
+    title: String,
+    confirmText: String,
+    onConfirm: () -> Unit,
+    modifier: Modifier = Modifier,
+    message: String? = null,
+    dismissText: String? = null,
+    destructive: Boolean = false,
+) {
+    OneUIXDialog(
+        onDismissRequest = onDismissRequest,
+        title = title,
+        message = message,
+        modifier = modifier,
+        buttons = listOfNotNull(
+            dismissText?.let { OneUIXDialogButton(it) {} },
+            OneUIXDialogButton(confirmText, destructive = destructive, onClick = onConfirm),
+        ),
+    )
+}
+
+@Composable
+private fun DialogButton(button: OneUIXDialogButton, textSize: androidx.compose.ui.unit.TextUnit, modifier: Modifier, onClick: () -> Unit) {
+    val extras = OneUIXTheme.extras
+    // sesl_dialog_btn_default_borderless_recoil_background：左右内缩 4dp、圆角 26dp 的高亮 + 0.96 回弹
     Text(
-        text,
-        style = OneUIXTheme.typography.labelLarge.copy(fontSize = 15.sp),
-        color = OneUIXTheme.colors.primary,
-        modifier = Modifier
+        button.text,
+        style = OneUIXTheme.typography.labelLarge.copy(fontSize = textSize),
+        color = if (button.destructive) extras.destructive else OneUIXTheme.colors.onSurface,
+        textAlign = TextAlign.Center,
+        maxLines = 2,
+        modifier = modifier
+            .padding(horizontal = 4.dp)
+            .clip(RoundedCornerShape(26.dp))
+            .oneUIXClickable(role = Role.Button, recoil = OneUIXRecoil.Button, onClick = onClick)
             .heightIn(min = 36.dp)
-            .oneUIXClickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
     )
 }

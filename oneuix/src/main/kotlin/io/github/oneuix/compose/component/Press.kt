@@ -1,6 +1,6 @@
 package io.github.oneuix.compose.component
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -8,84 +8,94 @@ import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
+import io.github.oneuix.compose.theme.OneUIXMotion
 import io.github.oneuix.compose.theme.OneUIXTheme
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 
 /*
- * 按压态：真机实测（docs/device-measurements.md）按住设置行时，整行叠一层平的灰色高亮，
- * 无涟漪、被卡片圆角裁切。浅色下卡片 #FCFCFF → #E2E2E5，约等于 10% 黑。
- * 渐入 80ms / 渐出 220ms 为 [D] 估值（录屏帧率不足以量出）。
+ * 按压态 = SeslRecoilDrawable（平的高亮，无涟漪）+ sesl_recoil_*_selector（轻微缩小）。
+ * 全部取自 Settings 16 解包资源：
+ * - 高亮色 sesl_ripple_color_light #1A000000 / dark #33FFFFFF（= extras.ripple）
+ * - 按下 100ms 线性（sesl_recoil_pressed），松开 350ms cubic(0.22,0.25,0,1)（sesl_recoil_released）
+ * - 缩放：列表/卡片 0.98，按钮/对话框按钮 0.96
+ * 轻点时 Press 与 Release 可能落在同一帧，因此直接订阅交互事件；松开时先补完 100ms 按下动画，再回弹，
+ * 保证轻点也看得到完整的一次按压。
  */
 
-private const val MIN_SHOW_MILLIS = 150L
+/** 按压时的缩放幅度。 */
+enum class OneUIXRecoil(internal val scale: Float) {
+    None(1f),
+    List(OneUIXMotion.RecoilScaleList),
+    Button(OneUIXMotion.RecoilScaleButton),
+}
 
-internal fun Modifier.pressOverlay(source: MutableInteractionSource, onTop: Boolean = false): Modifier = composed {
-    var shown by remember { mutableStateOf(false) }
-    // 不能用 collectIsPressedAsState：轻点时 Press 与 Release 在同一帧内发出，状态快照只会看到"没按下"，
-    // 高亮根本不出现。直接订阅每个交互事件；collectLatest 让新的 Press 取消尚未结束的"最短显示"等待。
+internal fun Modifier.pressOverlay(
+    source: MutableInteractionSource,
+    onTop: Boolean = false,
+    recoil: OneUIXRecoil = OneUIXRecoil.None,
+): Modifier = composed {
+    val progress = remember { Animatable(0f) }
     LaunchedEffect(source) {
-        var downAt = 0L
+        val press = tween<Float>(OneUIXMotion.RecoilPressMillis, easing = OneUIXMotion.RecoilPress)
+        val release = tween<Float>(OneUIXMotion.RecoilReleaseMillis, easing = OneUIXMotion.Elastic50)
         source.interactions.collectLatest { interaction ->
             when (interaction) {
-                is PressInteraction.Press -> {
-                    downAt = System.currentTimeMillis()
-                    shown = true
-                }
+                is PressInteraction.Press -> progress.animateTo(1f, press)
                 is PressInteraction.Release, is PressInteraction.Cancel -> {
-                    delay((MIN_SHOW_MILLIS - (System.currentTimeMillis() - downAt)).coerceAtLeast(0L))
-                    shown = false
+                    if (progress.value < 1f) progress.animateTo(1f, press)
+                    progress.animateTo(0f, release)
                 }
             }
         }
     }
-    val alpha by animateFloatAsState(
-        targetValue = if (shown) 1f else 0f,
-        animationSpec = tween(if (shown) 80 else 300),
-        label = "press",
-    )
-    val color = OneUIXTheme.colors.onSurface.copy(alpha = 0.10f)
+    val color = OneUIXTheme.extras.ripple
+    val scaled = if (recoil == OneUIXRecoil.None) this else graphicsLayer {
+        val s = 1f - (1f - recoil.scale) * progress.value
+        scaleX = s
+        scaleY = s
+    }
     if (onTop) {
-        drawWithContent { drawContent(); if (alpha > 0f) drawRect(color, alpha = alpha) }
+        scaled.drawWithContent { drawContent(); if (progress.value > 0f) drawRect(color, alpha = progress.value) }
     } else {
-        drawBehind { if (alpha > 0f) drawRect(color, alpha = alpha) }
+        scaled.drawBehind { if (progress.value > 0f) drawRect(color, alpha = progress.value) }
     }
 }
 
 fun Modifier.oneUIXClickable(
     enabled: Boolean = true,
     role: Role? = null,
+    recoil: OneUIXRecoil = OneUIXRecoil.List,
     onClick: () -> Unit,
 ): Modifier = composed {
     val source = remember { MutableInteractionSource() }
-    pressOverlay(source).clickable(interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
+    pressOverlay(source, recoil = recoil).clickable(interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
 }
 
 fun Modifier.oneUIXToggleable(
     value: Boolean,
     enabled: Boolean = true,
     role: Role? = null,
+    recoil: OneUIXRecoil = OneUIXRecoil.List,
     onValueChange: (Boolean) -> Unit,
 ): Modifier = composed {
     val source = remember { MutableInteractionSource() }
-    pressOverlay(source).toggleable(value = value, interactionSource = source, indication = null, enabled = enabled, role = role, onValueChange = onValueChange)
+    pressOverlay(source, recoil = recoil).toggleable(value = value, interactionSource = source, indication = null, enabled = enabled, role = role, onValueChange = onValueChange)
 }
 
 fun Modifier.oneUIXSelectable(
     selected: Boolean,
     enabled: Boolean = true,
     role: Role? = null,
+    recoil: OneUIXRecoil = OneUIXRecoil.List,
     onClick: () -> Unit,
 ): Modifier = composed {
     val source = remember { MutableInteractionSource() }
-    pressOverlay(source).selectable(selected = selected, interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
+    pressOverlay(source, recoil = recoil).selectable(selected = selected, interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
 }

@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
@@ -33,38 +34,30 @@ class MainActivity : ComponentActivity() {
         setContent {
             val systemDark = isSystemInDarkTheme()
             var dark by rememberSaveable { mutableStateOf(systemDark) }
-            var screen by rememberSaveable { mutableStateOf("home") }
+            // 简单回退栈，用 "/" 连接以便 rememberSaveable 保存
+            var stack by rememberSaveable { mutableStateOf("home") }
+            fun push(s: String) { stack = "$stack/$s" }
+            fun pop() { stack = stack.substringBeforeLast("/", "home") }
             SideEffect {
                 val style = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
                     else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
             OneUIXTheme(darkTheme = dark) {
-                androidx.activity.compose.BackHandler(enabled = screen != "home") { screen = "home" }
+                androidx.activity.compose.BackHandler(enabled = stack.contains("/")) { pop() }
                 androidx.compose.animation.AnimatedContent(
-                    targetState = screen,
+                    targetState = stack,
                     transitionSpec = {
-                        val forward = targetState != "home"
-                        // 真机录屏：新页整页从右滑入（约 400ms），旧页向左小幅视差并变暗；返回时反向。
-                        // 曲线为 [D] 估值。
-                        val spec = androidx.compose.animation.core.tween<androidx.compose.ui.unit.IntOffset>(400, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 0.25f, 0f, 1f))
-                        val fadeSpec = androidx.compose.animation.core.tween<Float>(400)
-                        if (forward) {
-                            (androidx.compose.animation.slideInHorizontally(spec) { it } togetherWith
-                                (androidx.compose.animation.slideOutHorizontally(spec) { -it / 4 } + androidx.compose.animation.fadeOut(fadeSpec, targetAlpha = 0.6f)))
-                                .apply { targetContentZIndex = 1f }
-                        } else {
-                            ((androidx.compose.animation.slideInHorizontally(spec) { -it / 4 } + androidx.compose.animation.fadeIn(fadeSpec, initialAlpha = 0.6f)) togetherWith
-                                androidx.compose.animation.slideOutHorizontally(spec) { it })
-                                .apply { targetContentZIndex = -1f }
-                        }
+                        // sesl_fragment_open_* / close_*（见 OneUIXTransitions）
+                        if (targetState.length > initialState.length) io.github.oneuix.compose.layout.OneUIXTransitions.forward()
+                        else io.github.oneuix.compose.layout.OneUIXTransitions.backward()
                     },
                     label = "screen",
                 ) { current ->
-                    when (current) {
-                    "home" -> HomeScreen(onOpenDetail = { screen = "detail" }, onOpenComponents = { screen = "components" })
-                    "components" -> ComponentScreen(dark, { dark = it }, { screen = "detail" }, { screen = "home" })
-                    else -> DetailScreen(onBack = { screen = "home" })
+                    when (current.substringAfterLast("/")) {
+                    "home" -> HomeScreen(onOpenDetail = { push("detail") }, onOpenComponents = { push("components") })
+                    "components" -> ComponentScreen(dark, { dark = it }, { push("detail") }, { pop() })
+                    else -> DetailScreen(onBack = { pop() })
                     }
                 }
             }
@@ -287,6 +280,84 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
             item {
                 var segment by rememberSaveable { mutableStateOf(0) }
                 SegmentedButtonPreference(options = listOf("跟随系统", "浅色", "深色"), selectedIndex = segment, onSelect = { segment = it })
+            }
+            item {
+                PreferenceGroup(title = "勾选与下拉") {
+                    var sync by rememberSaveable { mutableStateOf(true) }
+                    var backup by rememberSaveable { mutableStateOf(false) }
+                    var font by rememberSaveable { mutableStateOf(1) }
+                    CheckboxPreference("自动同步", sync, { sync = it }, summary = "圆形勾选框 · 433ms 过渡")
+                    PreferenceDivider()
+                    CheckboxPreference("仅在 WLAN 下备份", backup, { backup = it })
+                    PreferenceDivider()
+                    DropdownPreference("字体大小", listOf("小", "默认", "大", "特大"), font, { font = it })
+                }
+            }
+            item {
+                var tab by rememberSaveable { mutableStateOf(0) }
+                Column {
+                    io.github.oneuix.compose.component.OneUIXTabRow(listOf("全部", "已安装", "更新"), tab, { tab = it })
+                    Spacer(Modifier.height(12.dp))
+                    io.github.oneuix.compose.component.OneUIXBottomNavigation(
+                        items = listOf(
+                            io.github.oneuix.compose.component.OneUIXNavItem("首页"),
+                            io.github.oneuix.compose.component.OneUIXNavItem("发现", badge = ""),
+                            io.github.oneuix.compose.component.OneUIXNavItem("我的", badge = "N"),
+                        ),
+                        selectedIndex = tab,
+                        onSelect = { tab = it },
+                        modifier = Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(OneUIXTheme.dimensions.groupCornerRadius)),
+                    )
+                }
+            }
+            item {
+                PreferenceGroup(title = "输入") {
+                    var query by rememberSaveable { mutableStateOf("") }
+                    var name by rememberSaveable { mutableStateOf("") }
+                    Column(Modifier.padding(horizontal = OneUIXTheme.dimensions.rowPaddingStart, vertical = 12.dp)) {
+                        io.github.oneuix.compose.component.OneUIXSearchField(query, { query = it })
+                        Spacer(Modifier.height(12.dp))
+                        io.github.oneuix.compose.component.OneUIXTextField(name, { name = it }, hint = "设备名称", modifier = Modifier.fillMaxWidth())
+                    }
+                }
+            }
+            item {
+                PreferenceGroup(title = "弹出层") {
+                    var menu by remember { mutableStateOf(false) }
+                    var deleteDialog by remember { mutableStateOf(false) }
+                    Box {
+                        Preference("弹出菜单", summary = "缩放 0.8→1 · 350ms", onClick = { menu = true })
+                        io.github.oneuix.compose.component.OneUIXPopupMenu(
+                            expanded = menu,
+                            onDismissRequest = { menu = false },
+                            items = listOf(
+                                io.github.oneuix.compose.component.OneUIXMenuItem("编辑") {},
+                                io.github.oneuix.compose.component.OneUIXMenuItem("共享", dividerAfter = true) {},
+                                io.github.oneuix.compose.component.OneUIXMenuItem("设置", checked = true) {},
+                            ),
+                        )
+                    }
+                    PreferenceDivider()
+                    Preference("删除确认对话框", summary = "红色破坏性按钮", onClick = { deleteDialog = true })
+                    if (deleteDialog) {
+                        io.github.oneuix.compose.component.OneUIXDialog(
+                            onDismissRequest = { deleteDialog = false },
+                            title = "删除 3 个项目？",
+                            confirmText = "删除",
+                            dismissText = "取消",
+                            destructive = true,
+                            onConfirm = {},
+                        )
+                    }
+                    PreferenceDivider()
+                    io.github.oneuix.compose.component.OneUIXTooltipBox(text = "长按出现的提示") {
+                        Preference("长按显示提示", summary = "Tooltip · 150ms 淡入", trailing = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                io.github.oneuix.compose.component.OneUIXBadge(count = 3)
+                            }
+                        })
+                    }
+                }
             }
             item {
                 TipLinkPreference(text = "了解更多", onClick = onOpenDetail)
