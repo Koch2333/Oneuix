@@ -19,7 +19,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 按下回弹 0.96（stateListAnimator = sesl_recoil_button_selector）。图标建议 24dp。
  */
 @Composable
-fun OneuixIconButton(
+public fun OneuixIconButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,

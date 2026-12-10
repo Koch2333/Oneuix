@@ -20,7 +20,7 @@ import io.github.oneuix.compose.theme.OneuixMotion
 import io.github.oneuix.compose.theme.OneuixTheme
 
 /** 底部导航的一项。[icon] 为 null 时走纯文字模式。[badge]：null 无徽标，"" 圆点，其它为文字徽标。 */
-data class OneuixNavItem(
+public data class OneuixNavItem(
     val label: String,
     val icon: (@Composable () -> Unit)? = null,
     val badge: String? = null,
@@ -34,7 +34,7 @@ data class OneuixNavItem(
  * - 每项最小宽 56dp、最大宽 96dp（图标模式）；圆点徽标 6dp
  */
 @Composable
-fun OneuixBottomNavigation(
+public fun OneuixBottomNavigation(
     items: List<OneuixNavItem>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,

@@ -19,7 +19,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 二级页保持默认的起点对齐。
  */
 @Composable
-fun OneuixScaffold(
+public fun OneuixScaffold(
     title: String,
     modifier: Modifier = Modifier,
     navigationIcon: (@Composable () -> Unit)? = null,

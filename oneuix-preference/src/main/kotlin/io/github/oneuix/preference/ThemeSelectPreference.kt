@@ -17,7 +17,7 @@ import io.github.oneuix.compose.component.OneuixRadioButton
 import io.github.oneuix.compose.theme.OneuixTheme
 
 /** [ThemeSelectPreference] 的一个选项。 */
-data class ThemeOption(
+public data class ThemeOption(
     val label: String,
     val selected: Boolean,
     val onSelect: () -> Unit,
@@ -31,7 +31,7 @@ data class ThemeOption(
  * 预览图（约 119×84dp）、标签（17sp）、单选控件（32dp）。预览圆角 16dp 为粗估 [D]。
  */
 @Composable
-fun ThemeSelectPreference(
+public fun ThemeSelectPreference(
     options: List<ThemeOption>,
     modifier: Modifier = Modifier,
 ) {
@@ -55,7 +55,7 @@ fun ThemeSelectPreference(
 
 /** 默认的主题预览图：一块带两行圆点列表的小屏幕示意。纯绘制，不含任何 Samsung 素材。 */
 @Composable
-fun ThemePreviewMock(dark: Boolean, modifier: Modifier = Modifier) {
+public fun ThemePreviewMock(dark: Boolean, modifier: Modifier = Modifier) {
     val frame = if (dark) Color(0xFF34373B) else Color(0xFFDCE0E3)
     val card = if (dark) Color(0xFF5A5E64) else Color.White
     val line = if (dark) Color(0xFF8A8E95) else Color(0xFFD0D0D0)

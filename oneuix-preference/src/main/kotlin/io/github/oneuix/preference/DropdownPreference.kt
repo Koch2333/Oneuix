@@ -15,7 +15,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 摘要以主色显示当前选项；点按在行尾弹出 [OneuixPopupMenu]，当前项以主色标出。
  */
 @Composable
-fun DropdownPreference(
+public fun DropdownPreference(
     title: String,
     entries: List<String>,
     selectedIndex: Int,

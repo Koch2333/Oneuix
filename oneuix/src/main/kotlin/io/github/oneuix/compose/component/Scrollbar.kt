@@ -29,7 +29,7 @@ import kotlinx.coroutines.flow.collectLatest
  * 滚动时出现，停止后 300ms 开始淡出、250ms 淡完（ViewConfiguration 的 scrollBarDefaultDelay / scrollBarFadeDuration）。
  * 最短 40dp（sesl_fast_scroll_thumb_min_height）。
  */
-fun Modifier.oneuixScrollbar(
+public fun Modifier.oneuixScrollbar(
     state: LazyListState,
     topPadding: Dp = 0.dp,
     bottomPadding: Dp = 0.dp,
@@ -50,7 +50,7 @@ fun Modifier.oneuixScrollbar(
 )
 
 /** [androidx.compose.foundation.verticalScroll] 用的版本。 */
-fun Modifier.oneuixScrollbar(
+public fun Modifier.oneuixScrollbar(
     state: ScrollState,
     topPadding: Dp = 0.dp,
     bottomPadding: Dp = 0.dp,

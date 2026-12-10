@@ -20,7 +20,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 环状进度尺寸，实测 `sesl_progress_circle_size*` 与 `sesl_progress_circle_size_*_width`：
  * small 24dp / 3.5dp、small_title 16dp / 2.3dp、large 60dp / 8.8dp、xlarge 75dp / 10.9dp。
  */
-enum class OneuixProgressSize(val diameter: Dp, val strokeWidth: Dp) {
+public enum class OneuixProgressSize(public val diameter: Dp, public val strokeWidth: Dp) {
     SmallTitle(16.dp, 2.3.dp),
     Small(24.dp, 3.5.dp),
     Large(60.dp, 8.8.dp),
@@ -36,7 +36,7 @@ enum class OneuixProgressSize(val diameter: Dp, val strokeWidth: Dp) {
  * `anim3/anim5` 的 translateX/Y 在 500ms 内 35 → 15，再在 483ms 回到 35（sine_in_out_70）。
  */
 @Composable
-fun OneuixCircularProgressIndicator(
+public fun OneuixCircularProgressIndicator(
     modifier: Modifier = Modifier,
     size: OneuixProgressSize = OneuixProgressSize.Small,
     color: Color = OneuixTheme.extras.progressColor,
@@ -91,7 +91,7 @@ fun OneuixCircularProgressIndicator(
  * @param progress 0f..1f 为确定态；传 null 表示不确定态（循环滑动块）。
  */
 @Composable
-fun OneuixLinearProgressIndicator(
+public fun OneuixLinearProgressIndicator(
     modifier: Modifier = Modifier,
     progress: Float? = null,
     color: Color = OneuixTheme.extras.progressColor,

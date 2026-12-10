@@ -12,7 +12,7 @@ import io.github.oneuix.compose.component.oneuixToggleable
  * 勾选框本身不单独接收点击，语义与交互由整行承担。
  */
 @Composable
-fun CheckboxPreference(
+public fun CheckboxPreference(
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,

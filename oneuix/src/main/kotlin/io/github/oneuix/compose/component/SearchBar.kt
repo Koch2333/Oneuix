@@ -30,7 +30,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 自带状态栏 inset；出现时自动聚焦并弹出键盘。
  */
 @Composable
-fun OneuixSearchBar(
+public fun OneuixSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     onClose: () -> Unit,

@@ -17,7 +17,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 14sp + 主题强调色；通常放在 [FooterPreference] 之后。触控高度不小于 48dp。
  */
 @Composable
-fun TipLinkPreference(
+public fun TipLinkPreference(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,

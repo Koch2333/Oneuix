@@ -27,7 +27,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.launch
 
 /** 对话框按钮。[destructive] 用 sesl_functional_red（如"删除"）。 */
-data class OneuixDialogButton(
+public data class OneuixDialogButton(
     val text: String,
     val destructive: Boolean = false,
     val onClick: () -> Unit,
@@ -45,10 +45,10 @@ data class OneuixDialogButton(
  * 在 [OneuixDialog] 的 content 里读取：带退场动画关闭对话框，动画结束后执行 after。
  * 例如单选列表点某项后立即选中并关闭（ListPreference 的行为）。
  */
-val LocalOneuixDialogDismiss = staticCompositionLocalOf<(after: () -> Unit) -> Unit> { { it() } }
+public val LocalOneuixDialogDismiss: ProvidableCompositionLocal<(after: () -> Unit) -> Unit> = staticCompositionLocalOf<(after: () -> Unit) -> Unit> { { it() } }
 
 @Composable
-fun OneuixDialog(
+public fun OneuixDialog(
     onDismissRequest: () -> Unit,
     title: String?,
     buttons: List<OneuixDialogButton>,
@@ -142,7 +142,7 @@ fun OneuixDialog(
 
 /** 单按钮/双按钮的便捷重载。 */
 @Composable
-fun OneuixDialog(
+public fun OneuixDialog(
     onDismissRequest: () -> Unit,
     title: String,
     confirmText: String,

@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      # apiCheck：公开 API 与 api/*.api 快照不一致时失败（改了 API 请运行 ./gradlew apiDump 并提交）
+      - run: ./gradlew apiCheck :oneuix:testDebugUnitTest :sample:assembleDebug

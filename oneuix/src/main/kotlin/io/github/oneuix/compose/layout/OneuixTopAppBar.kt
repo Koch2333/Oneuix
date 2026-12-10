@@ -28,26 +28,26 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * （`m3_comp_top_app_bar_small_container_height` / `sesl_action_bar_default_height`）。
  */
 @Stable
-class OneuixTopAppBarState(
-    val collapsedHeight: Dp,
-    val expandedHeight: Dp,
+public class OneuixTopAppBarState(
+    public val collapsedHeight: Dp,
+    public val expandedHeight: Dp,
 ) {
     internal var fraction by mutableFloatStateOf(0f)
 
-    val collapseFraction: Float get() = fraction
+    public val collapseFraction: Float get() = fraction
 
-    val height: Dp get() = collapsedHeight + (expandedHeight - collapsedHeight) * (1f - fraction)
+    public val height: Dp get() = collapsedHeight + (expandedHeight - collapsedHeight) * (1f - fraction)
 
-    fun expand() {
+    public fun expand() {
         fraction = 0f
     }
 
-    fun collapse() {
+    public fun collapse() {
         fraction = 1f
     }
 
     /** 松手后吸附到展开或收起（One UI 折叠栏不会停在半折叠）。[velocityY] 向上为负，快速甩动按方向、否则按过半判断。 */
-    suspend fun settle(velocityY: Float = 0f) {
+    public suspend fun settle(velocityY: Float = 0f) {
         val start = fraction
         if (start <= 0f || start >= 1f) return
         val target = when {
@@ -64,7 +64,7 @@ class OneuixTopAppBarState(
 }
 
 @Composable
-fun rememberOneuixTopAppBarState(
+public fun rememberOneuixTopAppBarState(
     collapsedHeight: Dp = OneuixTheme.dimensions.appBarCollapsedHeight,
     expandedHeight: Dp = OneuixTheme.dimensions.appBarExpandedHeight,
     /** 二级页默认收起（小标题），到顶后继续下拉才展开大标题。 */
@@ -81,7 +81,7 @@ fun rememberOneuixTopAppBarState(
 
 /** 只消费改变折叠进度所需的位移，其余还给列表。 */
 @Composable
-fun rememberOneuixTopAppBarNestedScrollConnection(
+public fun rememberOneuixTopAppBarNestedScrollConnection(
     state: OneuixTopAppBarState,
 ): NestedScrollConnection {
     val density = LocalDensity.current
@@ -130,7 +130,7 @@ fun rememberOneuixTopAppBarNestedScrollConnection(
  * [headerAction]（首页搜索入口）放在工具栏行的末端。
  */
 @Composable
-fun OneuixTopAppBar(
+public fun OneuixTopAppBar(
     title: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,

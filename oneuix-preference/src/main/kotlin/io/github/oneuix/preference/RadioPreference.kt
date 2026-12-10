@@ -24,7 +24,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 传入 [onDetailClick] 时在单选左侧追加详情入口（对应 SecRadioButtonGearPreference 的齿轮）。
  */
 @Composable
-fun RadioPreference(
+public fun RadioPreference(
     title: String,
     selected: Boolean,
     onSelect: () -> Unit,

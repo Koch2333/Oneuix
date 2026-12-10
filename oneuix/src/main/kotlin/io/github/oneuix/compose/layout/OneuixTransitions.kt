@@ -18,8 +18,8 @@ import io.github.oneuix.compose.theme.OneuixMotion
  * 用于 `AnimatedContent(transitionSpec = { if (前进) OneuixTransitions.forward() else OneuixTransitions.backward() })`。
  * RTL 下方向自动镜像由调用方根据 LayoutDirection 传入 [rtl]。
  */
-object OneuixTransitions {
-    fun forward(rtl: Boolean = false): ContentTransform {
+public object OneuixTransitions {
+    public fun forward(rtl: Boolean = false): ContentTransform {
         val dir = if (rtl) -1 else 1
         val slide = tween<IntOffset>(OneuixMotion.PageOpenMillis, easing = OneuixMotion.PageOpen)
         return (slideInHorizontally(slide) { it * dir } togetherWith
@@ -28,7 +28,7 @@ object OneuixTransitions {
             .apply { targetContentZIndex = 1f }
     }
 
-    fun backward(rtl: Boolean = false): ContentTransform {
+    public fun backward(rtl: Boolean = false): ContentTransform {
         val dir = if (rtl) -1 else 1
         val slide = tween<IntOffset>(OneuixMotion.PageCloseMillis, easing = OneuixMotion.Elastic50)
         return ((slideInHorizontally(slide) { -(it * OneuixMotion.PageUnderlayFraction).toInt() * dir } +

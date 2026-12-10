@@ -19,7 +19,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 提示等级，对应实测的 banner_background_attention_* / banner_accent_attention_* 两组颜色。
  * [Normal] 用浮层表面色（`banner_background_attention_normal` = system_surface_bright）。
  */
-enum class BannerLevel { Normal, Low, Medium, High }
+public enum class BannerLevel { Normal, Low, Medium, High }
 
 /**
  * 页面级提示卡，对应 SettingsLib 的 BannerMessagePreference / `settingslib_banner_message.xml`。
@@ -28,7 +28,7 @@ enum class BannerLevel { Normal, Low, Medium, High }
  * 上下外边距 8dp、图标 24dp、标题 20sp、正文 14sp、按钮行右对齐。
  */
 @Composable
-fun BannerPreference(
+public fun BannerPreference(
     title: String,
     modifier: Modifier = Modifier,
     summary: String? = null,

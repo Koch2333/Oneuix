@@ -48,7 +48,7 @@ private fun scaleAt(t: Float): Float = when {
  * 未选为半径 9dp、1.5dp 描边的外圈（?colorControlNormal）；已选为半径 10dp 的主色实心圆 + 镂空勾号。
  */
 @Composable
-fun OneuixCheckbox(
+public fun OneuixCheckbox(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,

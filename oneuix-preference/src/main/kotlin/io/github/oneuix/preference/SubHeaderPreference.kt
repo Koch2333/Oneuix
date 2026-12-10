@@ -14,7 +14,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 内边距沿用行的水平内边距，上下 12/4dp 为 [D] 取值。
  */
 @Composable
-fun SubHeaderPreference(text: String, modifier: Modifier = Modifier) {
+public fun SubHeaderPreference(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = OneuixTheme.typography.bodyMedium.copy(fontSize = 14.sp),

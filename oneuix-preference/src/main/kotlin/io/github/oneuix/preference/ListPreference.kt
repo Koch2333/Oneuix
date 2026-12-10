@@ -18,7 +18,7 @@ import io.github.oneuix.compose.component.oneuixClickable
 import io.github.oneuix.compose.theme.OneuixTheme
 
 /** [SpinnerPreference] 的一个选项：标题 + 可选说明 + 可选图标。 */
-data class SpinnerEntry(
+public data class SpinnerEntry(
     val title: String,
     val summary: String? = null,
     val icon: (@Composable () -> Unit)? = null,
@@ -29,7 +29,7 @@ data class SpinnerEntry(
  * 行本身显示当前项标题（主色摘要）；弹出的 [OneuixPopupMenu] 每项可带 24dp 图标与 13sp 说明。
  */
 @Composable
-fun SpinnerPreference(
+public fun SpinnerPreference(
     title: String,
     entries: List<SpinnerEntry>,
     selectedIndex: Int,
@@ -69,7 +69,7 @@ fun SpinnerPreference(
  * 行的摘要以主色显示当前项；点按弹出 [OneuixDialog]，里面是单选列表，点某项即选中并带动画关闭，只有一个「取消」按钮。
  */
 @Composable
-fun ListPreference(
+public fun ListPreference(
     title: String,
     entries: List<String>,
     selectedIndex: Int,

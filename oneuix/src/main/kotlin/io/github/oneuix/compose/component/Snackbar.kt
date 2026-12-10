@@ -26,26 +26,26 @@ import kotlinx.coroutines.delay
  * 操作按钮 18sp、#598FFF（sesl_blue_dark_color_dark）、左右 20dp；距底 55dp（sesl_design_snackbar_layout_padding_bottom）。
  * animationMode = fade：淡入 150ms / 淡出 75ms（Material Snackbar 的 fade 模式时长）。
  */
-class OneuixSnackbarState {
+public class OneuixSnackbarState {
     internal var current by mutableStateOf<Pair<String, String?>?>(null)
     internal var action: (() -> Unit)? = null
     internal var serial by mutableStateOf(0)
 
-    fun show(message: String, actionLabel: String? = null, onAction: (() -> Unit)? = null) {
+    public fun show(message: String, actionLabel: String? = null, onAction: (() -> Unit)? = null) {
         current = message to actionLabel
         action = onAction
         serial++
     }
 
-    fun dismiss() { current = null }
+    public fun dismiss() { current = null }
 }
 
 @Composable
-fun rememberOneuixSnackbarState(): OneuixSnackbarState = remember { OneuixSnackbarState() }
+public fun rememberOneuixSnackbarState(): OneuixSnackbarState = remember { OneuixSnackbarState() }
 
 /** 放在页面根 Box 里，自动贴底；显示时长：无按钮 2s，有按钮 3.5s（Snackbar LENGTH_SHORT / LONG）。 */
 @Composable
-fun BoxScope.OneuixSnackbarHost(state: OneuixSnackbarState, modifier: Modifier = Modifier) {
+public fun BoxScope.OneuixSnackbarHost(state: OneuixSnackbarState, modifier: Modifier = Modifier) {
     var shown by remember { mutableStateOf<Pair<String, String?>?>(null) }
     LaunchedEffect(state.serial) {
         val now = state.current ?: return@LaunchedEffect

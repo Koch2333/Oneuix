@@ -1,0 +1,5 @@
+# JitPack 构建：https://jitpack.io/#Koch2333/Oneuix
+jdk:
+  - openjdk17
+install:
+  - ./gradlew :oneuix:publishToMavenLocal :oneuix-preference:publishToMavenLocal

@@ -28,7 +28,7 @@ import kotlin.math.roundToInt
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SliderPreference(
+public fun SliderPreference(
     title: String,
     value: Float,
     onValueChange: (Float) -> Unit,

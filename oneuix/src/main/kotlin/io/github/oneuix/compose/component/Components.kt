@@ -35,7 +35,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
 /** 实测 sesl_button_corner_radius = 18dp、sesl_button_text_size = 15sp（labelLarge）。 */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OneuixButton(
+public fun OneuixButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
@@ -62,7 +62,7 @@ fun OneuixButton(
 }
 
 @Composable
-fun OneuixCard(
+public fun OneuixCard(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(OneuixTheme.dimensions.cardCornerRadius),
     content: @Composable ColumnScope.() -> Unit,
@@ -82,7 +82,7 @@ fun OneuixCard(
  * 触控区在轨道外上下 12dp、左右 6dp。
  */
 @Composable
-fun OneuixSwitch(
+public fun OneuixSwitch(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
@@ -170,7 +170,7 @@ fun OneuixSwitch(
  * （描边 1.5dp，colorControlNormal = #CC99999E）、选中后外圈转主色并加深到 2dp、内点半径 5dp。
  */
 @Composable
-fun OneuixRadioButton(
+public fun OneuixRadioButton(
     selected: Boolean,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,

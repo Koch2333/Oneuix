@@ -24,7 +24,7 @@ import kotlin.math.abs
  * 显示 3 行、上下行随距离淡出缩小，滑动结束吸附到整行。淡出幅度为 [D]。
  */
 @Composable
-fun OneuixNumberPicker(
+public fun OneuixNumberPicker(
     value: Int,
     range: IntRange,
     onValueChange: (Int) -> Unit,

@@ -10,7 +10,7 @@
 
 | 组件 | 模块 | 实测依据 | 状态 |
 | --- | --- | --- | --- |
-| `OneuixTheme` / `lightColors` / `darkColors` / `OneuixDimensions` / `OneuixExtraColors` / `Typography` | `oneuix` | `sesl_*` 颜色与尺寸、`sesl_list_primary_text_size` | 本轮对齐实测 |
+| `OneuixTheme` / `oneuixLightColorScheme` / `oneuixDarkColorScheme` / `OneuixDimensions` / `OneuixExtraColors` / `Typography` | `oneuix` | `sesl_*` 颜色与尺寸、`sesl_list_primary_text_size` | 本轮对齐实测 |
 | `OneuixButton` | `oneuix` | `sesl_button_corner_radius`(18dp)、`sesl_button_text_size`(15sp) | 圆角已改；按压态未做 |
 | `OneuixCard` | `oneuix` | `homepage_preference_corner_radius`(28dp)、`sesl_rounded_corner_radius`(26dp) | 分组 28dp、面板 26dp |
 | `OneuixSwitch` | `oneuix` | `sesl_switch_track_off.xml`(35x20dp)、`sesl_switch_thumb_on.xml`(20dp + 2dp 描边)、`sesl_switch_*` 颜色 | **已自绘**：35dp 轨道、`?colorPrimary` 打开态 |

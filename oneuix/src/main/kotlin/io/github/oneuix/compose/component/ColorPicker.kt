@@ -45,7 +45,7 @@ import kotlin.math.roundToInt
  * 色板的具体色值在 SESL 代码里硬编码，此处按「首列灰阶 + 10 个色相 × 10 档明度」生成 [D]。
  */
 @Composable
-fun OneuixColorPicker(
+public fun OneuixColorPicker(
     color: Color,
     onColorChange: (Color) -> Unit,
     modifier: Modifier = Modifier,
@@ -106,7 +106,7 @@ fun OneuixColorPicker(
 
 /** 弹出式颜色选择对话框：取消 / 完成。 */
 @Composable
-fun OneuixColorPickerDialog(
+public fun OneuixColorPickerDialog(
     initialColor: Color,
     onDismissRequest: () -> Unit,
     onColorSelected: (Color) -> Unit,

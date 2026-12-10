@@ -23,7 +23,7 @@ import io.github.oneuix.compose.component.oneuixToggleable
 import io.github.oneuix.compose.theme.OneuixTheme
 
 @Composable
-fun PreferenceGroup(
+public fun PreferenceGroup(
     modifier: Modifier = Modifier,
     title: String? = null,
     content: @Composable ColumnScope.() -> Unit,
@@ -48,7 +48,7 @@ fun PreferenceGroup(
  * `color = OneuixTheme.colors.onSurfaceVariant`（#636368，约 5.0:1）。
  */
 @Composable
-fun PreferenceHeader(
+public fun PreferenceHeader(
     title: String,
     modifier: Modifier = Modifier,
     color: androidx.compose.ui.graphics.Color = OneuixTheme.extras.sectionHeader,
@@ -71,7 +71,7 @@ fun PreferenceHeader(
 }
 
 @Composable
-fun Preference(
+public fun Preference(
     title: String,
     modifier: Modifier = Modifier,
     summary: String? = null,
@@ -92,7 +92,7 @@ fun Preference(
 }
 
 @Composable
-fun SwitchPreference(
+public fun SwitchPreference(
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
@@ -188,7 +188,7 @@ internal fun PreferenceRow(
 
 /** 实测 sesl_list_divider_height / sesl_list_divider_inset：1dp 高、左右各 10dp 内缩。 */
 @Composable
-fun PreferenceDivider(
+public fun PreferenceDivider(
     modifier: Modifier = Modifier,
     inset: Dp = OneuixTheme.dimensions.dividerInset,
     hasLeadingIcon: Boolean = false,

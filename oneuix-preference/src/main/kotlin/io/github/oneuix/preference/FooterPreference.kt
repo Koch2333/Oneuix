@@ -15,7 +15,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 文本上 16dp / 下 8dp、图标槽最小宽 56dp + 尾 12dp、正文用 textColorSecondary。
  */
 @Composable
-fun FooterPreference(
+public fun FooterPreference(
     text: String,
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,

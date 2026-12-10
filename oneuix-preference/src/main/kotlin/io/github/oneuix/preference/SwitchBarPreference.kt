@@ -21,7 +21,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 底色取主题 primaryContainer（settingslib_state_on/off_color = materialColorPrimaryContainer）。
  */
 @Composable
-fun SwitchBarPreference(
+public fun SwitchBarPreference(
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,

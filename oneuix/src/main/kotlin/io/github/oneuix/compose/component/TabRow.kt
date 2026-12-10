@@ -28,7 +28,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 胶囊在标签间滑动：350ms cubic(0.22,0.25,0,1) 为 [D]（SESL 在代码中实现，沿用 recoil 回弹曲线）。
  */
 @Composable
-fun OneuixTabRow(
+public fun OneuixTabRow(
     tabs: List<String>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,

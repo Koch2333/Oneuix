@@ -27,7 +27,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
 import kotlinx.coroutines.launch
 
 /** 弹出菜单的一项。[checked] 为 true 时文字用主色（sesl_popup_menu_item_text_color_checked）。 */
-data class OneuixMenuItem(
+public data class OneuixMenuItem(
     val text: String,
     val checked: Boolean = false,
     val enabled: Boolean = true,
@@ -52,7 +52,7 @@ data class OneuixMenuItem(
  * 收起缩放到 0.8 200ms sine_in_out_33 + 淡出 200ms；缩放支点在锚点一侧。
  */
 @Composable
-fun OneuixPopupMenu(
+public fun OneuixPopupMenu(
     expanded: Boolean,
     onDismissRequest: () -> Unit,
     items: List<OneuixMenuItem>,

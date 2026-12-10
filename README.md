@@ -1,6 +1,6 @@
 # Oneuix
 
-面向 Android 的 One UI 风格 Jetpack Compose 组件库。当前为 **0.1.0 基础原型**，API 尚不稳定，未发布 Maven 制品。
+面向 Android 的 One UI 风格 Jetpack Compose 组件库。当前版本 **0.1.0**（0.x 阶段，API 仍可能调整），以 `io.github.oneuix` 为 groupId 发布 AAR，见[使用](#使用)。
 
 独立社区项目，与 Samsung 无隶属关系。不包含 Samsung 字体、图标或其他专有素材，也不声称像素级复刻任何特定 One UI 版本。
 尺寸与颜色基线来自对 **One UI 8 / Android 16 系统应用**（`com.android.settings` 16、`com.android.systemui` 16）的静态解包，
@@ -62,14 +62,40 @@
 
 ## 使用
 
-当前通过本地工程依赖接入；以下不是已发布的 Maven 坐标：
+### 依赖
+
+两个模块以 AAR 发布，`oneuix-preference` 会自动带上 `oneuix`：
 
 ```kotlin
 dependencies {
-    implementation(project(":oneuix"))
-    implementation(project(":oneuix-preference")) // 按需
+    implementation("io.github.oneuix:oneuix:0.1.0")
+    implementation("io.github.oneuix:oneuix-preference:0.1.0") // 设置页组件，按需
 }
 ```
+
+尚未上传 Maven Central 之前，可以先用以下任一方式：
+
+- **JitPack**：在 `settings.gradle.kts` 的仓库里加 `maven("https://jitpack.io")`，
+  依赖写成 `com.github.Koch2333.Oneuix:oneuix:<标签或提交>`、`com.github.Koch2333.Oneuix:oneuix-preference:<标签或提交>`。
+- **本地 Maven**：在本仓库运行 `./gradlew publishToMavenLocal`，再在使用方仓库里加 `mavenLocal()`，坐标同上。
+- **工程内依赖**：`implementation(project(":oneuix"))`。
+
+### API 稳定性
+
+两个库模块都开启了 Kotlin explicit API 模式，公开 API 的快照保存在 `oneuix/api/oneuix.api` 与 `oneuix-preference/api/oneuix-preference.api`。
+CI 会运行 `apiCheck`，改动公开 API 后需执行 `./gradlew apiDump` 并一起提交，让每次 API 变化都在评审里可见。
+0.x 版本之间仍可能有不兼容变更，会在发布说明中写明。
+
+### 发布（维护者）
+
+1. 修改 `gradle.properties` 中的 `VERSION_NAME`，提交。
+2. 推送同名标签，例如 `git tag v0.1.0 && git push origin v0.1.0`。
+3. `.github/workflows/publish.yml` 会把构件上传到 Central Portal，在 [central.sonatype.com](https://central.sonatype.com) 的 Deployments 中确认后发布。
+   需要先在仓库 Secrets 配置 `MAVEN_CENTRAL_USERNAME`、`MAVEN_CENTRAL_PASSWORD`（Portal 的 user token）、`SIGNING_KEY`、`SIGNING_KEY_PASSWORD`（GPG 私钥）。
+   使用 `io.github.oneuix` 作为 groupId 需要先在 Central Portal 验证该命名空间（对应 GitHub 组织 `oneuix`）。
+
+### 示例
+
 
 ```kotlin
 import androidx.compose.foundation.layout.padding
@@ -143,8 +169,12 @@ fun Settings() {
 - 编译/目标 SDK 暂定 35。
 - 不包含动态取色、导航框架与发布流水线；QS 磁贴、胶囊等只在 SystemUI 出现的样式不做。
 
-对外命名空间 `io.github.oneuix` 为暂定，不代表对应 GitHub 组织或制品已注册。
+groupId 与包名 `io.github.oneuix` 已确定；上传 Maven Central 前需在 Central Portal 验证该命名空间。
 ## 致谢
 
 - [miuix](https://github.com/miuix-kotlin-multiplatform/miuix)：本项目很大程度上参考了Miuix的思路和经验，感谢该项目的所有贡献者所做出的努力，Miuix是一个出色的项目，我们向其学习。
 - Samsung One UI 公开的设计规范，为组件的样式与交互提供了依据。
+
+## 许可证
+
+[Apache License 2.0](LICENSE)

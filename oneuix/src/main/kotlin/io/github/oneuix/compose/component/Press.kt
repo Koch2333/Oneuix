@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.collectLatest
  */
 
 /** 按压时的缩放幅度。 */
-enum class OneuixRecoil(internal val scale: Float) {
+public enum class OneuixRecoil(internal val scale: Float) {
     None(1f),
     List(OneuixMotion.RecoilScaleList),
     Button(OneuixMotion.RecoilScaleButton),
@@ -68,7 +68,7 @@ internal fun Modifier.pressOverlay(
     }
 }
 
-fun Modifier.oneuixClickable(
+public fun Modifier.oneuixClickable(
     enabled: Boolean = true,
     role: Role? = null,
     recoil: OneuixRecoil = OneuixRecoil.List,
@@ -78,7 +78,7 @@ fun Modifier.oneuixClickable(
     pressOverlay(source, recoil = recoil).clickable(interactionSource = source, indication = null, enabled = enabled, role = role, onClick = onClick)
 }
 
-fun Modifier.oneuixToggleable(
+public fun Modifier.oneuixToggleable(
     value: Boolean,
     enabled: Boolean = true,
     role: Role? = null,
@@ -89,7 +89,7 @@ fun Modifier.oneuixToggleable(
     pressOverlay(source, recoil = recoil).toggleable(value = value, interactionSource = source, indication = null, enabled = enabled, role = role, onValueChange = onValueChange)
 }
 
-fun Modifier.oneuixSelectable(
+public fun Modifier.oneuixSelectable(
     selected: Boolean,
     enabled: Boolean = true,
     role: Role? = null,

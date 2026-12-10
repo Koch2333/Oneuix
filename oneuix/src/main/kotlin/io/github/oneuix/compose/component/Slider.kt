@@ -19,7 +19,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OneuixSlider(
+public fun OneuixSlider(
     value: Float,
     onValueChange: (Float) -> Unit,
     modifier: Modifier = Modifier,

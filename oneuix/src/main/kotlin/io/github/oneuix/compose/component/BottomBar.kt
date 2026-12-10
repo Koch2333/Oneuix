@@ -14,7 +14,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 高度沿用 `sec_widget_round_button_min_height` 52dp；外边距取 24dp 安全边距，均为 [D]。
  */
 @Composable
-fun OneuixBottomBar(
+public fun OneuixBottomBar(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,

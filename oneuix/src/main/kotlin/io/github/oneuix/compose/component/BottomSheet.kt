@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
  * 可向下拖动关闭：拖过面板高度的 1/3 即收起。拖动手柄为 [D]。
  */
 @Composable
-fun OneuixBottomSheet(
+public fun OneuixBottomSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,

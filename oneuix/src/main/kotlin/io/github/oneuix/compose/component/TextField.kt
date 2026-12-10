@@ -40,7 +40,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 内缩 左右 4dp、上 10dp、下 7dp（sesl_edit_text_inset_*_material）。
  */
 @Composable
-fun OneuixTextField(
+public fun OneuixTextField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -99,7 +99,7 @@ private fun Modifier.drawUnderline(color: androidx.compose.ui.graphics.Color, wi
  * 高 44dp、圆角 22dp、底色 #0D000000 / #2BFAFAFF、左侧 24dp 放大镜。
  */
 @Composable
-fun OneuixSearchField(
+public fun OneuixSearchField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,

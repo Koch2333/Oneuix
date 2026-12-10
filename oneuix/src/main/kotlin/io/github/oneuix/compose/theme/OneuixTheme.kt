@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
  * 2. 主色保留 #0065CB（实测 SESL 强调色为 #387AFF），以维持白字按钮 4.5:1 对比度。
  */
 
-fun lightColors(): ColorScheme = lightColorScheme(
+public fun oneuixLightColorScheme(): ColorScheme = lightColorScheme(
     primary = Color(0xFF0065CB),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFDCEBFF),
@@ -39,7 +39,7 @@ fun lightColors(): ColorScheme = lightColorScheme(
     outlineVariant = Color(0xFFE4E4E7),
 )
 
-fun darkColors(): ColorScheme = darkColorScheme(
+public fun oneuixDarkColorScheme(): ColorScheme = darkColorScheme(
     primary = Color(0xFF81B9FF),
     onPrimary = Color(0xFF002F60),
     primaryContainer = Color(0xFF163D69),
@@ -59,7 +59,7 @@ fun darkColors(): ColorScheme = darkColorScheme(
  * sesl_list_subheader_text_color / sesl_switch_track_off_color / sesl_seekbar_* / sesl_ripple_color_*。
  */
 @Immutable
-data class OneuixExtraColors(
+public data class OneuixExtraColors(
     val sectionHeader: Color,
     val switchTrackOff: Color,
     val switchThumbOffStroke: Color,
@@ -113,7 +113,7 @@ data class OneuixExtraColors(
     val destructive: Color,
 )
 
-fun lightExtraColors(primary: Color = Color(0xFF0065CB)): OneuixExtraColors = OneuixExtraColors(
+public fun oneuixLightExtraColors(primary: Color = Color(0xFF0065CB)): OneuixExtraColors = OneuixExtraColors(
     sectionHeader = Color(0xFF848487),
     switchTrackOff = Color(0xFF99999E),
     switchThumbOffStroke = Color(0xFF8C8C8C),
@@ -150,7 +150,7 @@ fun lightExtraColors(primary: Color = Color(0xFF0065CB)): OneuixExtraColors = On
     destructive = Color(0xFFD93E36),
 )
 
-fun darkExtraColors(primary: Color = Color(0xFF81B9FF)): OneuixExtraColors = OneuixExtraColors(
+public fun oneuixDarkExtraColors(primary: Color = Color(0xFF81B9FF)): OneuixExtraColors = OneuixExtraColors(
     sectionHeader = Color(0xFF99999E),
     switchTrackOff = Color(0xFF636368),
     switchThumbOffStroke = Color(0xFF8F8F8F),
@@ -191,7 +191,7 @@ fun darkExtraColors(primary: Color = Color(0xFF81B9FF)): OneuixExtraColors = One
  * 尺寸基线。括号内为实测资源名；未注明出处的字段是保持既有行为的设计取值。
  */
 @Immutable
-data class OneuixDimensions(
+public data class OneuixDimensions(
     // Screenshot-calibrated outer card margin; not a universal Samsung grid rule.
     val pagePadding: Dp = 10.dp,
     // Samsung One UI Grid system: info and interactive components keep >= 24dp left/right
@@ -321,14 +321,14 @@ data class OneuixDimensions(
 )
 
 private val LocalDimensions = staticCompositionLocalOf { OneuixDimensions() }
-private val LocalExtraColors = staticCompositionLocalOf { lightExtraColors() }
+private val LocalExtraColors = staticCompositionLocalOf { oneuixLightExtraColors() }
 
-object OneuixTheme {
-    val colors: ColorScheme @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme
-    val typography: Typography @Composable @ReadOnlyComposable get() = MaterialTheme.typography
-    val shapes: Shapes @Composable @ReadOnlyComposable get() = MaterialTheme.shapes
-    val dimensions: OneuixDimensions @Composable @ReadOnlyComposable get() = LocalDimensions.current
-    val extras: OneuixExtraColors @Composable @ReadOnlyComposable get() = LocalExtraColors.current
+public object OneuixTheme {
+    public val colors: ColorScheme @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme
+    public val typography: Typography @Composable @ReadOnlyComposable get() = MaterialTheme.typography
+    public val shapes: Shapes @Composable @ReadOnlyComposable get() = MaterialTheme.shapes
+    public val dimensions: OneuixDimensions @Composable @ReadOnlyComposable get() = LocalDimensions.current
+    public val extras: OneuixExtraColors @Composable @ReadOnlyComposable get() = LocalExtraColors.current
 }
 
 /** 字号来自实测：列表主文 17sp、说明/分组标题 13sp、按钮 15sp、大标题 34sp。 */
@@ -345,12 +345,12 @@ private val DefaultTypography = Typography(
 
 /** Own design tokens, with a Material 3 bridge for interoperability. No dynamic colors by default. */
 @Composable
-fun OneuixTheme(
+public fun OneuixTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    colors: ColorScheme = if (darkTheme) darkColors() else lightColors(),
+    colors: ColorScheme = if (darkTheme) oneuixDarkColorScheme() else oneuixLightColorScheme(),
     typography: Typography = DefaultTypography,
     dimensions: OneuixDimensions = OneuixDimensions(),
-    extraColors: OneuixExtraColors = if (darkTheme) darkExtraColors(colors.primary) else lightExtraColors(colors.primary),
+    extraColors: OneuixExtraColors = if (darkTheme) oneuixDarkExtraColors(colors.primary) else oneuixLightExtraColors(colors.primary),
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(

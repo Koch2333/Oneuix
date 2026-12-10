@@ -20,7 +20,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * - 否则：高 17dp、最小宽 17dp 的胶囊，文字 11sp 白色（One UI 惯用"N"表示新内容）
  */
 @Composable
-fun OneuixBadge(
+public fun OneuixBadge(
     modifier: Modifier = Modifier,
     text: String? = null,
 ) {
@@ -47,6 +47,6 @@ fun OneuixBadge(
 
 /** 数字徽标：超过 99 显示 "99+"。 */
 @Composable
-fun OneuixBadge(count: Int, modifier: Modifier = Modifier) {
+public fun OneuixBadge(count: Int, modifier: Modifier = Modifier) {
     OneuixBadge(modifier = modifier, text = if (count > 99) "99+" else count.toString())
 }

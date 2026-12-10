@@ -21,7 +21,7 @@ import io.github.oneuix.compose.theme.OneuixTheme
  * 选中项用主题强调色填充，其余用 tonal 底色。分段间距为 [D] 取值，待真机复核。
  */
 @Composable
-fun SegmentedButtonPreference(
+public fun SegmentedButtonPreference(
     options: List<String>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,

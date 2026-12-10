@@ -33,7 +33,7 @@ import kotlinx.coroutines.delay
  * 文字 14sp 与停留 1.5s 为 [D]。
  */
 @Composable
-fun OneuixTooltipBox(
+public fun OneuixTooltipBox(
     text: String,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,

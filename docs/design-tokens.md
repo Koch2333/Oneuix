@@ -37,7 +37,7 @@
    本库保留 `#F2F2F2` + `#FFFFFF`（深色 `#000000` + `#17171A`），并在 `docs/architecture.md` 里同步说明。
    真实设置页用的是**平铺列表**（`preference_background` = `?android:colorBackground`），卡片是本库的取舍。
 2. **主色**：实测强调色 `#387AFF`，白字对比度约 3.9:1，不满足 WCAG AA。本库继续用 `#0065CB`（白字约 5.6:1）。
-   需要展示 One UI 原始蓝时可自行传入 `colors = lightColors().copy(primary = Color(0xFF387AFF))`。
+   需要展示 One UI 原始蓝时可自行传入 `colors = oneuixLightColorScheme().copy(primary = Color(0xFF387AFF))`。
 
 ### 已知不达 AA 的实测色
 
