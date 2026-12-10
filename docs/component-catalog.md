@@ -79,3 +79,55 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 10. 第二批对齐 miuix：`OneUIXSnackbarHost`（sem_snackbar_frame_mtrl）、`OneUIXBottomSheet`（design_bottom_sheet_slide_*）、`OneUIXNumberPicker`（sesl_number_picker_*）、`OneUIXPullToRefresh`（sesl_swipe_refresh_background_*）。
 11. miuix 有、本库刻意不做：ColorPicker / ColorPalette（One UI 系统设置里没有通用取色器）、FAB 与 NavigationRail（One UI 不用）、Glass 系列（毛玻璃是 HyperOS 风格）、BreadcrumbBar（One UI 用 SubHeader 代替）。
 6. ~~QS 磁贴~~ 已决定不做（SystemUI 才用得到，见 device-measurements.md 的说明）。
+## 与 miuix 组件的逐项对照
+
+依据 miuix 仓库 `main` 分支的 basic / extra / preference 组件文件（2026-12 拉取），共 50 余项。
+「—」表示有意不做，并说明原因。
+
+| miuix | OneUIX | 说明 |
+| --- | --- | --- |
+| Scaffold | `OneUIXScaffold` | |
+| TopAppBar / SmallTopAppBar | `OneUIXTopAppBar` | 居中大标题，下拉展开 / 上滑收起；`collapsedByDefault` 对应小标题栏 |
+| NavigationBar | `OneUIXBottomNavigation` | |
+| FloatingToolbar | `OneUIXBottomBar` | One UI 用底部操作栏代替浮动工具栏 |
+| NavigationRail | — | 用户明确不要；One UI 手机上无此形态 |
+| FloatingActionButton | — | 用户明确不要；One UI 系统应用基本不用 FAB |
+| TabRow | `OneUIXTabRow` | |
+| Button | `OneUIXButton` | |
+| IconButton | `OneUIXIconButton` | |
+| Card | `OneUIXCard`、`PreferenceGroup` | |
+| Surface | — | 由主题颜色 + `Modifier.background` 承担，不单独封装 |
+| Text / Icon | — | 直接用 Compose / Material 3 的 `Text`、`Icon` |
+| Divider | `PreferenceDivider` | One UI 只有列表内缩分割线这一种 |
+| SmallTitle | `PreferenceHeader`、`SubHeaderPreference` | 分组标题 / 分组内小标题 |
+| Badge | `OneUIXBadge` | |
+| Tooltip | `OneUIXTooltipBox` | |
+| Switch | `OneUIXSwitch` | 可拖动 |
+| Checkbox | `OneUIXCheckbox` | |
+| RadioButton | `OneUIXRadioButton` | |
+| Slider | `OneUIXSlider` | |
+| ProgressIndicator | `OneUIXCircularProgressIndicator`、`OneUIXLinearProgressIndicator` | |
+| PullToRefresh | `OneUIXPullToRefresh` | |
+| ScrollBar | `Modifier.oneUIXScrollbar` | |
+| NumberPicker | `OneUIXNumberPicker` | |
+| ColorPicker | `OneUIXColorPicker`、`OneUIXColorPickerDialog` | |
+| ColorPalette | `OneUIXColorPicker` 的「色板」页 | One UI 的色板是颜色选择器的一页，不单独成组件 |
+| TextField | `OneUIXTextField` | |
+| SearchBar | `OneUIXSearchBar`、`OneUIXSearchField` | 工具栏搜索模式 / 页面内搜索框 |
+| SearchClearButton | `OneUIXSearchField` 内置清除键 | |
+| ListPopup | `OneUIXPopupMenu` | |
+| Dropdown | `OneUIXPopupMenu` + `DropdownPreference` | |
+| Snackbar | `OneUIXSnackbarHost` | |
+| (Super)Dialog | `OneUIXDialog` | |
+| (Super)BottomSheet | `OneUIXBottomSheet` | |
+| BasicComponent | `Preference` | |
+| ArrowPreference | `Preference(onClick = …)` | One UI 设置行不画箭头，可点击行即是 |
+| SwitchPreference | `SwitchPreference`、`SwitchBarPreference` | 含「带二级页的开关」 |
+| CheckboxPreference | `CheckboxPreference` | |
+| RadioButtonPreference | `RadioPreference` | |
+| SliderPreference | `SliderPreference` | |
+| OverlayDropdownPreference | `DropdownPreference` | 弹出菜单形式 |
+| OverlaySpinnerPreference | `SpinnerPreference` | 选项带图标与说明 |
+| WindowDropdownPreference / WindowSpinnerPreference | `ListPreference` | One UI 的“窗口式”选择即对话框单选 |
+| BreadcrumbBar | — | 解包的 One UI 资源中没有对应控件 |
+| CaptionButton（Close / Maximize / Minimize） | — | 桌面窗口标题栏按钮，手机上没有 |
