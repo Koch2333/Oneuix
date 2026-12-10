@@ -256,14 +256,25 @@ private fun ComponentScreen(dark: Boolean, onDarkChange: (Boolean) -> Unit, onOp
                 }
             }
             item {
-                ActionButtonsPreference(
-                    primary = ActionButton("恢复默认", onClick = {
+                var confirmReset by remember { mutableStateOf(false) }
+                if (confirmReset) {
+                    io.github.oneuix.compose.component.OneUIXDialog(
+                        onDismissRequest = { confirmReset = false },
+                        title = "恢复默认设置？",
+                        message = "通知、WLAN、音量与屏幕超时将恢复为默认值。",
+                        confirmText = "恢复",
+                        dismissText = "取消",
+                        onConfirm = {
                         notifications = true
                         wifi = true
                         volume = 0.45f
                         timeout = "30"
                         bannerVisible = true
-                    }),
+                        },
+                    )
+                }
+                ActionButtonsPreference(
+                    primary = ActionButton("恢复默认", onClick = { confirmReset = true }),
                     secondary = ActionButton("查看详情", onClick = onOpenDetail),
                 )
             }
