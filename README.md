@@ -8,13 +8,32 @@
 
 ## 模块
 
-| 模块 | 职责 |
+| 模块 | 内容 |
 | --- | --- |
-| `oneuix` | 主题 token（颜色/尺寸/字号/附加语义色）、Material 3 互操作、按钮、卡片、35dp 开关、自绘折叠顶栏与页面骨架 |
-| `oneuix-preference` | 设置分组、分组标题、普通/开关/滑杆/单选设置项、页面开关条、提示卡、说明段、双动作按钮行、分割线 |
-| `sample` | 可交互 Android 示例，支持深浅色切换 |
+| `oneuix` | 主题与动效 token、页面骨架与折叠大标题、基础组件（见下表） |
+| `oneuix-preference` | 设置页组件：分组、各类设置项、页面开关条、提示卡、说明段等 |
+| `sample` | 组件演示应用（组织方式参照 miuix 的 example）：底部导航「主页 / 颜色 / 文字 / 设置」，主页内联展示各组件，复杂组件进独立演示页 |
 
-参考 miuix 的“基础 UI / 设置组件 / 示例”分层，当前不引入其依赖，也未复制其实现。设计依据与参考版本见 [docs/architecture.md](docs/architecture.md)。
+### oneuix 组件
+
+| 分类 | 组件 |
+| --- | --- |
+| 页面 | `OneUIXTheme`、`OneUIXScaffold`、`OneUIXTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneUIXBottomNavigation`、`OneUIXBottomBar`、`OneUIXTabRow` |
+| 基础 | `OneUIXButton`、`OneUIXIconButton`、`OneUIXCard`、`OneUIXBadge`、`OneUIXTooltipBox` |
+| 选择 | `OneUIXSwitch`（可拖动）、`OneUIXCheckbox`、`OneUIXRadioButton`、`OneUIXSlider`、`OneUIXNumberPicker`、`OneUIXColorPicker` |
+| 输入 | `OneUIXTextField`、`OneUIXSearchField` |
+| 浮层 | `OneUIXDialog`、`OneUIXColorPickerDialog`、`OneUIXBottomSheet`、`OneUIXPopupMenu`、`OneUIXSnackbarHost` |
+| 反馈 | `OneUIXCircularProgressIndicator`、`OneUIXLinearProgressIndicator`、`OneUIXPullToRefresh`、`Modifier.oneUIXScrollbar` |
+| 交互 | `Modifier.oneUIXClickable / oneUIXToggleable / oneUIXSelectable`：One UI 按压高亮 + 回弹缩放 |
+
+### oneuix-preference 组件
+
+`PreferenceGroup`、`PreferenceHeader`、`SubHeaderPreference`、`PreferenceDivider`、`Preference`、`SwitchPreference`、`SwitchBarPreference`、
+`CheckboxPreference`、`RadioPreference`、`DropdownPreference`、`SliderPreference`、`SegmentedButtonPreference`、`ThemeSelectPreference`、
+`ActionButtonsPreference`、`BannerPreference`、`TipLinkPreference`、`FooterPreference`。
+
+动效时长与曲线集中在 `OneUIXMotion`（页面切换 450ms、按压 100ms / 回弹 350ms、对话框、弹出菜单、提示等），取自解包的 SESL `anim` / `interpolator` 资源。
+设计依据见 [docs/architecture.md](docs/architecture.md)。
 
 ## 环境与构建
 
@@ -106,13 +125,16 @@ fun Settings() {
 
 ## 当前边界
 
-- Material 3 仍提供容器、点击与 Insets 基础；开关、单选、滑杆轨道、顶栏为自绘实现。
-- 大标题展开区留白，尚未放搜索入口；开关不支持拖动切换与涟漪反馈。
-- 滑杆只实现静态几何（3dp 轨道、13dp 滑块），按下时轨道展开到 13dp 的效果未实现。
-- 提示卡的关闭图标、单选行的详情入口都是自绘占位图形（不引入图标库）；提示卡内按钮排版由调用方决定，默认走主色文字按钮。
+- Material 3 仍提供容器、点击与 Insets 基础；开关、勾选框、单选、滑杆、顶栏、颜色选择器等为自绘实现。
+- 部分值在 SESL 里由代码硬编码、资源中查不到（如颜色选择器的色板色值、标签指示器的滑动时长），按观感推定，在 [docs/provenance.md](docs/provenance.md) 中标为 `[D]`。
+- 图标是示例内自绘的占位图形，不引入图标库。
 - 大标题通过嵌套滚动收起；内容必须使用 `LazyColumn` 或 `verticalScroll` 并应用传入的内边距。
-- 已提供语义颜色对比度与尺寸规格单元测试；尚未提供仪器测试、截图回归和真机无障碍验证。
-- 编译/目标 SDK 暂定 35；解包样本是 API 36，新平台行为未在设备上验证。
-- 不包含动态取色、图标库、导航框架、对话框、QS 磁贴或发布流水线。
+- 已有尺寸与语义颜色的单元测试；尚无仪器测试与截图回归。主要在模拟器（API 36）上目测验证，尚未与三星真机逐项对比。
+- 编译/目标 SDK 暂定 35。
+- 不包含动态取色、导航框架与发布流水线；QS 磁贴、胶囊等只在 SystemUI 出现的样式不做。
 
 对外命名空间 `io.github.oneuix` 为暂定，不代表对应 GitHub 组织或制品已注册。
+## 致谢
+
+- [miuix](https://github.com/miuix-kotlin-multiplatform/miuix)：OneUIX 的模块划分（基础 UI / 设置组件 / 示例）、组件覆盖范围和示例应用的组织方式都参考了 miuix。miuix 是一个出色的 HyperOS 风格 Compose 组件库，感谢它的作者与贡献者。OneUIX 不依赖 miuix，也没有复制它的代码。
+- Samsung One UI 公开的设计规范，为组件的样式与交互提供了依据。

@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import io.github.oneuix.compose.component.oneUIXScrollbar
 import io.github.oneuix.compose.component.OneUIXIconButton
 import io.github.oneuix.compose.layout.OneUIXScaffold
 import io.github.oneuix.compose.theme.OneUIXTheme
@@ -81,8 +82,10 @@ fun TabPage(
 
 @Composable
 fun PageList(insets: PaddingValues, content: LazyListScope.() -> Unit) {
+    val state = androidx.compose.foundation.lazy.rememberLazyListState()
     LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(insets),
+        state = state,
+        modifier = Modifier.fillMaxSize().padding(insets).oneUIXScrollbar(state),
         contentPadding = PaddingValues(start = OneUIXTheme.dimensions.pagePadding, end = OneUIXTheme.dimensions.pagePadding, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(OneUIXTheme.dimensions.groupSpacing),
         content = content,
