@@ -22,7 +22,7 @@ import io.github.oneuix.compose.theme.OneUIXTheme
 fun OneUIXScaffold(
     title: String,
     modifier: Modifier = Modifier,
-    navigationIcon: @Composable () -> Unit = {},
+    navigationIcon: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
     subtitle: String? = null,
     titleAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,

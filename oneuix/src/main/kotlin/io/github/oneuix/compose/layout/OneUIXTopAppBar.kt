@@ -137,7 +137,7 @@ fun OneUIXTopAppBar(
     state: OneUIXTopAppBarState = rememberOneUIXTopAppBarState(),
     titleAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
     compact: Boolean = false,
-    navigationIcon: @Composable () -> Unit = {},
+    navigationIcon: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
     headerAction: (@Composable () -> Unit)? = null,
 ) {
@@ -152,11 +152,6 @@ fun OneUIXTopAppBar(
         dimensions.appBarCollapsedTitleSize.value +
             (dimensions.appBarExpandedTitleSize.value - dimensions.appBarCollapsedTitleSize.value) * (1f - fraction)
         ).sp
-    val titleStart = when {
-        centered -> dimensions.appBarTitleMarginHorizontal
-        compact -> 8.dp
-        else -> dimensions.appBarTitleStartInset
-    }
 
     Box(
         modifier = modifier
@@ -172,14 +167,16 @@ fun OneUIXTopAppBar(
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .height(dimensions.appBarCollapsedHeight)
-                .padding(start = 8.dp, end = 8.dp),
+                // 48dp 图标按钮 + 12dp 边距 => 图标外缘距屏幕 24dp（avatar_margin_end），与首页搜索入口一致
+                .padding(start = 12.dp, end = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            navigationIcon()
+            navigationIcon?.invoke()
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(start = if (centered) 20.dp else (titleStart - 8.dp).coerceAtLeast(0.dp), end = dimensions.appBarTitleMarginHorizontal),
+                    // sesl_action_bar_content_inset_with_nav = 60dp（12 + 48 按钮），无返回键时 sesl_action_bar_content_inset = 28dp
+                    .padding(start = if (navigationIcon != null) 0.dp else (dimensions.appBarTitleStartInset - 12.dp), end = dimensions.appBarTitleMarginHorizontal),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 if (collapsedAlpha > 0f) {
@@ -198,7 +195,7 @@ fun OneUIXTopAppBar(
                 }
             }
             if (headerAction != null) {
-                Box(Modifier.padding(end = 16.dp)) { headerAction() }
+                headerAction()
             }
             Row(verticalAlignment = Alignment.CenterVertically, content = actions)
         }

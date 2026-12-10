@@ -35,7 +35,7 @@ data class OneUIXDialogButton(
 
 /**
  * One UI 对话框，几何全部取自 sesl_dialog_*：
- * 圆角 26dp、窗口内缩 左右 10dp / 上下 16dp、最大宽度 380dp（小屏）、内边距 24dp、
+ * 圆角 26dp、窗口内缩 左右 10dp / 上下 16dp、宽屏限宽 380dp、内边距 24dp、
  * 标题 17sp（上 24 / 下 12）、正文 14sp text2、按钮 18sp text1（三个按钮时 16sp）、按钮栏下内边距 20dp。
  *
  * 动效取自 sesl_dialog_enter / exit：自下方 100px 上移 300ms sine_out_80 + 淡入 150ms；
@@ -70,7 +70,8 @@ fun OneUIXDialog(
     }
     val configuration = LocalConfiguration.current
     val bottom = configuration.screenWidthDp < 600 && configuration.screenHeightDp > configuration.screenWidthDp
-    Dialog(onDismissRequest = { close {} }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = { close {} }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        EdgeToEdgeDialogWindow()
         Box(
             Modifier
                 .fillMaxSize()
@@ -83,7 +84,8 @@ fun OneUIXDialog(
             val extras = OneUIXTheme.extras
             Column(
                 modifier = modifier
-                    .widthIn(max = 380.dp)
+                    // 手机竖屏只保留 10dp 内缩；宽屏限宽 380dp（sesl_dialog_width_with_small_screen）
+                    .then(if (bottom) Modifier else Modifier.widthIn(max = 380.dp))
                     .fillMaxWidth()
                     .graphicsLayer {
                         translationY = (1f - progress.value) * OneUIXMotion.DialogTranslatePx

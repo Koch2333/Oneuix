@@ -1,0 +1,248 @@
+package io.github.oneuix.sample
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import io.github.oneuix.compose.component.*
+import io.github.oneuix.compose.layout.OneUIXScaffold
+import io.github.oneuix.compose.theme.OneUIXTheme
+import io.github.oneuix.preference.*
+import kotlinx.coroutines.delay
+
+/** 二级演示页：默认收起的小标题 + 返回键（对应 miuix example 的 ComponentPage）。 */
+@Composable
+fun DemoPage(demo: Demo, onBack: () -> Unit) {
+    val snackbar = rememberOneUIXSnackbarState()
+    var refreshing by remember { mutableStateOf(false) }
+    LaunchedEffect(refreshing) { if (refreshing) { delay(1500); refreshing = false } }
+    Box(Modifier.fillMaxSize()) {
+        OneUIXScaffold(
+            title = demo.title,
+            subtitle = if (demo == Demo.TopAppBar) "下拉展开、上滑收起" else null,
+            collapsedByDefault = demo != Demo.TopAppBar,
+            navigationIcon = { BackButton(onBack) },
+            actions = { OneUIXIconButton(onClick = {}) { Glyph(GlyphKind.Search) } },
+        ) { insets ->
+            if (demo == Demo.PullToRefresh) {
+                OneUIXPullToRefresh(refreshing, { refreshing = true }, Modifier.padding(insets)) {
+                    PageList(PaddingValues()) { refreshList(refreshing) }
+                }
+            } else {
+                PageList(insets) {
+                    when (demo) {
+                        Demo.TopAppBar -> topAppBarDemo()
+                        Demo.Dialog -> dialogDemo()
+                        Demo.BottomSheet -> bottomSheetDemo()
+                        Demo.Snackbar -> snackbarDemo(snackbar)
+                        Demo.PopupMenu -> popupMenuDemo()
+                        Demo.Slider -> sliderDemo()
+                        Demo.Preferences -> preferencesDemo()
+                        Demo.PullToRefresh -> Unit
+                    }
+                }
+            }
+        }
+        OneUIXSnackbarHost(snackbar)
+    }
+}
+
+private fun LazyListScope.topAppBarDemo() {
+    section("说明") {
+        Preference("展开", summary = "列表在顶部时继续下拉")
+        PreferenceDivider()
+        Preference("收起", summary = "上滑先收起顶栏，再滚动列表")
+        PreferenceDivider()
+        Preference("吸附", summary = "松手时按 0.5 阈值吸附到展开或收起")
+    }
+    items(12) { i -> PreferenceGroup { Preference("列表项 ${i + 1}") } }
+}
+
+private fun LazyListScope.dialogDemo() = section("Dialog") {
+    var simple by remember { mutableStateOf(false) }
+    var destructive by remember { mutableStateOf(false) }
+    var three by remember { mutableStateOf(false) }
+    var custom by remember { mutableStateOf(false) }
+    Preference("标题 + 正文 + 两个按钮", onClick = { simple = true })
+    PreferenceDivider()
+    Preference("破坏性操作", summary = "红色按钮", onClick = { destructive = true })
+    PreferenceDivider()
+    Preference("三个按钮", summary = "按钮字号 16sp", onClick = { three = true })
+    PreferenceDivider()
+    Preference("自定义内容", summary = "单选列表", onClick = { custom = true })
+    if (simple) OneUIXDialog(
+        onDismissRequest = { simple = false },
+        title = "允许访问位置信息？",
+        message = "应用将使用位置信息来提供附近的推荐内容。",
+        confirmText = "允许",
+        dismissText = "拒绝",
+        onConfirm = {},
+    )
+    if (destructive) OneUIXDialog(
+        onDismissRequest = { destructive = false },
+        title = "删除 3 个项目？",
+        confirmText = "删除",
+        dismissText = "取消",
+        destructive = true,
+        onConfirm = {},
+    )
+    if (three) OneUIXDialog(
+        onDismissRequest = { three = false },
+        title = "保存更改？",
+        message = "你对此文档所做的更改尚未保存。",
+        buttons = listOf(
+            OneUIXDialogButton("取消") {},
+            OneUIXDialogButton("放弃", destructive = true) {},
+            OneUIXDialogButton("保存") {},
+        ),
+    )
+    if (custom) {
+        var choice by remember { mutableStateOf(0) }
+        OneUIXDialog(
+            onDismissRequest = { custom = false },
+            title = "屏幕超时",
+            buttons = listOf(OneUIXDialogButton("取消") {}),
+        ) {
+            listOf("15 秒", "30 秒", "1 分钟", "2 分钟").forEachIndexed { i, label ->
+                RadioPreference(label, choice == i, { choice = i })
+            }
+        }
+    }
+}
+
+private fun LazyListScope.bottomSheetDemo() = section("BottomSheet") {
+    var sheet by remember { mutableStateOf(false) }
+    Preference("打开底部面板", summary = "向下拖动或点外部关闭", onClick = { sheet = true })
+    if (sheet) OneUIXBottomSheet(onDismissRequest = { sheet = false }, title = "共享") {
+        listOf("复制链接", "快速共享", "附近设备", "保存到文件").forEach { Preference(it, onClick = { sheet = false }) }
+    }
+}
+
+private fun LazyListScope.snackbarDemo(state: OneUIXSnackbarState) = section("Snackbar") {
+    Preference("仅文字", summary = "显示 2 秒", onClick = { state.show("已复制到剪贴板") })
+    PreferenceDivider()
+    Preference("带操作按钮", summary = "显示 3.5 秒", onClick = { state.show("已删除 1 个项目", "撤销") {} })
+}
+
+private fun LazyListScope.popupMenuDemo() = section("PopupMenu") {
+    var menu by remember { mutableStateOf(false) }
+    var sort by rememberSaveable { mutableStateOf(0) }
+    Box {
+        Preference("弹出菜单", summary = "缩放 0.8→1 · 350ms", onClick = { menu = true })
+        OneUIXPopupMenu(
+            expanded = menu,
+            onDismissRequest = { menu = false },
+            items = listOf(
+                OneUIXMenuItem("编辑") {},
+                OneUIXMenuItem("共享", dividerAfter = true) {},
+                OneUIXMenuItem("不可用", enabled = false) {},
+                OneUIXMenuItem("设置") {},
+            ),
+        )
+    }
+    PreferenceDivider()
+    DropdownPreference("排序方式", listOf("名称", "日期", "大小"), sort, { sort = it })
+}
+
+private fun LazyListScope.sliderDemo() {
+    section("Slider") {
+        var a by rememberSaveable { mutableStateOf(0.4f) }
+        var b by rememberSaveable { mutableStateOf(0.7f) }
+        var c by rememberSaveable { mutableStateOf(2f) }
+        Padded {
+            OneUIXSlider(a, { a = it })
+            OneUIXSlider(b, { b = it }, thick = true)
+            OneUIXSlider(c, { c = it }, valueRange = 0f..4f, steps = 3)
+            OneUIXSlider(0.5f, {}, enabled = false)
+        }
+    }
+    section("SliderPreference") {
+        var v by rememberSaveable { mutableStateOf(0.45f) }
+        var b by rememberSaveable { mutableStateOf(0.6f) }
+        SliderPreference("媒体音量", v, { v = it })
+        SliderPreference("亮度", b, { b = it }, thick = true, summary = "粗轨道样式")
+    }
+}
+
+private fun LazyListScope.refreshList(refreshing: Boolean) {
+    section("PullToRefresh") {
+        Preference("下拉刷新", summary = if (refreshing) "正在刷新…" else "在列表顶部下拉")
+    }
+    items(15) { i -> PreferenceGroup { Preference("列表项 ${i + 1}") } }
+}
+
+private fun LazyListScope.preferencesDemo() {
+    item(key = "banner") {
+        var visible by rememberSaveable { mutableStateOf(true) }
+        AnimatedVisibility(visible, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            BannerPreference(
+                title = "软件更新可用",
+                summary = "新版本会带来更好的续航表现。",
+                onDismiss = { visible = false },
+                actions = {
+                    Text("稍后", modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
+                    Text("更新", modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
+                },
+            )
+        }
+    }
+    item(key = "switchbar") {
+        var on by rememberSaveable { mutableStateOf(true) }
+        SwitchBarPreference("WLAN", on, { on = it }, summary = if (on) "已开启" else "已关闭")
+    }
+    section("SwitchPreference") {
+        var a by rememberSaveable { mutableStateOf(true) }
+        var b by rememberSaveable { mutableStateOf(false) }
+        SwitchPreference("普通开关", a, { a = it })
+        PreferenceDivider()
+        SwitchPreference("Wi-Fi", b, { b = it }, summary = "OneUIX-Demo", summaryColor = OneUIXTheme.colors.primary, onDetailClick = {})
+        PreferenceDivider()
+        SwitchPreference("不可用", false, {}, enabled = false)
+    }
+    section("CheckboxPreference") {
+        var a by rememberSaveable { mutableStateOf(true) }
+        var b by rememberSaveable { mutableStateOf(false) }
+        CheckboxPreference("自动同步", a, { a = it })
+        PreferenceDivider()
+        CheckboxPreference("仅在 WLAN 下备份", b, { b = it })
+    }
+    section("RadioPreference") {
+        var s by rememberSaveable { mutableStateOf(1) }
+        listOf("标准", "高", "最高").forEachIndexed { i, label ->
+            if (i > 0) PreferenceDivider()
+            RadioPreference(label, s == i, { s = i }, onDetailClick = if (i == 2) ({}) else null)
+        }
+    }
+    section("DropdownPreference") {
+        var f by rememberSaveable { mutableStateOf(1) }
+        DropdownPreference("字体大小", listOf("小", "默认", "大", "特大"), f, { f = it })
+    }
+    section("SegmentedButtonPreference") {
+        var seg by rememberSaveable { mutableStateOf(0) }
+        SegmentedButtonPreference(listOf("跟随系统", "浅色", "深色"), seg, { seg = it })
+    }
+    section("SubHeader & TipLink") {
+        SubHeaderPreference("分组内小标题")
+        Preference("SIM 管理器")
+        PreferenceDivider()
+        Preference("移动热点和网络共享")
+        TipLinkPreference("了解更多", onClick = {})
+    }
+    item(key = "actions") {
+        ActionButtonsPreference(primary = ActionButton("恢复默认", onClick = {}), secondary = ActionButton("查看详情", onClick = {}))
+    }
+    item(key = "actions3") {
+        ActionButtonsPreference(listOf(ActionButton("打开", {}), ActionButton("停止", {}), ActionButton("卸载", {})))
+    }
+    item(key = "footer") {
+        FooterPreference(text = "FooterPreference：页面底部的说明文字。")
+    }
+}

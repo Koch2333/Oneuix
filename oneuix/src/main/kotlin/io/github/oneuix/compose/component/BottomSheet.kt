@@ -52,7 +52,8 @@ fun OneUIXBottomSheet(
             onDismissRequest()
         }
     }
-    Dialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        EdgeToEdgeDialogWindow()
         Box(
             Modifier
                 .fillMaxSize()
