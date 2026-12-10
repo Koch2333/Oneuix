@@ -85,7 +85,7 @@ class MetricTest {
         assertEquals(179.dp, dimensions.appBarExpandedHeight)  // settingslib_toolbar_layout_height
         assertEquals(8.dp, dimensions.appBarTopPadding)       // sesl_action_bar_top_padding
         assertEquals(28.dp, dimensions.appBarTitleStartInset)  // sesl_action_bar_content_inset
-        assertEquals(36f, dimensions.appBarExpandedTitleSize.value, 0.01f)  // CollapsingToolbarTitle.Expanded
+        assertEquals(34f, dimensions.appBarExpandedTitleSize.value, 0.01f)  // sesl_appbar_extended_title_text_size
         assertEquals(20f, dimensions.appBarCollapsedTitleSize.value, 0.01f) // CollapsingToolbarTitle.Collapsed
         assertEquals(24.dp, dimensions.appBarTitleMarginHorizontal)          // expanded_title_margin_start/end
         assertEquals(24.dp, dimensions.appBarSearchActionMarginEnd)          // avatar_margin_end
