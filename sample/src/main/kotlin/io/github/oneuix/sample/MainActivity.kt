@@ -19,6 +19,8 @@ import io.github.oneuix.compose.component.OneuixBottomNavigation
 import io.github.oneuix.compose.component.OneuixFloatingNavigationBar
 import io.github.oneuix.compose.component.OneuixFloatingNavItem
 import io.github.oneuix.compose.component.OneuixFloatingNavigationDefaults
+import io.github.oneuix.compose.component.oneuixBackdropSource
+import io.github.oneuix.compose.component.rememberOneuixBackdrop
 import androidx.compose.ui.Alignment
 import io.github.oneuix.compose.component.OneuixNavItem
 import io.github.oneuix.compose.layout.OneuixPageHost
@@ -55,13 +57,14 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
     var stack by rememberSaveable { mutableStateOf("main") }
     var tab by rememberSaveable { mutableStateOf(0) }
     var floatingNav by rememberSaveable { mutableStateOf(true) }
+    var frostedNav by rememberSaveable { mutableStateOf(false) }
     fun push(route: String) { stack = "$stack/$route" }
     fun pop() { stack = stack.substringBeforeLast("/", "main") }
 
     // 转场、预测性返回、各层页面状态保存都由 OneuixPageHost 处理
     OneuixPageHost(backStack = stack.split("/"), onBack = { pop() }) { route ->
         when (route) {
-            "main" -> MainShell(tab = tab, onTabChange = { tab = it }, floatingNav = floatingNav, onFloatingNavChange = { floatingNav = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) }, onAbout = { push("about") })
+            "main" -> MainShell(tab = tab, onTabChange = { tab = it }, floatingNav = floatingNav, onFloatingNavChange = { floatingNav = it }, frostedNav = frostedNav, onFrostedNavChange = { frostedNav = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) }, onAbout = { push("about") })
             "search" -> SearchPage(onBack = { pop() }, open = { push(it.name) })
             "about" -> AboutPage(onBack = { pop() }, onLicenses = { push("licenses") })
             "licenses" -> LicensesPage(onBack = { pop() })
@@ -76,6 +79,8 @@ private fun MainShell(
     onTabChange: (Int) -> Unit,
     floatingNav: Boolean,
     onFloatingNavChange: (Boolean) -> Unit,
+    frostedNav: Boolean,
+    onFrostedNavChange: (Boolean) -> Unit,
     mode: ThemeMode,
     onModeChange: (ThemeMode) -> Unit,
     open: (Demo) -> Unit,
@@ -92,15 +97,22 @@ private fun MainShell(
                     0 -> HomePage(open = open, onAbout = onAbout)
                     1 -> ColorPage()
                     2 -> TextStylePage()
-                    else -> SettingsPage(mode = mode, onModeChange = onModeChange, floatingNav = floatingNav, onFloatingNavChange = onFloatingNavChange, onAbout = onAbout)
+                    else -> SettingsPage(mode = mode, onModeChange = onModeChange, floatingNav = floatingNav, onFloatingNavChange = onFloatingNavChange, frostedNav = frostedNav, onFrostedNavChange = onFrostedNavChange, onAbout = onAbout)
                 }
             }
         }
     }
     if (floatingNav) {
-        // One UI 9：导航栏悬浮在内容上方，列表底部留出栏的高度
-        Box(Modifier.fillMaxSize().background(OneuixTheme.colors.background)) {
-            Box(Modifier.fillMaxSize().consumeWindowInsets(WindowInsets.navigationBars)) {
+        // One UI 9：导航栏悬浮在内容上方，列表底部留出栏的高度；磨砂样式需要把下方内容登记为取样源
+        val backdrop = rememberOneuixBackdrop()
+        Box(Modifier.fillMaxSize()) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .then(if (frostedNav) Modifier.oneuixBackdropSource(backdrop) else Modifier)
+                    .background(OneuixTheme.colors.background)
+                    .consumeWindowInsets(WindowInsets.navigationBars),
+            ) {
                 CompositionLocalProvider(LocalListBottomPadding provides OneuixFloatingNavigationDefaults.contentBottomPadding()) { pages() }
             }
             OneuixFloatingNavigationBar(
@@ -108,6 +120,7 @@ private fun MainShell(
                 selectedIndex = tab,
                 onSelect = onTabChange,
                 modifier = Modifier.align(Alignment.BottomCenter),
+                backdrop = if (frostedNav) backdrop else null,
             )
         }
     } else {

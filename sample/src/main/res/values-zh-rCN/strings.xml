@@ -173,7 +173,10 @@
     <string name="appearance">外观</string>
     <string name="follow_system_summary">根据系统深色模式自动切换</string>
     <string name="floating_nav">悬浮导航栏</string>
-    <string name="floating_nav_summary">One UI 9 样式：浮在内容上方的胶囊形导航栏</string>
+    <string name="floating_nav_summary">浮在内容上方的半透明胶囊形导航栏，同 Galaxy Store</string>
+    <string name="frosted_nav">磨砂效果</string>
+    <string name="frosted_nav_summary">模糊悬浮栏下方的内容，同 Galaxy Wearable</string>
+    <string name="frosted_nav_unsupported">需要 Android 12 及以上</string>
     <string name="about">关于</string>
     <string name="about_app">关于 Oneuix 示例</string>
     <string name="about_app_summary">版本、更新与开源许可</string>

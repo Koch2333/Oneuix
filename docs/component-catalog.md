@@ -88,7 +88,7 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 | --- | --- | --- |
 | Scaffold | `OneuixScaffold` | |
 | TopAppBar / SmallTopAppBar | `OneuixTopAppBar` | 居中大标题，下拉展开 / 上滑收起；`collapsedByDefault` 对应小标题栏 |
-| NavigationBar | `OneuixBottomNavigation`、`OneuixFloatingNavigationBar` | 后者为 One UI 9 的悬浮胶囊导航栏 |
+| NavigationBar | `OneuixBottomNavigation`、`OneuixFloatingNavigationBar` | 后者为悬浮胶囊导航栏（半透明，或用 `OneuixBackdrop` 磨砂） |
 | FloatingToolbar | `OneuixBottomBar` | One UI 用底部操作栏代替浮动工具栏 |
 | NavigationRail | — | 用户明确不要；One UI 手机上无此形态 |
 | FloatingActionButton | — | 用户明确不要；One UI 系统应用基本不用 FAB |

@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import io.github.oneuix.compose.theme.OneuixMotion
+import io.github.oneuix.compose.theme.OneuixTheme
+import androidx.compose.foundation.background
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -73,7 +75,8 @@ public fun <T : Any> OneuixPageHost(
     }
 
     transition.AnimatedContent(
-        modifier = modifier,
+        // 旧页在转场中会淡出：底下垫一层主题底色，否则会露出窗口背景（深色模式下应用窗口若是浅色主题就会闪白）
+        modifier = modifier.background(OneuixTheme.colors.background),
         transitionSpec = {
             if (targetState.size >= initialState.size) OneuixTransitions.forward(rtl) else OneuixTransitions.backward(rtl)
         },

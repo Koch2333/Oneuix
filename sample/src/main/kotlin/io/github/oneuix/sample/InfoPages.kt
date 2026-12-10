@@ -1,6 +1,7 @@
 package io.github.oneuix.sample
 
 import androidx.compose.ui.res.stringResource
+import io.github.oneuix.compose.component.OneuixBackdrop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -110,6 +111,8 @@ fun SettingsPage(
     onModeChange: (ThemeMode) -> Unit,
     floatingNav: Boolean,
     onFloatingNavChange: (Boolean) -> Unit,
+    frostedNav: Boolean,
+    onFrostedNavChange: (Boolean) -> Unit,
     onAbout: () -> Unit,
 ) {
     // 跟随系统时，单选项显示系统当前实际使用的浅色 / 深色
@@ -140,6 +143,14 @@ fun SettingsPage(
                 floatingNav,
                 onFloatingNavChange,
                 summary = stringResource(R.string.floating_nav_summary),
+            )
+            PreferenceDivider()
+            SwitchPreference(
+                stringResource(R.string.frosted_nav),
+                frostedNav && OneuixBackdrop.isSupported,
+                onFrostedNavChange,
+                summary = stringResource(if (OneuixBackdrop.isSupported) R.string.frosted_nav_summary else R.string.frosted_nav_unsupported),
+                enabled = floatingNav && OneuixBackdrop.isSupported,
             )
         }
         section(R.string.about) {

@@ -1,12 +1,5 @@
 package io.github.oneuix.compose.component
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -17,10 +10,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -28,15 +22,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.github.oneuix.compose.theme.OneuixMotion
 import io.github.oneuix.compose.theme.OneuixTheme
-import kotlinx.coroutines.launch
-import kotlin.math.max
-import kotlin.math.min
 
 /**
  * [OneuixFloatingNavigationBar] 的一项，与经典底部导航的 [OneuixNavItem] 相互独立。
- * [selectedIcon]：选中时换用的图标（One UI 9 选中项常用填充版本），为 null 时沿用 [icon]。
+ * [selectedIcon]：选中时换用的图标（选中项常用填充版本），为 null 时沿用 [icon]。
  * [badge]：null 无徽标，"" 圆点，其它为文字徽标。
  */
 public data class OneuixFloatingNavItem(
@@ -46,19 +36,29 @@ public data class OneuixFloatingNavItem(
     val badge: String? = null,
 )
 
-/** One UI 9 悬浮导航栏的尺寸。 */
+/**
+ * 悬浮导航栏的尺寸，在 Galaxy Z Flip4（One UI 8.0，480dpi）的 Galaxy Store 上用 uiautomator 量得：
+ * 栏 304×56dp（4 项）、左右内边距 8dp、每项 72dp、选中胶囊 48dp 高（上下各内缩 4dp）、
+ * 图标 24dp、文字约 11sp、栏底距手势条 inset 10dp。
+ */
 public object OneuixFloatingNavigationDefaults {
-    /** 栏高（含选中胶囊四周的内缩）。 */
-    public val Height: Dp = 69.dp
+    /** 栏高。 */
+    public val Height: Dp = 56.dp
 
-    /** 每项最小宽度；文字更长时所有项一起变宽，保持等宽。 */
-    public val ItemMinWidth: Dp = 90.dp
+    /** 每项宽度（下限）；文字更长时所有项一起变宽，保持等宽。 */
+    public val ItemMinWidth: Dp = 72.dp
 
-    /** 选中胶囊相对单元格四周的内缩。 */
-    public val IndicatorInset: Dp = 5.dp
+    /** 栏左右内边距。 */
+    public val HorizontalPadding: Dp = 8.dp
+
+    /** 选中胶囊上下的内缩。 */
+    public val IndicatorInset: Dp = 4.dp
 
     /** 栏底到系统导航栏（或屏幕底部）的距离。 */
-    public val BottomMargin: Dp = 12.dp
+    public val BottomMargin: Dp = 10.dp
+
+    /** 磨砂样式的模糊半径。 */
+    public val FrostedBlurRadius: Dp = 40.dp
 
     /**
      * 悬浮栏压在内容上方，列表需要在底部留出这段空白才能把最后一项滚出来：
@@ -70,15 +70,19 @@ public object OneuixFloatingNavigationDefaults {
 }
 
 /**
- * One UI 9 的悬浮底部导航栏（电话、相册、Galaxy Store 等系统应用）：
+ * One UI 的悬浮底部导航栏（Galaxy Store、电话、相册等）：
  * 胶囊形的栏浮在内容上方、水平居中、按内容宽度收缩，带柔和阴影；
  * 选中项是栏内一颗灰色胶囊，文字加粗，图标可换成填充版本（[OneuixFloatingNavItem.selectedIcon]）。
  *
  * 用法：放在页面最外层 Box 的底部（`Modifier.align(Alignment.BottomCenter)`），
  * 自己处理系统导航栏 inset；列表底部用 [OneuixFloatingNavigationDefaults.contentBottomPadding] 留白。
  *
- * 尺寸由 One UI 9 截图量得（480dp 宽屏幕）：栏高约 69dp、每项约 90dp、胶囊内缩约 5dp、文字 12sp，均为 [D]。
- * 切换时胶囊滑到新位置：前沿先到、后沿跟上，滑动途中略微拉长。
+ * 动效按真机录屏：切换时**胶囊不滑动也不渐变**，旧项胶囊直接消失、新项胶囊直接出现；
+ * 被点的那一项照常做 One UI 按压反馈（缩到 0.96 并叠一层高亮，松手后约 350ms 回弹、高亮淡出）。
+ * 外观有两种：
+ * - 默认半透明（同 Galaxy Store）：栏约 77% 不透明，能隐约看到下方内容，不做模糊。
+ * - 磨砂（同 Galaxy Wearable 插件）：传入 [backdrop]，把栏身后的内容模糊后作为背景，
+ *   需要给下方内容加 [oneuixBackdropSource]；Android 12 以下不支持模糊，自动退回半透明。
  */
 @Composable
 public fun OneuixFloatingNavigationBar(
@@ -86,22 +90,13 @@ public fun OneuixFloatingNavigationBar(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    backdrop: OneuixBackdrop? = null,
 ) {
     val extras = OneuixTheme.extras
     val defaults = OneuixFloatingNavigationDefaults
-
-    // 胶囊的左右两端分别动画：朝哪边移动，哪边的端点先到
-    val start = remember { Animatable(selectedIndex.toFloat()) }
-    val end = remember { Animatable(selectedIndex.toFloat()) }
-    LaunchedEffect(selectedIndex) {
-        val target = selectedIndex.toFloat()
-        val forward = target > start.value
-        val fast = tween<Float>(OneuixMotion.PageCloseMillis - 100, easing = OneuixMotion.Elastic50)
-        val slow = tween<Float>(OneuixMotion.PageOpenMillis, easing = OneuixMotion.Elastic50)
-        launch { start.animateTo(target, if (forward) slow else fast) }
-        launch { end.animateTo(target, if (forward) fast else slow) }
-    }
-
+    val frosted = backdrop != null && OneuixBackdrop.isSupported
+    val blurLayer = rememberGraphicsLayer()
+    var barOrigin by remember { mutableStateOf(Offset.Zero) }
     Box(
         modifier
             .fillMaxWidth()
@@ -109,51 +104,38 @@ public fun OneuixFloatingNavigationBar(
             .padding(bottom = defaults.BottomMargin),
         contentAlignment = Alignment.BottomCenter,
     ) {
-        val indicator = extras.floatingNavIndicator
         Row(
             Modifier
                 .width(IntrinsicSize.Max)
                 .height(defaults.Height)
                 .shadow(16.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.12f))
                 .clip(CircleShape)
-                .background(extras.floatingNavBackground)
-                .drawBehind {
-                    if (items.isEmpty()) return@drawBehind
-                    val cell = size.width / items.size
-                    val inset = defaults.IndicatorInset.toPx()
-                    val left = min(start.value, end.value) * cell + inset
-                    val right = (max(start.value, end.value) + 1f) * cell - inset
-                    val height = size.height - inset * 2
-                    drawRoundRect(
-                        color = indicator,
-                        topLeft = Offset(left, inset),
-                        size = Size(right - left, height),
-                        cornerRadius = CornerRadius(height / 2f),
-                    )
-                },
+                .then(
+                    if (frosted) {
+                        Modifier
+                            .onGloballyPositioned { barOrigin = it.positionInRoot() }
+                            .drawBehind {
+                                drawFrostedBackdrop(backdrop!!, blurLayer, barOrigin, defaults.FrostedBlurRadius.toPx(), extras.floatingNavFrostedBackground)
+                            }
+                    } else {
+                        Modifier.background(extras.floatingNavBackground)
+                    },
+                )
+                .padding(horizontal = defaults.HorizontalPadding),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             items.forEachIndexed { index, item ->
                 val selected = index == selectedIndex
-                // 只做回弹缩放、不叠按压高亮：滑动中的胶囊本身就是反馈，叠一层会在交汇处发深
-                val source = remember { MutableInteractionSource() }
-                val pressed by source.collectIsPressedAsState()
-                val scale by animateFloatAsState(
-                    if (pressed) OneuixMotion.RecoilScaleButton else 1f,
-                    if (pressed) tween(OneuixMotion.RecoilPressMillis, easing = OneuixMotion.RecoilPress)
-                    else tween(OneuixMotion.RecoilReleaseMillis, easing = OneuixMotion.Elastic50),
-                    label = "navRecoil",
-                )
                 Box(
                     Modifier
                         .weight(1f)
                         .widthIn(min = defaults.ItemMinWidth)
                         .fillMaxHeight()
-                        .padding(defaults.IndicatorInset)
-                        .graphicsLayer { scaleX = scale; scaleY = scale }
+                        .padding(vertical = defaults.IndicatorInset)
                         .clip(CircleShape)
-                        .selectable(selected = selected, interactionSource = source, indication = null, role = Role.Tab) { onSelect(index) }
-                        .padding(horizontal = 12.dp),
+                        .background(if (selected) extras.floatingNavIndicator else Color.Transparent)
+                        .oneuixSelectable(selected = selected, role = Role.Tab, recoil = OneuixRecoil.Button) { onSelect(index) }
+                        .padding(horizontal = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     FloatingNavItemContent(item, selected)
@@ -172,13 +154,12 @@ private fun FloatingNavItemContent(item: OneuixFloatingNavItem, selected: Boolea
             Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
                 CompositionLocalProvider(LocalContentColor provides color) { icon() }
             }
-            Spacer(Modifier.height(3.dp))
         }
         Row(verticalAlignment = Alignment.Top) {
             Text(
                 item.label,
-                fontSize = 12.sp,
-                lineHeight = 16.sp,
+                fontSize = 11.sp,
+                lineHeight = 15.sp,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                 color = color,
                 maxLines = 1,
