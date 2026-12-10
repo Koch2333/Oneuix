@@ -301,8 +301,8 @@ data class OneUIXDimensions(
     // sesl_action_bar_top_padding / sesl_action_bar_content_inset
     val appBarTopPadding: Dp = 8.dp,
     val appBarTitleStartInset: Dp = 28.dp,
-    // CollapsingToolbarTitle.Expanded / .Collapsed
-    val appBarExpandedTitleSize: TextUnit = 36.sp,
+    // sesl_appbar_extended_title_text_size 34sp / 收起标题 20sp
+    val appBarExpandedTitleSize: TextUnit = 34.sp,
     val appBarCollapsedTitleSize: TextUnit = 20.sp,
     // sesl_appbar_extended_subtitle_text_size
     val appBarSubtitleSize: TextUnit = 15.sp,

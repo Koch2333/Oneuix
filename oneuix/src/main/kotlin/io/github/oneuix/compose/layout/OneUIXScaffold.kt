@@ -25,7 +25,7 @@ fun OneUIXScaffold(
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     subtitle: String? = null,
-    titleAlignment: Alignment.Horizontal = Alignment.Start,
+    titleAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
     compact: Boolean = false,
     collapsedByDefault: Boolean = false,
     headerAction: (@Composable () -> Unit)? = null,

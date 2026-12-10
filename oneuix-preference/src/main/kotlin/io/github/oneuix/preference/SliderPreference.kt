@@ -41,11 +41,8 @@ fun SliderPreference(
     /** 亮度滑杆样式：粗轨道 14dp + 滑块 18dp（真机显示页实测），默认是普通 seekbar 样式。 */
     thick: Boolean = false,
 ) {
-    val trackHeight = if (thick) OneUIXTheme.dimensions.thickSliderTrackHeight else OneUIXTheme.dimensions.sliderTrackHeight
-    val thumbSize = if (thick) OneUIXTheme.dimensions.thickSliderThumbSize else OneUIXTheme.dimensions.sliderThumbSize
     val dimensions = OneUIXTheme.dimensions
     val colors = OneUIXTheme.colors
-    val extras = OneUIXTheme.extras
     fun fractionOf(raw: Float): Float {
         val span = valueRange.endInclusive - valueRange.start
         return if (span == 0f) 0f else ((raw - valueRange.start) / span).coerceIn(0f, 1f)
@@ -76,42 +73,14 @@ fun SliderPreference(
         if (summary != null) {
             Text(summary, style = OneUIXTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
-        Slider(
+        io.github.oneuix.compose.component.OneUIXSlider(
             value = value,
             onValueChange = onValueChange,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = (dimensions.sliderPaddingHorizontal - dimensions.rowPaddingStart).coerceAtLeast(0.dp))
-                .height(dimensions.sliderTouchHeight),
+            modifier = Modifier.padding(horizontal = (dimensions.sliderPaddingHorizontal - dimensions.rowPaddingStart).coerceAtLeast(0.dp)),
             enabled = enabled,
             valueRange = valueRange,
             steps = steps,
-            thumb = {
-                Box(
-                    modifier = Modifier
-                        .size(thumbSize)
-                        .clip(CircleShape)
-                        .background(Color.White)
-                        .border(dimensions.sliderThumbStroke, colors.primary, CircleShape),
-                )
-            },
-            track = { state ->
-                val active = fractionOf(state.value)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(trackHeight)
-                        .clip(CircleShape)
-                        .background(extras.sliderInactiveTrack),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(active)
-                            .fillMaxHeight()
-                            .background(extras.sliderActiveTrack),
-                    )
-                }
-            },
+            thick = thick,
         )
     }
 }

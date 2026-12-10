@@ -122,12 +122,12 @@ fun rememberOneUIXTopAppBarNestedScrollConnection(
 /**
  * One UI 折叠顶栏。
  *
- * 结构与实测布局一致：`collapsing_toolbar_content_layout.xml` 的工具栏是
- * `layout_collapseMode="pin"`，因此**返回键与操作按钮固定在最上方 64dp 栏内**；
- * 展开的大标题位于下方（`expanded_title_margin_start/end = 24dp`、`expanded_title_margin_bottom = 32dp`），
- * 折起时与栏内标题交叉淡入淡出（36dp → 20dp，`CollapsingToolbarTitle.Expanded/Collapsed`）。
- * 首页把搜索入口放右下（`headerAction`，`search_bar_margin` = 16dp），
- * 二级页按 app-bar 文档的“Action button (Search)”放右上（`actions`）。
+ * 结构按 SESL 的 sesl_app_bar.xml：
+ * - 64dp 工具栏（返回键、标题、操作按钮）pin 在展开区域的**底部**，紧贴内容；
+ * - 展开大标题在工具栏上方的剩余空间里**水平垂直居中**（gravity=center），
+ *   左右内边距 24dp（sesl_appbar_extended_title_padding），字号 34sp、有副标题时 30sp，副标题 15sp、间距 4dp；
+ * - 折起时大标题淡出、工具栏内 20sp 标题淡入。
+ * [headerAction]（首页搜索入口）放在工具栏行的末端。
  */
 @Composable
 fun OneUIXTopAppBar(
@@ -135,7 +135,7 @@ fun OneUIXTopAppBar(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     state: OneUIXTopAppBarState = rememberOneUIXTopAppBarState(),
-    titleAlignment: Alignment.Horizontal = Alignment.Start,
+    titleAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
     compact: Boolean = false,
     navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
@@ -166,10 +166,10 @@ fun OneUIXTopAppBar(
             .height(if (compact) dimensions.appBarCollapsedHeight else state.height)
             .padding(top = dimensions.appBarTopPadding),
     ) {
-        // 顶部栏：返回键 / 操作按钮固定在此（layout_collapseMode="pin"）
+        // 工具栏：pin 在展开区域底部
         Row(
             modifier = Modifier
-                .align(Alignment.TopCenter)
+                .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .height(dimensions.appBarCollapsedHeight)
                 .padding(start = 8.dp, end = 8.dp),
@@ -197,25 +197,27 @@ fun OneUIXTopAppBar(
                     )
                 }
             }
-            if (headerAction != null && collapsedAlpha > 0f) {
-                Box(Modifier.padding(end = 16.dp).alpha(collapsedAlpha)) { headerAction() }
+            if (headerAction != null) {
+                Box(Modifier.padding(end = 16.dp)) { headerAction() }
             }
             Row(verticalAlignment = Alignment.CenterVertically, content = actions)
         }
 
-        // 展开态位于观看区中央；收起态独立使用左对齐标题。
+        // 展开大标题：工具栏上方剩余空间内居中
         if (expandedAlpha > 0f) {
             Column(
                 modifier = Modifier
-                    .align(Alignment.Center)
+                    .align(Alignment.TopCenter)
                     .fillMaxWidth()
+                    .height((state.height - dimensions.appBarTopPadding - dimensions.appBarCollapsedHeight).coerceAtLeast(0.dp))
+                    .wrapContentHeight(Alignment.CenterVertically)
                     .padding(horizontal = dimensions.appBarTitleMarginHorizontal)
                     .alpha(expandedAlpha),
                 horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
             ) {
                 Text(
                     text = title,
-                    fontSize = titleSize,
+                    fontSize = if (subtitle != null) titleSize * (30f / 34f) else titleSize,
                     lineHeight = (titleSize.value * 1.2f).sp,
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = (-0.2).sp,
@@ -225,6 +227,7 @@ fun OneUIXTopAppBar(
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (subtitle != null) {
+                    Spacer(Modifier.height(4.dp))
                     Text(
                         text = subtitle,
                         fontSize = dimensions.appBarSubtitleSize,
@@ -238,17 +241,5 @@ fun OneUIXTopAppBar(
             }
         }
 
-        // 首页式搜索入口：右下（search_bar_margin = 16dp、avatar_margin_end = 24dp）
-        if (headerAction != null && expandedAlpha > 0f) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(
-                        end = dimensions.appBarSearchActionMarginEnd,
-                        bottom = dimensions.appBarSearchActionBottomMargin,
-                    )
-                    .alpha(expandedAlpha),
-            ) { headerAction() }
-        }
     }
 }
