@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A One UI-style Jetpack Compose component library for Android. Current version: **0.2.2** (0.x, so the API may still change). AARs are published under the `io.github.oneuix` groupId; see [Usage](#usage).
+A One UI-style Jetpack Compose component library for Android. Current version: **0.2.3** (0.x, so the API may still change). AARs are published under the `io.github.oneuix` groupId; see [Usage](#usage).
 
 Oneuix is an independent community project and is not affiliated with Samsung. It contains no Samsung fonts, icons or other proprietary assets, and it does not claim to be a pixel-perfect copy of any particular One UI version.
 Its sizes and colors come from statically unpacking **One UI 8 / Android 16 system apps** (`com.android.settings` 16, `com.android.systemui` 16);
@@ -81,8 +81,8 @@ Both modules are published as AARs; `oneuix-preference` pulls in `oneuix` automa
 
 ```kotlin
 dependencies {
-    implementation("io.github.oneuix:oneuix:0.2.2")
-    implementation("io.github.oneuix:oneuix-preference:0.2.2") // settings components, optional
+    implementation("io.github.oneuix:oneuix:0.2.3")
+    implementation("io.github.oneuix:oneuix-preference:0.2.3") // settings components, optional
 }
 ```
 
