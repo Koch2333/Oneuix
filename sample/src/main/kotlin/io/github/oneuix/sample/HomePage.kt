@@ -20,6 +20,7 @@ enum class Demo(val title: String, val group: String) {
     PopupMenu("PopupMenu", "oneuix"),
     Slider("Slider", "oneuix"),
     PullToRefresh("PullToRefresh", "oneuix"),
+    ColorPicker("ColorPicker", "oneuix"),
     Preferences("Preferences", "oneuix-preference"),
 }
 

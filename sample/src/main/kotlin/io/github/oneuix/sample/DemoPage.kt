@@ -5,7 +5,12 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -45,6 +50,7 @@ fun DemoPage(demo: Demo, onBack: () -> Unit) {
                         Demo.Snackbar -> snackbarDemo(snackbar)
                         Demo.PopupMenu -> popupMenuDemo()
                         Demo.Slider -> sliderDemo()
+                        Demo.ColorPicker -> colorPickerDemo()
                         Demo.Preferences -> preferencesDemo()
                         Demo.PullToRefresh -> Unit
                     }
@@ -244,5 +250,31 @@ private fun LazyListScope.preferencesDemo() {
     }
     item(key = "footer") {
         FooterPreference(text = "FooterPreference：页面底部的说明文字。")
+    }
+}
+
+private fun LazyListScope.colorPickerDemo() {
+    section("对话框") {
+        var color by remember { mutableStateOf(Color(0xFF3E91FF)) }
+        var recent by remember { mutableStateOf(listOf<Color>()) }
+        var open by remember { mutableStateOf(false) }
+        Preference(
+            "选择颜色",
+            summary = "#%06X".format(color.toArgb() and 0xFFFFFF),
+            onClick = { open = true },
+            trailing = { Box(Modifier.size(28.dp).clip(CircleShape).background(color)) },
+        )
+        if (open) OneUIXColorPickerDialog(
+            initialColor = color,
+            onDismissRequest = { open = false },
+            onColorSelected = { c -> color = c; recent = (listOf(c) + recent.filter { it != c }).take(6) },
+            recentColors = recent,
+        )
+    }
+    section("内嵌") {
+        Padded {
+            var color by remember { mutableStateOf(Color(0xFFFC6E4F)) }
+            OneUIXColorPicker(color, { color = it }, Modifier.fillMaxWidth(), showOpacity = false)
+        }
     }
 }
