@@ -81,8 +81,8 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.oneuix:oneuix:0.2.3")
-    implementation("io.github.oneuix:oneuix-preference:0.2.3") // 设置页组件，按需
+    implementation("io.github.koch2333:oneuix:0.2.3")
+    implementation("io.github.koch2333:oneuix-preference:0.2.3") // 设置页组件，按需
 }
 ```
 

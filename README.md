@@ -81,8 +81,8 @@ Both modules are published as AARs; `oneuix-preference` pulls in `oneuix` automa
 
 ```kotlin
 dependencies {
-    implementation("io.github.oneuix:oneuix:0.2.3")
-    implementation("io.github.oneuix:oneuix-preference:0.2.3") // settings components, optional
+    implementation("io.github.koch2333:oneuix:0.2.3")
+    implementation("io.github.koch2333:oneuix-preference:0.2.3") // settings components, optional
 }
 ```
 
