@@ -6,6 +6,16 @@
 尺寸与颜色基线来自对 **One UI 8 / Android 16 系统应用**（`com.android.settings` 16、`com.android.systemui` 16）的静态解包，
 见 [docs/apk-baseline.md](docs/apk-baseline.md)、[docs/design-tokens.md](docs/design-tokens.md)、[docs/component-catalog.md](docs/component-catalog.md)，逐项取值出处登记在 [docs/provenance.md](docs/provenance.md)。
 
+## 截图
+
+示例应用（`sample`）在模拟器（API 36）上的截图。
+
+| 主页 | 开关与勾选框 | 对话框 |
+| :---: | :---: | :---: |
+| <img src="docs/images/home.png" width="260" alt="主页：居中大标题、搜索框与基础列表"> | <img src="docs/images/controls.png" width="260" alt="收起的标题栏，开关与勾选框分组"> | <img src="docs/images/dialog.png" width="260" alt="贴底弹出的对话框"> |
+| **颜色选择器** | **带图标与说明的下拉** | **深色模式** |
+| <img src="docs/images/colorpicker.png" width="260" alt="颜色选择器对话框：色板、亮度与不透明度滑条"> | <img src="docs/images/spinner.png" width="260" alt="SpinnerPreference 弹出菜单"> | <img src="docs/images/dark-prefs.png" width="260" alt="深色模式下的设置组件页"> |
+
 ## 模块
 
 | 模块 | 内容 |
