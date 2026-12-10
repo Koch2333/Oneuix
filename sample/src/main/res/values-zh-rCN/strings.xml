@@ -172,6 +172,8 @@
     <string name="usage_expanded_title_summary">34sp，有副标题时 30sp</string>
     <string name="appearance">外观</string>
     <string name="follow_system_summary">根据系统深色模式自动切换</string>
+    <string name="floating_nav">悬浮导航栏</string>
+    <string name="floating_nav_summary">One UI 9 样式：浮在内容上方的胶囊形导航栏</string>
     <string name="about">关于</string>
     <string name="about_app">关于 Oneuix 示例</string>
     <string name="about_app_summary">版本、更新与开源许可</string>

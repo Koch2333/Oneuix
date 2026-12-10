@@ -3,18 +3,13 @@ package io.github.oneuix.sample
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
-import androidx.core.graphics.drawable.toBitmap
 import io.github.oneuix.compose.component.OneuixIconButton
 import io.github.oneuix.compose.layout.OneuixAboutLink
 import io.github.oneuix.compose.layout.OneuixAboutPage
@@ -47,7 +42,6 @@ fun AboutPage(onBack: () -> Unit, onLicenses: () -> Unit) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val installed = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
-    val icon = remember { context.packageManager.getApplicationIcon(context.packageName).toBitmap().asImageBitmap() }
 
     // 每次进入页面（或点"重试"）查询一次 GitHub Releases 的最新版本
     var attempt by remember { mutableIntStateOf(0) }
@@ -98,7 +92,6 @@ fun AboutPage(onBack: () -> Unit, onLicenses: () -> Unit) {
                 modifier = Modifier.semantics { contentDescription = appInfo },
             ) { Glyph(GlyphKind.Info) }
         },
-        icon = { Image(icon, contentDescription = null, modifier = Modifier.size(72.dp)) },
         updateState = state,
         links = {
             OneuixAboutLink(stringResource(R.string.open_source_licenses), onClick = onLicenses)

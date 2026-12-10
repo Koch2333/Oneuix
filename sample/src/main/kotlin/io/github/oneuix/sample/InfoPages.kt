@@ -105,7 +105,13 @@ private fun StyleRow(label: String, style: TextStyle) {
 }
 
 @Composable
-fun SettingsPage(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit, onAbout: () -> Unit) {
+fun SettingsPage(
+    mode: ThemeMode,
+    onModeChange: (ThemeMode) -> Unit,
+    floatingNav: Boolean,
+    onFloatingNavChange: (Boolean) -> Unit,
+    onAbout: () -> Unit,
+) {
     // 跟随系统时，单选项显示系统当前实际使用的浅色 / 深色
     val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
     val dark = when (mode) {
@@ -127,6 +133,13 @@ fun SettingsPage(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit, onAbout: ()
                 mode == ThemeMode.System,
                 { onModeChange(if (it) ThemeMode.System else ThemeMode.Light) },
                 summary = stringResource(R.string.follow_system_summary),
+            )
+            PreferenceDivider()
+            SwitchPreference(
+                stringResource(R.string.floating_nav),
+                floatingNav,
+                onFloatingNavChange,
+                summary = stringResource(R.string.floating_nav_summary),
             )
         }
         section(R.string.about) {

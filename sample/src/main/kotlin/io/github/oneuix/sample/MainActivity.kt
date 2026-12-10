@@ -16,6 +16,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import io.github.oneuix.compose.component.OneuixBottomNavigation
+import io.github.oneuix.compose.component.OneuixFloatingNavigationBar
+import io.github.oneuix.compose.component.OneuixFloatingNavItem
+import io.github.oneuix.compose.component.OneuixFloatingNavigationDefaults
+import androidx.compose.ui.Alignment
 import io.github.oneuix.compose.component.OneuixNavItem
 import io.github.oneuix.compose.layout.OneuixPageHost
 import io.github.oneuix.compose.theme.OneuixTheme
@@ -50,13 +54,14 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
     // 回退栈用 "/" 连接成字符串，方便 rememberSaveable 保存
     var stack by rememberSaveable { mutableStateOf("main") }
     var tab by rememberSaveable { mutableStateOf(0) }
+    var floatingNav by rememberSaveable { mutableStateOf(true) }
     fun push(route: String) { stack = "$stack/$route" }
     fun pop() { stack = stack.substringBeforeLast("/", "main") }
 
     // 转场、预测性返回、各层页面状态保存都由 OneuixPageHost 处理
     OneuixPageHost(backStack = stack.split("/"), onBack = { pop() }) { route ->
         when (route) {
-            "main" -> MainShell(tab = tab, onTabChange = { tab = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) }, onAbout = { push("about") })
+            "main" -> MainShell(tab = tab, onTabChange = { tab = it }, floatingNav = floatingNav, onFloatingNavChange = { floatingNav = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) }, onAbout = { push("about") })
             "search" -> SearchPage(onBack = { pop() }, open = { push(it.name) })
             "about" -> AboutPage(onBack = { pop() }, onLicenses = { push("licenses") })
             "licenses" -> LicensesPage(onBack = { pop() })
@@ -69,40 +74,56 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
 private fun MainShell(
     tab: Int,
     onTabChange: (Int) -> Unit,
+    floatingNav: Boolean,
+    onFloatingNavChange: (Boolean) -> Unit,
     mode: ThemeMode,
     onModeChange: (ThemeMode) -> Unit,
     open: (Demo) -> Unit,
     onAbout: () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().background(OneuixTheme.colors.background)) {
-        Box(
-            Modifier
-                .weight(1f)
-                // 底部导航自己处理导航栏 inset，页面里不要再加一次
-                .consumeWindowInsets(WindowInsets.navigationBars),
-        ) {
-            val tabs = rememberSaveableStateHolder()
-            Crossfade(targetState = tab, animationSpec = tween(150), label = "tab") { page ->
-                tabs.SaveableStateProvider(page) {
-                    when (page) {
-                        0 -> HomePage(open = open, onAbout = onAbout)
-                        1 -> ColorPage()
-                        2 -> TextStylePage()
-                        else -> SettingsPage(mode = mode, onModeChange = onModeChange, onAbout = onAbout)
-                    }
+    // 两套导航各自的数据类型：经典底部导航用 OneuixNavItem，悬浮导航栏用 OneuixFloatingNavItem
+    val labels = listOf(R.string.tab_home, R.string.tab_colors, R.string.tab_text, R.string.settings).map { stringResource(it) }
+    val glyphs = listOf(GlyphKind.Home, GlyphKind.Palette, GlyphKind.Text, GlyphKind.Settings)
+    val tabs = rememberSaveableStateHolder()
+    val pages: @Composable () -> Unit = {
+        Crossfade(targetState = tab, animationSpec = tween(150), label = "tab") { page ->
+            tabs.SaveableStateProvider(page) {
+                when (page) {
+                    0 -> HomePage(open = open, onAbout = onAbout)
+                    1 -> ColorPage()
+                    2 -> TextStylePage()
+                    else -> SettingsPage(mode = mode, onModeChange = onModeChange, floatingNav = floatingNav, onFloatingNavChange = onFloatingNavChange, onAbout = onAbout)
                 }
             }
         }
-        OneuixBottomNavigation(
-            items = listOf(
-                OneuixNavItem(stringResource(R.string.tab_home), icon = { Glyph(GlyphKind.Home) }),
-                OneuixNavItem(stringResource(R.string.tab_colors), icon = { Glyph(GlyphKind.Palette) }),
-                OneuixNavItem(stringResource(R.string.tab_text), icon = { Glyph(GlyphKind.Text) }),
-                OneuixNavItem(stringResource(R.string.settings), icon = { Glyph(GlyphKind.Settings) }),
-            ),
-            selectedIndex = tab,
-            onSelect = onTabChange,
-        )
+    }
+    if (floatingNav) {
+        // One UI 9：导航栏悬浮在内容上方，列表底部留出栏的高度
+        Box(Modifier.fillMaxSize().background(OneuixTheme.colors.background)) {
+            Box(Modifier.fillMaxSize().consumeWindowInsets(WindowInsets.navigationBars)) {
+                CompositionLocalProvider(LocalListBottomPadding provides OneuixFloatingNavigationDefaults.contentBottomPadding()) { pages() }
+            }
+            OneuixFloatingNavigationBar(
+                items = labels.zip(glyphs) { label, glyph -> OneuixFloatingNavItem(label, icon = { Glyph(glyph) }) },
+                selectedIndex = tab,
+                onSelect = onTabChange,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
+    } else {
+        Column(Modifier.fillMaxSize().background(OneuixTheme.colors.background)) {
+            Box(
+                Modifier
+                    .weight(1f)
+                    // 底部导航自己处理导航栏 inset，页面里不要再加一次
+                    .consumeWindowInsets(WindowInsets.navigationBars),
+            ) { pages() }
+            OneuixBottomNavigation(
+                items = labels.zip(glyphs) { label, glyph -> OneuixNavItem(label, icon = { Glyph(glyph) }) },
+                selectedIndex = tab,
+                onSelect = onTabChange,
+            )
+        }
     }
 }
 

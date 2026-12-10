@@ -242,7 +242,7 @@ private fun AboutButton(text: String, onClick: () -> Unit, filled: Boolean, modi
         modifier
             .heightIn(min = dimensions.buttonMinHeight)
             .clip(shape)
-            .background(if (filled) colors.primary else colors.onSurface.copy(alpha = 0.06f), shape)
+            .background(if (filled) colors.primary else OneuixTheme.extras.tonalButtonBackground, shape)
             .pressOverlay(source, onTop = true, recoil = OneuixRecoil.Button)
             .clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick)
             .padding(horizontal = dimensions.roundButtonPaddingHorizontal + 8.dp, vertical = 12.dp),

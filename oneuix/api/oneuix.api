@@ -37,6 +37,10 @@ public final class io/github/oneuix/compose/component/DialogKt {
 	public static final fun getLocalOneuixDialogDismiss ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
+public final class io/github/oneuix/compose/component/FloatingNavigationBarKt {
+	public static final fun OneuixFloatingNavigationBar (Ljava/util/List;ILkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/oneuix/compose/component/IconButtonKt {
 	public static final fun OneuixIconButton (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
@@ -60,6 +64,35 @@ public final class io/github/oneuix/compose/component/OneuixDialogButton {
 	public final fun getText ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/oneuix/compose/component/OneuixFloatingNavItem {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlin/jvm/functions/Function2;
+	public final fun component3 ()Lkotlin/jvm/functions/Function2;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Ljava/lang/String;)Lio/github/oneuix/compose/component/OneuixFloatingNavItem;
+	public static synthetic fun copy$default (Lio/github/oneuix/compose/component/OneuixFloatingNavItem;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Ljava/lang/String;ILjava/lang/Object;)Lio/github/oneuix/compose/component/OneuixFloatingNavItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBadge ()Ljava/lang/String;
+	public final fun getIcon ()Lkotlin/jvm/functions/Function2;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSelectedIcon ()Lkotlin/jvm/functions/Function2;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/oneuix/compose/component/OneuixFloatingNavigationDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/oneuix/compose/component/OneuixFloatingNavigationDefaults;
+	public final fun contentBottomPadding-chRvn1I (Landroidx/compose/runtime/Composer;I)F
+	public final fun getBottomMargin-D9Ej5fM ()F
+	public final fun getHeight-D9Ej5fM ()F
+	public final fun getIndicatorInset-D9Ej5fM ()F
+	public final fun getItemMinWidth-D9Ej5fM ()F
 }
 
 public final class io/github/oneuix/compose/component/OneuixMenuItem {
@@ -472,7 +505,8 @@ public final class io/github/oneuix/compose/theme/OneuixDimensions {
 
 public final class io/github/oneuix/compose/theme/OneuixExtraColors {
 	public static final field $stable I
-	public synthetic fun <init> (JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-0d7_KjU ()J
 	public final fun component10-0d7_KjU ()J
 	public final fun component11-0d7_KjU ()J
@@ -501,14 +535,16 @@ public final class io/github/oneuix/compose/theme/OneuixExtraColors {
 	public final fun component32-0d7_KjU ()J
 	public final fun component33-0d7_KjU ()J
 	public final fun component34-0d7_KjU ()J
+	public final fun component35-0d7_KjU ()J
+	public final fun component36-0d7_KjU ()J
 	public final fun component4-0d7_KjU ()J
 	public final fun component5-0d7_KjU ()J
 	public final fun component6-0d7_KjU ()J
 	public final fun component7-0d7_KjU ()J
 	public final fun component8-0d7_KjU ()J
 	public final fun component9-0d7_KjU ()J
-	public final fun copy-EsAH6PQ (JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ)Lio/github/oneuix/compose/theme/OneuixExtraColors;
-	public static synthetic fun copy-EsAH6PQ$default (Lio/github/oneuix/compose/theme/OneuixExtraColors;JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIILjava/lang/Object;)Lio/github/oneuix/compose/theme/OneuixExtraColors;
+	public final fun copy-C-Xl9yA (JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ)Lio/github/oneuix/compose/theme/OneuixExtraColors;
+	public static synthetic fun copy-C-Xl9yA$default (Lio/github/oneuix/compose/theme/OneuixExtraColors;JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJIILjava/lang/Object;)Lio/github/oneuix/compose/theme/OneuixExtraColors;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBadge-0d7_KjU ()J
 	public final fun getBannerAccentHigh-0d7_KjU ()J
@@ -521,6 +557,8 @@ public final class io/github/oneuix/compose/theme/OneuixExtraColors {
 	public final fun getBottomNavContent-0d7_KjU ()J
 	public final fun getDestructive-0d7_KjU ()J
 	public final fun getDialogBody-0d7_KjU ()J
+	public final fun getFloatingNavBackground-0d7_KjU ()J
+	public final fun getFloatingNavIndicator-0d7_KjU ()J
 	public final fun getPopupBackground-0d7_KjU ()J
 	public final fun getPopupDivider-0d7_KjU ()J
 	public final fun getProgressColor-0d7_KjU ()J

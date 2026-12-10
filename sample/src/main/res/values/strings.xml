@@ -181,6 +181,8 @@
     <string name="usage_expanded_title_summary">34sp, or 30sp with a subtitle</string>
     <string name="appearance">Appearance</string>
     <string name="follow_system_summary">Switch automatically with the system dark mode</string>
+    <string name="floating_nav">Floating navigation bar</string>
+    <string name="floating_nav_summary">One UI 9 style: a pill-shaped bar floating above the content</string>
     <string name="about">About</string>
     <string name="about_app">About Oneuix Sample</string>
     <string name="about_app_summary">Version, updates and open source licenses</string>

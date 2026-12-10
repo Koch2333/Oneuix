@@ -87,13 +87,16 @@ fun TabPage(
     }
 }
 
+/** 列表底部留白：普通底部导航时 24dp，悬浮导航栏时由外层提供栏的高度。 */
+val LocalListBottomPadding = androidx.compose.runtime.compositionLocalOf { 24.dp }
+
 @Composable
 fun PageList(insets: PaddingValues, content: LazyListScope.() -> Unit) {
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     LazyColumn(
         state = state,
         modifier = Modifier.fillMaxSize().padding(insets).oneuixScrollbar(state),
-        contentPadding = PaddingValues(start = OneuixTheme.dimensions.pagePadding, end = OneuixTheme.dimensions.pagePadding, bottom = 24.dp),
+        contentPadding = PaddingValues(start = OneuixTheme.dimensions.pagePadding, end = OneuixTheme.dimensions.pagePadding, bottom = LocalListBottomPadding.current),
         verticalArrangement = Arrangement.spacedBy(OneuixTheme.dimensions.groupSpacing),
         content = content,
     )

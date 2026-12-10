@@ -101,6 +101,9 @@ public data class OneuixExtraColors(
     /** sesl_bottom_navigation_background_* / icon_* / text_* */
     val bottomNavBackground: Color,
     val bottomNavContent: Color,
+    /** One UI 9 悬浮导航栏：栏底色与选中项胶囊（截图取色 [D]：浅色 #FFFFFF / #DFDFDF，深色 #343335 / #49484A） */
+    val floatingNavBackground: Color = Color(0xFFFFFFFF),
+    val floatingNavIndicator: Color = Color(0xFFDFDFDF),
     /** sesl_search_textfield_color(_dark) */
     val searchField: Color,
     /** sesl_edit_text_tint_color_* / hint_color_* */
@@ -179,6 +182,8 @@ public fun oneuixDarkExtraColors(primary: Color = Color(0xFF81B9FF)): OneuixExtr
     tabTextDefault = Color(0xFF99999E),
     bottomNavBackground = Color(0xFF010102),
     bottomNavContent = Color(0xFFCCCCCE),
+    floatingNavBackground = Color(0xFF343335),
+    floatingNavIndicator = Color(0xFF49484A),
     searchField = Color(0x2BFAFAFF),
     textFieldUnderlineFocused = Color(0xFFFAFAFF),
     textFieldUnderline = Color(0xFF999999),
