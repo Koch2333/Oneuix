@@ -60,7 +60,7 @@ fun SwitchBarPreference(
                     )
                 }
             }
-            OneUIXSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
+            OneUIXSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, tapToToggle = false)
         }
     }
 }

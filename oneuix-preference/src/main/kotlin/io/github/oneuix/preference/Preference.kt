@@ -109,18 +109,14 @@ fun SwitchPreference(
             modifier = modifier.oneUIXToggleable(
                 value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange,
             ),
-            trailing = { OneUIXSwitch(checked = checked, onCheckedChange = null, enabled = enabled) },
+            trailing = { OneUIXSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled, tapToToggle = false) },
             controlDivider = false,
         )
     } else {
         PreferenceRow(
             title = title, summary = summary, summaryColor = summaryColor, enabled = enabled,
             modifier = modifier.oneUIXClickable(enabled = enabled, onClick = onDetailClick),
-            trailing = {
-                Box(Modifier.padding(horizontal = 6.dp, vertical = 12.dp)) {
-                    OneUIXSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
-                }
-            },
+            trailing = { OneUIXSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled) },
             controlDivider = true,
         )
     }
