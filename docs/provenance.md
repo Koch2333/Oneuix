@@ -117,3 +117,7 @@
 | `SubHeaderPreference` | 上下内边距（现为 12/4dp）、字号与颜色 |
 | `OneUIXBottomBar` | 外边距、按钮高度、是否带渐变遮罩 |
 | 三列 `ActionButtonsPreference` | 三列时的列间距与文字换行 |
+| `OneUIXDialog` | 圆角（现为 28dp）、进出动画时长与曲线（现为淡入 200ms + 缩放 0.9→1 250ms，退出 150ms）、遮罩透明度 |
+| `OneUIXSwitch` 光晕 | 直径（现为 27dp）、颜色与透明度（现为前景色 10%）、出现/消失时长 |
+| `OneUIXButton` 按压态 | 真机按钮按下是平的高亮还是涟漪、高亮深浅（现与列表行相同 10%） |
+| 按压高亮时长 | 渐入 80ms / 渐出 300ms / 最短显示 150ms |

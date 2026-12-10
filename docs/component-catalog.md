@@ -69,8 +69,10 @@ Android 16 的 QS 面板主体已迁移到 Compose；Samsung 覆盖层仍是 Vie
 剩余（`SubHeaderPreference`、`SegmentedButtonPreference`、三列 `ActionButtonsPreference`、`OneUIXBottomBar` 已有 [D] 取值的初版，待真机复核，见下）：
 
 1. ~~大标题展开区的搜索入口~~ 已由 `OneUIXScaffold(headerAction=)` 提供；`SliderPreference(thick = true)` 与 `ThemeSelectPreference` 已按真机实测落地。
-2. ~~`SecTipLinkView`~~ 已实现为 `TipLinkPreference`；`SecSubHeaderPreference`（分组内小标题）仍待做。
-3. 开关的拖动交互与涟漪（`sesl_switch_recoil_background_*` 已提取到解包目录）。
-4. 三列/图标动作按钮与 `SecBottomBarButton`（底部固定操作条）。
-5. 横向单选（`SecHorizontalRadioPreference`）与分段按钮（`settingslib_preference_segmentedbutton`）。
+2. ~~`SecTipLinkView`~~ 已实现为 `TipLinkPreference`；~~`SecSubHeaderPreference`~~ 已实现为 `SubHeaderPreference`。
+3. ~~开关的拖动交互~~ 已实现（拖动跟手、松手按 0.5 吸附）；按下光晕已有 [D] 初版（约 27dp，前景色 10%）。
+4. ~~三列动作按钮与 `SecBottomBarButton`~~ 已实现（`ActionButtonsPreference(buttons)`、`OneUIXBottomBar`）；图标按钮仍待做。
+5. ~~分段按钮~~ 已实现为 `SegmentedButtonPreference`；横向单选（`SecHorizontalRadioPreference`）仍待做。
+7. `OneUIXDialog`：标题 17sp / 正文 14sp / 内边距 24dp 取自 `sesl_dialog_*`；圆角 28dp 与进出动画（淡入 + 0.9→1 缩放）为 [D]。
+8. 按压态统一：行、链接、对话框按钮、`OneUIXButton` 都用平的灰色高亮（无涟漪），见 `Press.kt`。
 6. ~~QS 磁贴~~ 已决定不做（SystemUI 才用得到，见 device-measurements.md 的说明）。
