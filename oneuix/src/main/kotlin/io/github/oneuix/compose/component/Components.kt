@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -82,10 +83,13 @@ fun OneUIXSwitch(
     val currentChange = rememberUpdatedState(onCheckedChange)
     val currentChecked = rememberUpdatedState(checked)
     val rtl = LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val halo by animateFloatAsState(if (pressed) 1f else 0f, androidx.compose.animation.core.tween(if (pressed) 100 else 250), label = "halo")
     val travelPx = with(androidx.compose.ui.platform.LocalDensity.current) { (dimensions.switchWidth - dimensions.switchTrackHeight).toPx() }
     val interaction = if (onCheckedChange != null) {
         modifier
-            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
+            .toggleable(value = checked, interactionSource = source, indication = null, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
             .pointerInput(enabled, travelPx, rtl) {
                 if (!enabled) return@pointerInput
                 detectHorizontalDragGestures(
@@ -120,6 +124,10 @@ fun OneUIXSwitch(
         val inset = (trackHeight - thumbRadius * 2f) / 2f
         val visualProgress = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) 1f - progress else progress
         val centerX = inset + thumbRadius + (size.width - 2f * (inset + thumbRadius)) * visualProgress
+        // 按下时滑块外圈出现约 27dp 的光晕（录屏观察，颜色与透明度为 [D] 估值）
+        if (halo > 0f) {
+            drawCircle(color = colors.onSurface.copy(alpha = 0.10f * halo), radius = 13.5.dp.toPx(), center = Offset(centerX, trackHeight / 2f))
+        }
         drawCircle(
             color = Color(0xFFFCFCFF),
             radius = thumbRadius,
