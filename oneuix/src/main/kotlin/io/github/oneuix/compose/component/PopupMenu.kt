@@ -33,6 +33,10 @@ data class OneUIXMenuItem(
     val enabled: Boolean = true,
     /** 在此项之后画分隔线（sesl_popup_menu_divider_*）。 */
     val dividerAfter: Boolean = false,
+    /** 第二行说明文字（SpinnerPreference 式的带摘要选项）。 */
+    val summary: String? = null,
+    /** 行首图标，建议 24dp。 */
+    val icon: (@Composable () -> Unit)? = null,
     val onClick: () -> Unit,
 )
 
@@ -101,15 +105,13 @@ fun OneUIXPopupMenu(
                 .padding(vertical = 6.dp),
         ) {
             items.forEach { item ->
-                Text(
-                    item.text,
-                    fontSize = 16.sp,
-                    color = when {
+                val textColor = when {
                         !item.enabled -> OneUIXTheme.colors.onSurface.copy(alpha = 0.4f)
                         item.checked -> OneUIXTheme.colors.primary
                         else -> OneUIXTheme.colors.onSurface
-                    },
-                    modifier = Modifier
+                }
+                Row(
+                    Modifier
                         .fillMaxWidth()
                         .oneUIXClickable(enabled = item.enabled, role = Role.Button, recoil = OneUIXRecoil.None) {
                             item.onClick()
@@ -117,7 +119,23 @@ fun OneUIXPopupMenu(
                         }
                         .heightIn(min = 44.dp)
                         .padding(horizontal = 24.dp, vertical = 11.5.dp),
-                )
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    if (item.icon != null) {
+                        Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) { item.icon.invoke() }
+                        Spacer(Modifier.width(16.dp))
+                    }
+                    Column {
+                        Text(item.text, fontSize = 16.sp, color = textColor)
+                        if (item.summary != null) {
+                            Text(
+                                item.summary,
+                                fontSize = 13.sp,
+                                color = OneUIXTheme.colors.onSurfaceVariant.copy(alpha = if (item.enabled) 1f else 0.4f),
+                            )
+                        }
+                    }
+                }
                 if (item.dividerAfter) {
                     Box(
                         Modifier

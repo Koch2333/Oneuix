@@ -41,6 +41,12 @@ data class OneUIXDialogButton(
  * 动效取自 sesl_dialog_enter / exit：自下方 100px 上移 300ms sine_out_80 + 淡入 150ms；
  * 退出为下移 300ms + 淡出 100ms。竖屏手机贴底显示、横屏或宽屏居中为 [D]（SESL 在代码里设置 gravity）。
  */
+/**
+ * 在 [OneUIXDialog] 的 content 里读取：带退场动画关闭对话框，动画结束后执行 after。
+ * 例如单选列表点某项后立即选中并关闭（ListPreference 的行为）。
+ */
+val LocalOneUIXDialogDismiss = staticCompositionLocalOf<(after: () -> Unit) -> Unit> { { it() } }
+
 @Composable
 fun OneUIXDialog(
     onDismissRequest: () -> Unit,
@@ -112,7 +118,10 @@ fun OneUIXDialog(
                         modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = if (title == null) 24.dp else 0.dp, bottom = 16.dp),
                     )
                 }
-                content?.invoke(this)
+                if (content != null) {
+                    val column = this
+                    CompositionLocalProvider(LocalOneUIXDialogDismiss provides { after -> close(after) }) { content(column) }
+                }
                 if (buttons.isNotEmpty()) {
                     Row(
                         Modifier

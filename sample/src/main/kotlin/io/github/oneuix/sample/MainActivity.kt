@@ -67,7 +67,8 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
         holder.SaveableStateProvider(current) {
             when (val route = current.substringAfterLast("/")) {
                 "main" -> MainShell(tab = tab, onTabChange = { tab = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) })
-                else -> DemoPage(demo = Demo.valueOf(route), onBack = { pop() })
+                "search" -> SearchPage(onBack = { pop() }, open = { push(it.name) })
+                else -> DemoPage(demo = Demo.valueOf(route), onBack = { pop() }, onSearch = { push("search") })
             }
         }
     }

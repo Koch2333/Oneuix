@@ -25,7 +25,7 @@ import kotlinx.coroutines.delay
 
 /** 二级演示页：默认收起的小标题 + 返回键（对应 miuix example 的 ComponentPage）。 */
 @Composable
-fun DemoPage(demo: Demo, onBack: () -> Unit) {
+fun DemoPage(demo: Demo, onBack: () -> Unit, onSearch: () -> Unit) {
     val snackbar = rememberOneUIXSnackbarState()
     var refreshing by remember { mutableStateOf(false) }
     LaunchedEffect(refreshing) { if (refreshing) { delay(1500); refreshing = false } }
@@ -35,7 +35,7 @@ fun DemoPage(demo: Demo, onBack: () -> Unit) {
             subtitle = if (demo == Demo.TopAppBar) "下拉展开、上滑收起" else null,
             collapsedByDefault = demo != Demo.TopAppBar,
             navigationIcon = { BackButton(onBack) },
-            actions = { OneUIXIconButton(onClick = {}) { Glyph(GlyphKind.Search) } },
+            actions = { OneUIXIconButton(onClick = onSearch) { Glyph(GlyphKind.Search) } },
         ) { insets ->
             if (demo == Demo.PullToRefresh) {
                 OneUIXPullToRefresh(refreshing, { refreshing = true }, Modifier.padding(insets)) {
@@ -231,6 +231,32 @@ private fun LazyListScope.preferencesDemo() {
     section("DropdownPreference") {
         var f by rememberSaveable { mutableStateOf(1) }
         DropdownPreference("字体大小", listOf("小", "默认", "大", "特大"), f, { f = it })
+    }
+    section("SpinnerPreference") {
+        var net by rememberSaveable { mutableStateOf(0) }
+        SpinnerPreference(
+            "首选网络类型",
+            listOf(
+                SpinnerEntry("5G / LTE / 3G / 2G", summary = "自动连接", icon = { Glyph(GlyphKind.Settings) }),
+                SpinnerEntry("LTE / 3G / 2G", summary = "更省电", icon = { Glyph(GlyphKind.Home) }),
+                SpinnerEntry("仅 3G", summary = "仅在信号差时使用", icon = { Glyph(GlyphKind.Text) }),
+            ),
+            net,
+            { net = it },
+        )
+    }
+    section("ListPreference") {
+        var timeout by rememberSaveable { mutableStateOf(1) }
+        ListPreference("屏幕超时", listOf("15 秒", "30 秒", "1 分钟", "2 分钟", "5 分钟", "10 分钟"), timeout, { timeout = it })
+        PreferenceDivider()
+        var mode by rememberSaveable { mutableStateOf(0) }
+        ListPreference(
+            "电池模式",
+            listOf("优化", "省电", "性能"),
+            mode,
+            { mode = it },
+            summaries = listOf("兼顾性能与续航", "限制后台活动", "更高的亮度与刷新率"),
+        )
     }
     section("SegmentedButtonPreference") {
         var seg by rememberSaveable { mutableStateOf(0) }

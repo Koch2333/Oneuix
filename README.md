@@ -21,7 +21,7 @@
 | 页面 | `OneUIXTheme`、`OneUIXScaffold`、`OneUIXTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneUIXBottomNavigation`、`OneUIXBottomBar`、`OneUIXTabRow` |
 | 基础 | `OneUIXButton`、`OneUIXIconButton`、`OneUIXCard`、`OneUIXBadge`、`OneUIXTooltipBox` |
 | 选择 | `OneUIXSwitch`（可拖动）、`OneUIXCheckbox`、`OneUIXRadioButton`、`OneUIXSlider`、`OneUIXNumberPicker`、`OneUIXColorPicker` |
-| 输入 | `OneUIXTextField`、`OneUIXSearchField` |
+| 输入 | `OneUIXTextField`、`OneUIXSearchField`（带清除键）、`OneUIXSearchBar`（工具栏搜索模式） |
 | 浮层 | `OneUIXDialog`、`OneUIXColorPickerDialog`、`OneUIXBottomSheet`、`OneUIXPopupMenu`、`OneUIXSnackbarHost` |
 | 反馈 | `OneUIXCircularProgressIndicator`、`OneUIXLinearProgressIndicator`、`OneUIXPullToRefresh`、`Modifier.oneUIXScrollbar` |
 | 交互 | `Modifier.oneUIXClickable / oneUIXToggleable / oneUIXSelectable`：One UI 按压高亮 + 回弹缩放 |
@@ -29,7 +29,7 @@
 ### oneuix-preference 组件
 
 `PreferenceGroup`、`PreferenceHeader`、`SubHeaderPreference`、`PreferenceDivider`、`Preference`、`SwitchPreference`、`SwitchBarPreference`、
-`CheckboxPreference`、`RadioPreference`、`DropdownPreference`、`SliderPreference`、`SegmentedButtonPreference`、`ThemeSelectPreference`、
+`CheckboxPreference`、`RadioPreference`、`DropdownPreference`、`SpinnerPreference`（选项带图标与说明）、`ListPreference`（对话框单选）、`SliderPreference`、`SegmentedButtonPreference`、`ThemeSelectPreference`、
 `ActionButtonsPreference`、`BannerPreference`、`TipLinkPreference`、`FooterPreference`。
 
 动效时长与曲线集中在 `OneUIXMotion`（页面切换 450ms、按压 100ms / 回弹 350ms、对话框、弹出菜单、提示等），取自解包的 SESL `anim` / `interpolator` 资源。

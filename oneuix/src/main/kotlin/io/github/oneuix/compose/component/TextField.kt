@@ -1,5 +1,10 @@
 package io.github.oneuix.compose.component
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -100,6 +105,7 @@ fun OneUIXSearchField(
     modifier: Modifier = Modifier,
     hint: String = "搜索",
     onSearch: ((String) -> Unit)? = null,
+    textSize: androidx.compose.ui.unit.TextUnit = 17.sp,
 ) {
     val extras = OneUIXTheme.extras
     val iconColor = extras.textFieldHint
@@ -108,7 +114,7 @@ fun OneUIXSearchField(
         onValueChange = onValueChange,
         singleLine = true,
         cursorBrush = SolidColor(OneUIXTheme.colors.primary),
-        textStyle = TextStyle(fontSize = 17.sp, color = OneUIXTheme.colors.onSurface),
+        textStyle = TextStyle(fontSize = textSize, color = OneUIXTheme.colors.onSurface),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch?.invoke(value) }),
         modifier = modifier,
@@ -129,8 +135,26 @@ fun OneUIXSearchField(
                 }
                 Spacer(Modifier.width(8.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (value.isEmpty()) Text(hint, fontSize = 17.sp, color = extras.textFieldHint, maxLines = 1)
+                    if (value.isEmpty()) Text(hint, fontSize = textSize, color = extras.textFieldHint, maxLines = 1)
                     inner()
+                }
+                // 有内容时显示清除键（SeslSearchView 的 close button：24dp「×」，点按清空）
+                if (value.isNotEmpty()) {
+                    Box(
+                        Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .oneUIXClickable(role = Role.Button, recoil = OneUIXRecoil.Button) { onValueChange("") }
+                            .semantics { contentDescription = "清除" },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Canvas(Modifier.size(24.dp)) {
+                            val s = size.minDimension
+                            val stroke = 1.8.dp.toPx()
+                            drawLine(iconColor, Offset(s * 0.28f, s * 0.28f), Offset(s * 0.72f, s * 0.72f), strokeWidth = stroke, cap = StrokeCap.Round)
+                            drawLine(iconColor, Offset(s * 0.72f, s * 0.28f), Offset(s * 0.28f, s * 0.72f), strokeWidth = stroke, cap = StrokeCap.Round)
+                        }
+                    }
                 }
             }
         },
