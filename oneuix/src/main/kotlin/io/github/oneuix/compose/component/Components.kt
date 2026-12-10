@@ -19,6 +19,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -30,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import io.github.oneuix.compose.theme.OneUIXTheme
 
 /** 实测 sesl_button_corner_radius = 18dp、sesl_button_text_size = 15sp（labelLarge）。 */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OneUIXButton(
     onClick: () -> Unit,
@@ -37,8 +40,16 @@ fun OneUIXButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
+    // One UI 不用涟漪：与列表行一致，按下时叠一层平的高亮（pressOverlay）。
+    val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+    CompositionLocalProvider(LocalRippleConfiguration provides null) {
     Button(
-        onClick = onClick, modifier = modifier.heightIn(min = OneUIXTheme.dimensions.buttonMinHeight), enabled = enabled,
+        onClick = onClick, modifier = modifier
+            .heightIn(min = OneUIXTheme.dimensions.buttonMinHeight)
+            .clip(RoundedCornerShape(OneUIXTheme.dimensions.buttonCornerRadius))
+            .pressOverlay(source, onTop = true),
+        enabled = enabled,
+        interactionSource = source,
         shape = RoundedCornerShape(OneUIXTheme.dimensions.buttonCornerRadius),
         contentPadding = PaddingValues(
             horizontal = OneUIXTheme.dimensions.roundButtonPaddingHorizontal,
@@ -46,6 +57,7 @@ fun OneUIXButton(
         ),
         content = content,
     )
+    }
 }
 
 @Composable

@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.semantics.Role
 import io.github.oneuix.compose.theme.OneUIXTheme
 import kotlinx.coroutines.delay
@@ -28,7 +29,7 @@ import kotlinx.coroutines.flow.collectLatest
 
 private const val MIN_SHOW_MILLIS = 150L
 
-private fun Modifier.pressOverlay(source: MutableInteractionSource): Modifier = composed {
+internal fun Modifier.pressOverlay(source: MutableInteractionSource, onTop: Boolean = false): Modifier = composed {
     var shown by remember { mutableStateOf(false) }
     // 不能用 collectIsPressedAsState：轻点时 Press 与 Release 在同一帧内发出，状态快照只会看到"没按下"，
     // 高亮根本不出现。直接订阅每个交互事件；collectLatest 让新的 Press 取消尚未结束的"最短显示"等待。
@@ -53,7 +54,11 @@ private fun Modifier.pressOverlay(source: MutableInteractionSource): Modifier = 
         label = "press",
     )
     val color = OneUIXTheme.colors.onSurface.copy(alpha = 0.10f)
-    drawBehind { if (alpha > 0f) drawRect(color, alpha = alpha) }
+    if (onTop) {
+        drawWithContent { drawContent(); if (alpha > 0f) drawRect(color, alpha = alpha) }
+    } else {
+        drawBehind { if (alpha > 0f) drawRect(color, alpha = alpha) }
+    }
 }
 
 fun Modifier.oneUIXClickable(
