@@ -3,10 +3,8 @@ package io.github.oneuix.sample
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -18,7 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import io.github.oneuix.compose.component.OneuixBottomNavigation
 import io.github.oneuix.compose.component.OneuixNavItem
-import io.github.oneuix.compose.layout.OneuixTransitions
+import io.github.oneuix.compose.layout.OneuixPageHost
 import io.github.oneuix.compose.theme.OneuixTheme
 
 enum class ThemeMode(val label: String) { System("跟随系统"), Light("浅色"), Dark("深色") }
@@ -54,22 +52,12 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
     fun push(route: String) { stack = "$stack/$route" }
     fun pop() { stack = stack.substringBeforeLast("/", "main") }
 
-    BackHandler(enabled = stack.contains("/")) { pop() }
-    // 页面离开组合时保存其 rememberSaveable 状态（列表滚动位置等），返回时恢复
-    val holder = rememberSaveableStateHolder()
-    AnimatedContent(
-        targetState = stack,
-        transitionSpec = {
-            if (targetState.length > initialState.length) OneuixTransitions.forward() else OneuixTransitions.backward()
-        },
-        label = "route",
-    ) { current ->
-        holder.SaveableStateProvider(current) {
-            when (val route = current.substringAfterLast("/")) {
-                "main" -> MainShell(tab = tab, onTabChange = { tab = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) })
-                "search" -> SearchPage(onBack = { pop() }, open = { push(it.name) })
-                else -> DemoPage(demo = Demo.valueOf(route), onBack = { pop() }, onSearch = { push("search") })
-            }
+    // 转场、预测性返回、各层页面状态保存都由 OneuixPageHost 处理
+    OneuixPageHost(backStack = stack.split("/"), onBack = { pop() }) { route ->
+        when (route) {
+            "main" -> MainShell(tab = tab, onTabChange = { tab = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) })
+            "search" -> SearchPage(onBack = { pop() }, open = { push(it.name) })
+            else -> DemoPage(demo = Demo.valueOf(route), onBack = { pop() }, onSearch = { push("search") })
         }
     }
 }

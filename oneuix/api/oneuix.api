@@ -200,6 +200,10 @@ public final class io/github/oneuix/compose/layout/ComposableSingletons$OneuixTo
 	public final fun getLambda$-1213428405$oneuix_release ()Lkotlin/jvm/functions/Function3;
 }
 
+public final class io/github/oneuix/compose/layout/OneuixPageHostKt {
+	public static final fun OneuixPageHost (Ljava/util/List;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class io/github/oneuix/compose/layout/OneuixScaffoldKt {
 	public static final fun OneuixScaffold (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Ljava/lang/String;Landroidx/compose/ui/Alignment$Horizontal;ZZLkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
@@ -483,6 +487,7 @@ public final class io/github/oneuix/compose/theme/OneuixMotion {
 	public static final field PopupExitScaleMillis I
 	public static final field PopupFadeMillis I
 	public static final field PopupInitialScale F
+	public static final field PredictiveBackMinScale F
 	public static final field RecoilPressMillis I
 	public static final field RecoilReleaseMillis I
 	public static final field RecoilScaleButton F
@@ -490,6 +495,7 @@ public final class io/github/oneuix/compose/theme/OneuixMotion {
 	public static final field TooltipFadeMillis I
 	public final fun getElastic50 ()Landroidx/compose/animation/core/Easing;
 	public final fun getPageOpen ()Landroidx/compose/animation/core/Easing;
+	public final fun getPredictiveBack ()Landroidx/compose/animation/core/Easing;
 	public final fun getRecoilPress ()Landroidx/compose/animation/core/Easing;
 	public final fun getSineInOut33 ()Landroidx/compose/animation/core/Easing;
 	public final fun getSineOut70 ()Landroidx/compose/animation/core/Easing;

@@ -28,7 +28,7 @@
 
 | 分类 | 组件 |
 | --- | --- |
-| 页面 | `OneuixTheme`、`OneuixScaffold`、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixBottomBar`、`OneuixTabRow` |
+| 页面 | `OneuixTheme`、`OneuixScaffold`、`OneuixPageHost`（返回栈转场 + 预测性返回）、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixBottomBar`、`OneuixTabRow` |
 | 基础 | `OneuixButton`、`OneuixIconButton`、`OneuixCard`、`OneuixBadge`、`OneuixTooltipBox` |
 | 选择 | `OneuixSwitch`（可拖动）、`OneuixCheckbox`、`OneuixRadioButton`、`OneuixSlider`、`OneuixNumberPicker`、`OneuixColorPicker` |
 | 输入 | `OneuixTextField`、`OneuixSearchField`（带清除键）、`OneuixSearchBar`（工具栏搜索模式） |
@@ -79,6 +79,22 @@ dependencies {
   依赖写成 `com.github.Koch2333.Oneuix:oneuix:<标签或提交>`、`com.github.Koch2333.Oneuix:oneuix-preference:<标签或提交>`。
 - **本地 Maven**：在本仓库运行 `./gradlew publishToMavenLocal`，再在使用方仓库里加 `mavenLocal()`，坐标同上。
 - **工程内依赖**：`implementation(project(":oneuix"))`。
+
+### 预测性返回
+
+`OneuixPageHost` 的页面返回、`OneuixDialog`、`OneuixBottomSheet` 都支持 Android 14+ 的预测性返回手势：
+页面随手指滑出并露出下层页，对话框与底部面板随手势缩小，松手确认、取消回弹。需要在应用清单的 `<application>` 上加
+`android:enableOnBackInvokedCallback="true"`；更早的系统上行为与普通返回键一致。
+
+```kotlin
+var stack by rememberSaveable { mutableStateOf(listOf("home")) }
+OneuixPageHost(backStack = stack, onBack = { stack = stack.dropLast(1) }) { route ->
+    when (route) {
+        "home" -> HomePage(open = { stack = stack + it })
+        else -> DetailPage(route, onBack = { stack = stack.dropLast(1) })
+    }
+}
+```
 
 ### API 稳定性
 

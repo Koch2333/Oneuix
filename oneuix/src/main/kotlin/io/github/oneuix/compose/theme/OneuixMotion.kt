@@ -51,4 +51,10 @@ public object OneuixMotion {
 
     /** sesl_btn_check_to_on_* 共 26 帧 @60fps ≈ 433ms；列表勾选框 sesl_list_checkbox_* 133ms。 */
     public const val CheckboxMillis: Int = 433
+
+    // ---- 预测性返回 ----
+    /** 手势进度的映射曲线（Material 3 预测性返回规范的 cubic(0.1, 0.1, 0, 1)）。 */
+    public val PredictiveBack: Easing = CubicBezierEasing(0.1f, 0.1f, 0f, 1f)
+    /** 浮层在手势拉满时缩小到的比例（Material 预测性返回规范：90%）。 */
+    public const val PredictiveBackMinScale: Float = 0.9f
 }

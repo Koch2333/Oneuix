@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
@@ -78,6 +79,8 @@ public fun OneuixDialog(
     val bottom = configuration.screenWidthDp < 600 && configuration.screenHeightDp > configuration.screenWidthDp
     Dialog(onDismissRequest = { close {} }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         EdgeToEdgeDialogWindow()
+        // 预测性返回：手势中卡片随进度缩小，松手播放正常退场，取消则回弹
+        val back = rememberOverlayPredictiveBack(enabled = !closing) { close {} }
         Box(
             Modifier
                 .fillMaxSize()
@@ -93,6 +96,7 @@ public fun OneuixDialog(
                     // 手机竖屏只保留 10dp 内缩；宽屏限宽 380dp（sesl_dialog_width_with_small_screen）
                     .then(if (bottom) Modifier else Modifier.widthIn(max = 380.dp))
                     .fillMaxWidth()
+                    .predictiveBackScale({ back.value }, TransformOrigin(0.5f, if (bottom) 1f else 0.5f))
                     .graphicsLayer {
                         translationY = (1f - progress.value) * OneuixMotion.DialogTranslatePx
                         this.alpha = alpha.value

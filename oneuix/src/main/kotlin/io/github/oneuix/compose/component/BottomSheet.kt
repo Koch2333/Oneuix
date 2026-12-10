@@ -16,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
@@ -54,6 +55,7 @@ public fun OneuixBottomSheet(
     }
     Dialog(onDismissRequest = { close() }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         EdgeToEdgeDialogWindow()
+        val back = rememberOverlayPredictiveBack(enabled = !closing) { close() }
         Box(
             Modifier
                 .fillMaxSize()
@@ -65,6 +67,7 @@ public fun OneuixBottomSheet(
                     .widthIn(max = 640.dp)
                     .fillMaxWidth()
                     .onSizeChanged { height = it.height.coerceAtLeast(1) }
+                    .predictiveBackScale({ back.value }, TransformOrigin(0.5f, 1f))
                     .graphicsLayer {
                         translationY = drag.value + (1f - progress.value) * size.height * 0.2f
                         alpha = progress.value

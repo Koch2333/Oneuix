@@ -23,6 +23,8 @@ dependencies {
     api(libs.compose.foundation)
     api(libs.compose.material3)
     api(libs.compose.ui)
+    // PredictiveBackHandler（预测性返回）
+    implementation(libs.activity.compose)
     testImplementation(libs.junit)
 }
 
