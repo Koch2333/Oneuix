@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oneuix_cancel">Cancel</string>
+    <string name="oneuix_done">Done</string>
+    <string name="oneuix_back">Navigate up</string>
+    <string name="oneuix_search">Search</string>
+    <string name="oneuix_clear">Clear</string>
+    <string name="oneuix_color_swatch">Swatch</string>
+    <string name="oneuix_color_spectrum">Spectrum</string>
+    <string name="oneuix_color_brightness">Brightness</string>
+    <string name="oneuix_color_opacity">Opacity</string>
+    <string name="oneuix_color_current_new">Current · New</string>
+    <string name="oneuix_color_recent">Recently used colors</string>
+</resources>

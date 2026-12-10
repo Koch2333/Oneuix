@@ -1,5 +1,6 @@
 package io.github.oneuix.sample
 
+import androidx.compose.ui.res.stringResource
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -19,7 +20,7 @@ import io.github.oneuix.compose.component.OneuixNavItem
 import io.github.oneuix.compose.layout.OneuixPageHost
 import io.github.oneuix.compose.theme.OneuixTheme
 
-enum class ThemeMode(val label: String) { System("跟随系统"), Light("浅色"), Dark("深色") }
+enum class ThemeMode { System, Light, Dark }
 
 /** 示例结构对齐 miuix 的 example：底部导航分页 + 主页内联组件 + 单独演示页。 */
 class MainActivity : ComponentActivity() {
@@ -84,7 +85,7 @@ private fun MainShell(
             Crossfade(targetState = tab, animationSpec = tween(150), label = "tab") { page ->
                 tabs.SaveableStateProvider(page) {
                     when (page) {
-                        0 -> HomePage(open = open)
+                        0 -> HomePage(open = open, onAbout = onAbout)
                         1 -> ColorPage()
                         2 -> TextStylePage()
                         else -> SettingsPage(mode = mode, onModeChange = onModeChange, onAbout = onAbout)
@@ -94,10 +95,10 @@ private fun MainShell(
         }
         OneuixBottomNavigation(
             items = listOf(
-                OneuixNavItem("主页", icon = { Glyph(GlyphKind.Home) }),
-                OneuixNavItem("颜色", icon = { Glyph(GlyphKind.Palette) }),
-                OneuixNavItem("文字", icon = { Glyph(GlyphKind.Text) }),
-                OneuixNavItem("设置", icon = { Glyph(GlyphKind.Settings) }),
+                OneuixNavItem(stringResource(R.string.tab_home), icon = { Glyph(GlyphKind.Home) }),
+                OneuixNavItem(stringResource(R.string.tab_colors), icon = { Glyph(GlyphKind.Palette) }),
+                OneuixNavItem(stringResource(R.string.tab_text), icon = { Glyph(GlyphKind.Text) }),
+                OneuixNavItem(stringResource(R.string.settings), icon = { Glyph(GlyphKind.Settings) }),
             ),
             selectedIndex = tab,
             onSelect = onTabChange,

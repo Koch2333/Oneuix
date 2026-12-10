@@ -6,6 +6,7 @@ plugins {
 }
 android {
     namespace = "io.github.oneuix.preference"
+    resourcePrefix = "oneuix_"
     compileSdk = 35
     defaultConfig { minSdk = 23 }
     buildFeatures { compose = true }

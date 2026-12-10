@@ -1,5 +1,7 @@
 package io.github.oneuix.compose.component
 
+import androidx.compose.ui.res.stringResource
+import io.github.oneuix.compose.R
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
@@ -103,7 +105,7 @@ public fun OneuixSearchField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    hint: String = "搜索",
+    hint: String = stringResource(R.string.oneuix_search),
     onSearch: ((String) -> Unit)? = null,
     textSize: androidx.compose.ui.unit.TextUnit = 17.sp,
 ) {
@@ -140,12 +142,13 @@ public fun OneuixSearchField(
                 }
                 // 有内容时显示清除键（SeslSearchView 的 close button：24dp「×」，点按清空）
                 if (value.isNotEmpty()) {
+                    val clearLabel = stringResource(R.string.oneuix_clear)
                     Box(
                         Modifier
                             .size(36.dp)
                             .clip(CircleShape)
                             .oneuixClickable(role = Role.Button, recoil = OneuixRecoil.Button) { onValueChange("") }
-                            .semantics { contentDescription = "清除" },
+                            .semantics { contentDescription = clearLabel },
                         contentAlignment = Alignment.Center,
                     ) {
                         Canvas(Modifier.size(24.dp)) {

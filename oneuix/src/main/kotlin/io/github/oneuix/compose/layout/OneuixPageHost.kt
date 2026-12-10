@@ -39,7 +39,7 @@ public fun <T : Any> OneuixPageHost(
     modifier: Modifier = Modifier,
     content: @Composable (T) -> Unit,
 ) {
-    require(backStack.isNotEmpty()) { "backStack 不能为空" }
+    require(backStack.isNotEmpty()) { "backStack must not be empty" }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val holder = rememberSaveableStateHolder()
     val transitionState = remember { SeekableTransitionState(backStack) }

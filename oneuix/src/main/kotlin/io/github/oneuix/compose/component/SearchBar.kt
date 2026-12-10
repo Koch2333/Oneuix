@@ -1,5 +1,7 @@
 package io.github.oneuix.compose.component
 
+import androidx.compose.ui.res.stringResource
+import io.github.oneuix.compose.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
@@ -35,7 +37,7 @@ public fun OneuixSearchBar(
     onQueryChange: (String) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
-    hint: String = "搜索",
+    hint: String = stringResource(R.string.oneuix_search),
     onSearch: ((String) -> Unit)? = null,
     autoFocus: Boolean = true,
 ) {
@@ -52,7 +54,8 @@ public fun OneuixSearchBar(
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        OneuixIconButton(onClick = onClose, modifier = Modifier.semantics { contentDescription = "返回" }) {
+        val backLabel = stringResource(R.string.oneuix_back)
+        OneuixIconButton(onClick = onClose, modifier = Modifier.semantics { contentDescription = backLabel }) {
             Canvas(Modifier.size(24.dp)) {
                 val s = size.minDimension
                 val stroke = 2.dp.toPx()

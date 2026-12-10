@@ -1,5 +1,7 @@
 package io.github.oneuix.sample
 
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,7 +22,7 @@ fun SearchPage(onBack: () -> Unit, open: (Demo) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     val results = Demo.entries.filter { it.group.isNotEmpty() && (query.isBlank() || it.title.contains(query.trim(), ignoreCase = true)) }
     Column(Modifier.fillMaxSize().background(OneuixTheme.colors.background)) {
-        OneuixSearchBar(query, { query = it }, onClose = onBack, hint = "搜索演示页")
+        OneuixSearchBar(query, { query = it }, onClose = onBack, hint = stringResource(R.string.search_demos))
         val state = rememberLazyListState()
         LazyColumn(
             state = state,
@@ -35,7 +37,7 @@ fun SearchPage(onBack: () -> Unit, open: (Demo) -> Unit) {
             if (results.isEmpty()) {
                 item {
                     Text(
-                        "无结果",
+                        stringResource(R.string.no_results),
                         color = OneuixTheme.colors.onSurfaceVariant,
                         modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -43,7 +45,7 @@ fun SearchPage(onBack: () -> Unit, open: (Demo) -> Unit) {
                 }
             } else {
                 item {
-                    PreferenceGroup(title = if (query.isBlank()) "全部演示页" else "${results.size} 个结果") {
+                    PreferenceGroup(title = if (query.isBlank()) stringResource(R.string.all_demos) else pluralStringResource(R.plurals.n_results, results.size, results.size)) {
                         results.forEachIndexed { i, demo ->
                             if (i > 0) PreferenceDivider()
                             Preference(demo.title, summary = demo.group, onClick = { open(demo) })

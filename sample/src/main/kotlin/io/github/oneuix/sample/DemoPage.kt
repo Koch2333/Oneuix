@@ -1,5 +1,6 @@
 package io.github.oneuix.sample
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -31,8 +32,8 @@ fun DemoPage(demo: Demo, onBack: () -> Unit, onSearch: () -> Unit) {
     LaunchedEffect(refreshing) { if (refreshing) { delay(1500); refreshing = false } }
     Box(Modifier.fillMaxSize()) {
         OneuixScaffold(
-            title = demo.title,
-            subtitle = if (demo == Demo.TopAppBar) "下拉展开、上滑收起" else null,
+            title = demo.label(),
+            subtitle = if (demo == Demo.TopAppBar) stringResource(R.string.topappbar_subtitle) else null,
             collapsedByDefault = demo != Demo.TopAppBar,
             navigationIcon = { BackButton(onBack) },
             actions = { OneuixIconButton(onClick = onSearch) { Glyph(GlyphKind.Search) } },
@@ -63,14 +64,14 @@ fun DemoPage(demo: Demo, onBack: () -> Unit, onSearch: () -> Unit) {
 }
 
 private fun LazyListScope.topAppBarDemo() {
-    section("说明") {
-        Preference("展开", summary = "列表在顶部时继续下拉")
+    section(R.string.how_it_works) {
+        Preference(stringResource(R.string.expand), summary = stringResource(R.string.expand_summary))
         PreferenceDivider()
-        Preference("收起", summary = "上滑先收起顶栏，再滚动列表")
+        Preference(stringResource(R.string.collapse), summary = stringResource(R.string.collapse_summary))
         PreferenceDivider()
-        Preference("吸附", summary = "松手时按 0.5 阈值吸附到展开或收起")
+        Preference(stringResource(R.string.snap), summary = stringResource(R.string.snap_summary))
     }
-    items(12) { i -> PreferenceGroup { Preference("列表项 ${i + 1}") } }
+    items(12) { i -> PreferenceGroup { Preference(stringResource(R.string.item_n, i + 1)) } }
 }
 
 private fun LazyListScope.dialogDemo() = section("Dialog") {
@@ -78,47 +79,47 @@ private fun LazyListScope.dialogDemo() = section("Dialog") {
     var destructive by remember { mutableStateOf(false) }
     var three by remember { mutableStateOf(false) }
     var custom by remember { mutableStateOf(false) }
-    Preference("标题 + 正文 + 两个按钮", onClick = { simple = true })
+    Preference(stringResource(R.string.dialog_simple), onClick = { simple = true })
     PreferenceDivider()
-    Preference("破坏性操作", summary = "红色按钮", onClick = { destructive = true })
+    Preference(stringResource(R.string.dialog_destructive), summary = stringResource(R.string.dialog_destructive_summary), onClick = { destructive = true })
     PreferenceDivider()
-    Preference("三个按钮", summary = "按钮字号 16sp", onClick = { three = true })
+    Preference(stringResource(R.string.dialog_three), summary = stringResource(R.string.dialog_three_summary), onClick = { three = true })
     PreferenceDivider()
-    Preference("自定义内容", summary = "单选列表", onClick = { custom = true })
+    Preference(stringResource(R.string.dialog_custom), summary = stringResource(R.string.dialog_custom_summary), onClick = { custom = true })
     if (simple) OneuixDialog(
         onDismissRequest = { simple = false },
-        title = "允许访问位置信息？",
-        message = "应用将使用位置信息来提供附近的推荐内容。",
-        confirmText = "允许",
-        dismissText = "拒绝",
+        title = stringResource(R.string.location_title),
+        message = stringResource(R.string.location_message),
+        confirmText = stringResource(R.string.allow),
+        dismissText = stringResource(R.string.deny),
         onConfirm = {},
     )
     if (destructive) OneuixDialog(
         onDismissRequest = { destructive = false },
-        title = "删除 3 个项目？",
-        confirmText = "删除",
-        dismissText = "取消",
+        title = stringResource(R.string.delete_title),
+        confirmText = stringResource(R.string.delete),
+        dismissText = stringResource(R.string.cancel),
         destructive = true,
         onConfirm = {},
     )
     if (three) OneuixDialog(
         onDismissRequest = { three = false },
-        title = "保存更改？",
-        message = "你对此文档所做的更改尚未保存。",
+        title = stringResource(R.string.save_title),
+        message = stringResource(R.string.save_message),
         buttons = listOf(
-            OneuixDialogButton("取消") {},
-            OneuixDialogButton("放弃", destructive = true) {},
-            OneuixDialogButton("保存") {},
+            OneuixDialogButton(stringResource(R.string.cancel)) {},
+            OneuixDialogButton(stringResource(R.string.discard), destructive = true) {},
+            OneuixDialogButton(stringResource(R.string.save)) {},
         ),
     )
     if (custom) {
         var choice by remember { mutableStateOf(0) }
         OneuixDialog(
             onDismissRequest = { custom = false },
-            title = "屏幕超时",
-            buttons = listOf(OneuixDialogButton("取消") {}),
+            title = stringResource(R.string.screen_timeout),
+            buttons = listOf(OneuixDialogButton(stringResource(R.string.cancel)) {}),
         ) {
-            listOf("15 秒", "30 秒", "1 分钟", "2 分钟").forEachIndexed { i, label ->
+            listOf(stringResource(R.string.timeout_15s), stringResource(R.string.timeout_30s), stringResource(R.string.timeout_1m), stringResource(R.string.timeout_2m)).forEachIndexed { i, label ->
                 RadioPreference(label, choice == i, { choice = i })
             }
         }
@@ -127,36 +128,39 @@ private fun LazyListScope.dialogDemo() = section("Dialog") {
 
 private fun LazyListScope.bottomSheetDemo() = section("BottomSheet") {
     var sheet by remember { mutableStateOf(false) }
-    Preference("打开底部面板", summary = "向下拖动或点外部关闭", onClick = { sheet = true })
-    if (sheet) OneuixBottomSheet(onDismissRequest = { sheet = false }, title = "共享") {
-        listOf("复制链接", "快速共享", "附近设备", "保存到文件").forEach { Preference(it, onClick = { sheet = false }) }
+    Preference(stringResource(R.string.open_sheet), summary = stringResource(R.string.open_sheet_summary), onClick = { sheet = true })
+    if (sheet) OneuixBottomSheet(onDismissRequest = { sheet = false }, title = stringResource(R.string.share)) {
+        listOf(stringResource(R.string.copy_link), stringResource(R.string.quick_share), stringResource(R.string.nearby_devices), stringResource(R.string.save_to_files)).forEach { Preference(it, onClick = { sheet = false }) }
     }
 }
 
 private fun LazyListScope.snackbarDemo(state: OneuixSnackbarState) = section("Snackbar") {
-    Preference("仅文字", summary = "显示 2 秒", onClick = { state.show("已复制到剪贴板") })
+    val copied = stringResource(R.string.copied)
+    val deleted = stringResource(R.string.deleted_one)
+    val undo = stringResource(R.string.undo)
+    Preference(stringResource(R.string.text_only), summary = stringResource(R.string.shown_2s), onClick = { state.show(copied) })
     PreferenceDivider()
-    Preference("带操作按钮", summary = "显示 3.5 秒", onClick = { state.show("已删除 1 个项目", "撤销") {} })
+    Preference(stringResource(R.string.with_action), summary = stringResource(R.string.shown_3_5s), onClick = { state.show(deleted, undo) {} })
 }
 
 private fun LazyListScope.popupMenuDemo() = section("PopupMenu") {
     var menu by remember { mutableStateOf(false) }
     var sort by rememberSaveable { mutableStateOf(0) }
     Box {
-        Preference("弹出菜单", summary = "缩放 0.8→1 · 350ms", onClick = { menu = true })
+        Preference(stringResource(R.string.popup_menu), summary = stringResource(R.string.popup_menu_summary), onClick = { menu = true })
         OneuixPopupMenu(
             expanded = menu,
             onDismissRequest = { menu = false },
             items = listOf(
-                OneuixMenuItem("编辑") {},
-                OneuixMenuItem("共享", dividerAfter = true) {},
-                OneuixMenuItem("不可用", enabled = false) {},
-                OneuixMenuItem("设置") {},
+                OneuixMenuItem(stringResource(R.string.edit)) {},
+                OneuixMenuItem(stringResource(R.string.share), dividerAfter = true) {},
+                OneuixMenuItem(stringResource(R.string.disabled), enabled = false) {},
+                OneuixMenuItem(stringResource(R.string.settings)) {},
             ),
         )
     }
     PreferenceDivider()
-    DropdownPreference("排序方式", listOf("名称", "日期", "大小"), sort, { sort = it })
+    DropdownPreference(stringResource(R.string.sort_by), listOf(stringResource(R.string.sort_name), stringResource(R.string.sort_date), stringResource(R.string.sort_size)), sort, { sort = it })
 }
 
 private fun LazyListScope.sliderDemo() {
@@ -174,16 +178,16 @@ private fun LazyListScope.sliderDemo() {
     section("SliderPreference") {
         var v by rememberSaveable { mutableStateOf(0.45f) }
         var b by rememberSaveable { mutableStateOf(0.6f) }
-        SliderPreference("媒体音量", v, { v = it })
-        SliderPreference("亮度", b, { b = it }, thick = true, summary = "粗轨道样式")
+        SliderPreference(stringResource(R.string.media_volume), v, { v = it })
+        SliderPreference(stringResource(R.string.brightness), b, { b = it }, thick = true, summary = stringResource(R.string.thick_track))
     }
 }
 
 private fun LazyListScope.refreshList(refreshing: Boolean) {
     section("PullToRefresh") {
-        Preference("下拉刷新", summary = if (refreshing) "正在刷新…" else "在列表顶部下拉")
+        Preference(stringResource(R.string.pull_to_refresh), summary = if (refreshing) stringResource(R.string.refreshing) else stringResource(R.string.pull_hint))
     }
-    items(15) { i -> PreferenceGroup { Preference("列表项 ${i + 1}") } }
+    items(15) { i -> PreferenceGroup { Preference(stringResource(R.string.item_n, i + 1)) } }
 }
 
 private fun LazyListScope.preferencesDemo() {
@@ -191,55 +195,55 @@ private fun LazyListScope.preferencesDemo() {
         var visible by rememberSaveable { mutableStateOf(true) }
         AnimatedVisibility(visible, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             BannerPreference(
-                title = "软件更新可用",
-                summary = "新版本会带来更好的续航表现。",
+                title = stringResource(R.string.banner_title),
+                summary = stringResource(R.string.banner_summary),
                 onDismiss = { visible = false },
                 actions = {
-                    Text("稍后", modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
-                    Text("更新", modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
+                    Text(stringResource(R.string.later), modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
+                    Text(stringResource(R.string.update), modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
                 },
             )
         }
     }
     item(key = "switchbar") {
         var on by rememberSaveable { mutableStateOf(true) }
-        SwitchBarPreference("WLAN", on, { on = it }, summary = if (on) "已开启" else "已关闭")
+        SwitchBarPreference("WLAN", on, { on = it }, summary = if (on) stringResource(R.string.state_on) else stringResource(R.string.state_off))
     }
     section("SwitchPreference") {
         var a by rememberSaveable { mutableStateOf(true) }
         var b by rememberSaveable { mutableStateOf(false) }
-        SwitchPreference("普通开关", a, { a = it })
+        SwitchPreference(stringResource(R.string.basic_switch), a, { a = it })
         PreferenceDivider()
         SwitchPreference("Wi-Fi", b, { b = it }, summary = "Oneuix-Demo", summaryColor = OneuixTheme.colors.primary, onDetailClick = {})
         PreferenceDivider()
-        SwitchPreference("不可用", false, {}, enabled = false)
+        SwitchPreference(stringResource(R.string.disabled), false, {}, enabled = false)
     }
     section("CheckboxPreference") {
         var a by rememberSaveable { mutableStateOf(true) }
         var b by rememberSaveable { mutableStateOf(false) }
-        CheckboxPreference("自动同步", a, { a = it })
+        CheckboxPreference(stringResource(R.string.auto_sync), a, { a = it })
         PreferenceDivider()
-        CheckboxPreference("仅在 WLAN 下备份", b, { b = it })
+        CheckboxPreference(stringResource(R.string.backup_wlan), b, { b = it })
     }
     section("RadioPreference") {
         var s by rememberSaveable { mutableStateOf(1) }
-        listOf("标准", "高", "最高").forEachIndexed { i, label ->
+        listOf(stringResource(R.string.quality_standard), stringResource(R.string.quality_high), stringResource(R.string.quality_highest)).forEachIndexed { i, label ->
             if (i > 0) PreferenceDivider()
             RadioPreference(label, s == i, { s = i }, onDetailClick = if (i == 2) ({}) else null)
         }
     }
     section("DropdownPreference") {
         var f by rememberSaveable { mutableStateOf(1) }
-        DropdownPreference("字体大小", listOf("小", "默认", "大", "特大"), f, { f = it })
+        DropdownPreference(stringResource(R.string.font_size), listOf(stringResource(R.string.size_small), stringResource(R.string.size_default), stringResource(R.string.size_large), stringResource(R.string.size_xlarge)), f, { f = it })
     }
     section("SpinnerPreference") {
         var net by rememberSaveable { mutableStateOf(0) }
         SpinnerPreference(
-            "首选网络类型",
+            stringResource(R.string.network_type),
             listOf(
-                SpinnerEntry("5G / LTE / 3G / 2G", summary = "自动连接", icon = { Glyph(GlyphKind.Settings) }),
-                SpinnerEntry("LTE / 3G / 2G", summary = "更省电", icon = { Glyph(GlyphKind.Home) }),
-                SpinnerEntry("仅 3G", summary = "仅在信号差时使用", icon = { Glyph(GlyphKind.Text) }),
+                SpinnerEntry("5G / LTE / 3G / 2G", summary = stringResource(R.string.network_auto), icon = { Glyph(GlyphKind.Settings) }),
+                SpinnerEntry("LTE / 3G / 2G", summary = stringResource(R.string.network_saver), icon = { Glyph(GlyphKind.Home) }),
+                SpinnerEntry(stringResource(R.string.network_3g), summary = stringResource(R.string.network_3g_summary), icon = { Glyph(GlyphKind.Text) }),
             ),
             net,
             { net = it },
@@ -247,46 +251,46 @@ private fun LazyListScope.preferencesDemo() {
     }
     section("ListPreference") {
         var timeout by rememberSaveable { mutableStateOf(1) }
-        ListPreference("屏幕超时", listOf("15 秒", "30 秒", "1 分钟", "2 分钟", "5 分钟", "10 分钟"), timeout, { timeout = it })
+        ListPreference(stringResource(R.string.screen_timeout), listOf(stringResource(R.string.timeout_15s), stringResource(R.string.timeout_30s), stringResource(R.string.timeout_1m), stringResource(R.string.timeout_2m), stringResource(R.string.timeout_5m), stringResource(R.string.timeout_10m)), timeout, { timeout = it })
         PreferenceDivider()
         var mode by rememberSaveable { mutableStateOf(0) }
         ListPreference(
-            "电池模式",
-            listOf("优化", "省电", "性能"),
+            stringResource(R.string.battery_mode),
+            listOf(stringResource(R.string.battery_optimized), stringResource(R.string.battery_saver), stringResource(R.string.battery_performance)),
             mode,
             { mode = it },
-            summaries = listOf("兼顾性能与续航", "限制后台活动", "更高的亮度与刷新率"),
+            summaries = listOf(stringResource(R.string.battery_optimized_summary), stringResource(R.string.battery_saver_summary), stringResource(R.string.battery_performance_summary)),
         )
     }
     section("SegmentedButtonPreference") {
         var seg by rememberSaveable { mutableStateOf(0) }
-        SegmentedButtonPreference(listOf("跟随系统", "浅色", "深色"), seg, { seg = it })
+        SegmentedButtonPreference(listOf(stringResource(R.string.theme_system), stringResource(R.string.theme_light), stringResource(R.string.theme_dark)), seg, { seg = it })
     }
     section("SubHeader & TipLink") {
-        SubHeaderPreference("分组内小标题")
-        Preference("SIM 管理器")
+        SubHeaderPreference(stringResource(R.string.subheader))
+        Preference(stringResource(R.string.sim_manager))
         PreferenceDivider()
-        Preference("移动热点和网络共享")
-        TipLinkPreference("了解更多", onClick = {})
+        Preference(stringResource(R.string.hotspot))
+        TipLinkPreference(stringResource(R.string.learn_more), onClick = {})
     }
     item(key = "actions") {
-        ActionButtonsPreference(primary = ActionButton("恢复默认", onClick = {}), secondary = ActionButton("查看详情", onClick = {}))
+        ActionButtonsPreference(primary = ActionButton(stringResource(R.string.reset_default), onClick = {}), secondary = ActionButton(stringResource(R.string.view_details), onClick = {}))
     }
     item(key = "actions3") {
-        ActionButtonsPreference(listOf(ActionButton("打开", {}), ActionButton("停止", {}), ActionButton("卸载", {})))
+        ActionButtonsPreference(listOf(ActionButton(stringResource(R.string.open), {}), ActionButton(stringResource(R.string.stop), {}), ActionButton(stringResource(R.string.uninstall), {})))
     }
     item(key = "footer") {
-        FooterPreference(text = "FooterPreference：页面底部的说明文字。")
+        FooterPreference(text = stringResource(R.string.footer_demo))
     }
 }
 
 private fun LazyListScope.colorPickerDemo() {
-    section("对话框") {
+    section(R.string.dialog) {
         var color by remember { mutableStateOf(Color(0xFF3E91FF)) }
         var recent by remember { mutableStateOf(listOf<Color>()) }
         var open by remember { mutableStateOf(false) }
         Preference(
-            "选择颜色",
+            stringResource(R.string.choose_color),
             summary = "#%06X".format(color.toArgb() and 0xFFFFFF),
             onClick = { open = true },
             trailing = { Box(Modifier.size(28.dp).clip(CircleShape).background(color)) },
@@ -298,7 +302,7 @@ private fun LazyListScope.colorPickerDemo() {
             recentColors = recent,
         )
     }
-    section("内嵌") {
+    section(R.string.embedded) {
         Padded {
             var color by remember { mutableStateOf(Color(0xFFFC6E4F)) }
             OneuixColorPicker(color, { color = it }, Modifier.fillMaxWidth(), showOpacity = false)
@@ -310,17 +314,17 @@ private fun LazyListScope.colorPickerDemo() {
 private fun LazyListScope.switchDetailDemo() {
     item(key = "bar") {
         SwitchBarPreference(
-            if (detailSwitchChecked) "开" else "关",
+            if (detailSwitchChecked) stringResource(R.string.on_short) else stringResource(R.string.off_short),
             detailSwitchChecked,
             { detailSwitchChecked = it },
         )
     }
-    section("选项") {
+    section(R.string.options) {
         var sound by rememberSaveable { mutableStateOf(true) }
         var vibrate by rememberSaveable { mutableStateOf(false) }
-        SwitchPreference("声音", sound, { sound = it }, enabled = detailSwitchChecked)
+        SwitchPreference(stringResource(R.string.sound), sound, { sound = it }, enabled = detailSwitchChecked)
         PreferenceDivider()
-        SwitchPreference("振动", vibrate, { vibrate = it }, enabled = detailSwitchChecked)
+        SwitchPreference(stringResource(R.string.vibration), vibrate, { vibrate = it }, enabled = detailSwitchChecked)
     }
-    item(key = "footer") { FooterPreference("返回上一页后，一级页上的开关会显示这里的状态。") }
+    item(key = "footer") { FooterPreference(stringResource(R.string.switch_detail_footer)) }
 }

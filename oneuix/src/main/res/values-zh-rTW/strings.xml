@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="oneuix_cancel">取消</string>
+    <string name="oneuix_done">完成</string>
+    <string name="oneuix_back">返回</string>
+    <string name="oneuix_search">搜尋</string>
+    <string name="oneuix_clear">清除</string>
+    <string name="oneuix_color_swatch">色盤</string>
+    <string name="oneuix_color_spectrum">光譜</string>
+    <string name="oneuix_color_brightness">亮度</string>
+    <string name="oneuix_color_opacity">不透明度</string>
+    <string name="oneuix_color_current_new">目前 · 新</string>
+    <string name="oneuix_color_recent">最近使用的顏色</string>
+</resources>

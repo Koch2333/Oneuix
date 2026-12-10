@@ -1,5 +1,6 @@
 package io.github.oneuix.sample
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -19,7 +20,7 @@ import io.github.oneuix.preference.*
 fun ColorPage() {
     val c = OneuixTheme.colors
     val e = OneuixTheme.extras
-    TabPage(title = "颜色", subtitle = "当前主题的色值") {
+    TabPage(title = stringResource(R.string.tab_colors), subtitle = stringResource(R.string.colors_subtitle)) {
         section("ColorScheme") {
             ColorRow("primary", c.primary)
             ColorRow("background", c.background)
@@ -29,16 +30,16 @@ fun ColorPage() {
             ColorRow("outline", c.outline)
             ColorRow("outlineVariant", c.outlineVariant)
         }
-        section("Extras · 控件") {
+        section(R.string.extras_controls) {
             ColorRow("switchTrackOff", e.switchTrackOff)
             ColorRow("radioRing", e.radioRing)
             ColorRow("progressColor", e.progressColor)
             ColorRow("sliderInactiveTrack", e.sliderInactiveTrack)
-            ColorRow("ripple（按压高亮）", e.ripple)
+            ColorRow(stringResource(R.string.ripple_label), e.ripple)
             ColorRow("badge", e.badge)
             ColorRow("destructive", e.destructive)
         }
-        section("Extras · 表面") {
+        section(R.string.extras_surfaces) {
             ColorRow("popupBackground", e.popupBackground)
             ColorRow("tooltipBackground", e.tooltipBackground)
             ColorRow("bottomNavBackground", e.bottomNavBackground)
@@ -46,7 +47,7 @@ fun ColorPage() {
             ColorRow("searchField", e.searchField)
             ColorRow("sectionHeader", e.sectionHeader)
         }
-        section("Extras · 横幅") {
+        section(R.string.extras_banners) {
             ColorRow("bannerBackgroundLow", e.bannerBackgroundLow)
             ColorRow("bannerBackgroundMedium", e.bannerBackgroundMedium)
             ColorRow("bannerBackgroundHigh", e.bannerBackgroundHigh)
@@ -73,7 +74,7 @@ private fun ColorRow(name: String, color: Color) {
 @Composable
 fun TextStylePage() {
     val t = OneuixTheme.typography
-    TabPage(title = "文字", subtitle = "字号取自 SESL 资源") {
+    TabPage(title = stringResource(R.string.tab_text), subtitle = stringResource(R.string.text_subtitle)) {
         section("Typography") {
             StyleRow("displaySmall · 34sp", t.displaySmall)
             StyleRow("headlineMedium · 28sp", t.headlineMedium)
@@ -83,14 +84,14 @@ fun TextStylePage() {
             StyleRow("bodyMedium · 13sp", t.bodyMedium)
             StyleRow("labelLarge · 15sp", t.labelLarge)
         }
-        section("用途") {
-            Preference("列表主文", summary = "sesl_list_primary_text_size 17sp")
+        section(R.string.usage) {
+            Preference(stringResource(R.string.usage_list_title), summary = "sesl_list_primary_text_size 17sp")
             PreferenceDivider()
-            Preference("列表说明 / 分组标题", summary = "13sp")
+            Preference(stringResource(R.string.usage_list_summary), summary = "13sp")
             PreferenceDivider()
-            Preference("对话框", summary = "标题 17sp · 正文 14sp · 按钮 18sp")
+            Preference(stringResource(R.string.dialog), summary = stringResource(R.string.usage_dialog_summary))
             PreferenceDivider()
-            Preference("展开大标题", summary = "34sp，有副标题时 30sp")
+            Preference(stringResource(R.string.usage_expanded_title), summary = stringResource(R.string.usage_expanded_title_summary))
         }
     }
 }
@@ -98,36 +99,43 @@ fun TextStylePage() {
 @Composable
 private fun StyleRow(label: String, style: TextStyle) {
     Column(Modifier.fillMaxWidth().padding(horizontal = OneuixTheme.dimensions.rowPaddingStart, vertical = 12.dp)) {
-        Text("一加二 Oneuix", style = style, color = OneuixTheme.colors.onSurface, maxLines = 1)
+        Text(stringResource(R.string.type_specimen), style = style, color = OneuixTheme.colors.onSurface, maxLines = 1)
         Text(label, style = OneuixTheme.typography.bodyMedium, color = OneuixTheme.colors.onSurfaceVariant)
     }
 }
 
 @Composable
 fun SettingsPage(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit, onAbout: () -> Unit) {
-    TabPage(title = "设置") {
-        section("外观") {
+    // 跟随系统时，单选项显示系统当前实际使用的浅色 / 深色
+    val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+    val dark = when (mode) {
+        ThemeMode.System -> systemDark
+        ThemeMode.Light -> false
+        ThemeMode.Dark -> true
+    }
+    TabPage(title = stringResource(R.string.settings)) {
+        section(R.string.appearance) {
             ThemeSelectPreference(
                 options = listOf(
-                    ThemeOption("浅色", mode == ThemeMode.Light, { onModeChange(ThemeMode.Light) }) { ThemePreviewMock(dark = false) },
-                    ThemeOption("深色", mode == ThemeMode.Dark, { onModeChange(ThemeMode.Dark) }) { ThemePreviewMock(dark = true) },
+                    ThemeOption(stringResource(R.string.theme_light), !dark, { onModeChange(ThemeMode.Light) }) { ThemePreviewMock(dark = false) },
+                    ThemeOption(stringResource(R.string.theme_dark), dark, { onModeChange(ThemeMode.Dark) }) { ThemePreviewMock(dark = true) },
                 ),
             )
             PreferenceDivider()
             SwitchPreference(
-                "跟随系统",
+                stringResource(R.string.theme_system),
                 mode == ThemeMode.System,
                 { onModeChange(if (it) ThemeMode.System else ThemeMode.Light) },
-                summary = "根据系统深色模式自动切换",
+                summary = stringResource(R.string.follow_system_summary),
             )
         }
-        section("关于") {
-            Preference("关于 Oneuix 示例", summary = "版本、更新与开源许可", onClick = onAbout)
+        section(R.string.about) {
+            Preference(stringResource(R.string.about_app), summary = stringResource(R.string.about_app_summary), onClick = onAbout)
             PreferenceDivider()
-            Preference("参考", summary = "Samsung One UI 设计文档 · compose-miuix-ui/miuix")
+            Preference(stringResource(R.string.references), summary = stringResource(R.string.references_summary))
         }
         item(key = "footer") {
-            FooterPreference(text = "尺寸、颜色与动效取自 One UI 8 系统应用的解包资源；独立社区项目，与 Samsung 无隶属关系。")
+            FooterPreference(text = stringResource(R.string.settings_footer))
         }
     }
 }

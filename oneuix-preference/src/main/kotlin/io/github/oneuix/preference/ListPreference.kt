@@ -1,5 +1,6 @@
 package io.github.oneuix.preference
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -78,7 +79,7 @@ public fun ListPreference(
     dialogTitle: String = title,
     summaries: List<String?>? = null,
     enabled: Boolean = true,
-    dismissText: String = "取消",
+    dismissText: String = stringResource(io.github.oneuix.compose.R.string.oneuix_cancel),
 ) {
     var open by remember { mutableStateOf(false) }
     PreferenceRow(

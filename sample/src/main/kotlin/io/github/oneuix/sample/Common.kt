@@ -1,5 +1,7 @@
 package io.github.oneuix.sample
 
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -100,6 +102,11 @@ fun PageList(insets: PaddingValues, content: LazyListScope.() -> Unit) {
 /** 一个"小标题 + 卡片"分组，对应 miuix example 的 xxxSection()。 */
 fun LazyListScope.section(title: String?, content: @Composable ColumnScope.() -> Unit) {
     item(key = title ?: content.hashCode()) { PreferenceGroup(title = title, content = content) }
+}
+
+/** 标题来自字符串资源的分组。 */
+fun LazyListScope.section(@StringRes title: Int, content: @Composable ColumnScope.() -> Unit) {
+    item(key = "res:$title") { PreferenceGroup(title = stringResource(title), content = content) }
 }
 
 /** 卡片内放非行式内容时的内边距。 */

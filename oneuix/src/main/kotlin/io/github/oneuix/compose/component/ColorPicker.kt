@@ -29,6 +29,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import io.github.oneuix.compose.R
 import kotlin.math.roundToInt
 
 /**
@@ -69,7 +71,7 @@ public fun OneuixColorPicker(
     val current = hsvToColor(hsv, alpha)
 
     Column(modifier.widthIn(max = 320.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        OneuixTabRow(listOf("色板", "光谱"), tab, { tab = it })
+        OneuixTabRow(listOf(stringResource(R.string.oneuix_color_swatch), stringResource(R.string.oneuix_color_spectrum)), tab, { tab = it })
         Spacer(Modifier.height(16.dp))
         Box(Modifier.height(277.dp), contentAlignment = Alignment.Center) {
             if (tab == 0) {
@@ -80,7 +82,7 @@ public fun OneuixColorPicker(
         }
         Spacer(Modifier.height(24.dp))
         PickerSeekBar(
-            label = "亮度",
+            label = stringResource(R.string.oneuix_color_brightness),
             value = hsv[2],
             brush = { Brush.horizontalGradient(listOf(Color.Black, hsvToColor(floatArrayOf(hsv[0], hsv[1], 1f), 1f))) },
             onValueChange = { emit(floatArrayOf(hsv[0], hsv[1], it)) },
@@ -88,7 +90,7 @@ public fun OneuixColorPicker(
         if (showOpacity) {
             Spacer(Modifier.height(18.dp))
             PickerSeekBar(
-                label = "不透明度",
+                label = stringResource(R.string.oneuix_color_opacity),
                 value = alpha,
                 checker = true,
                 brush = { Brush.horizontalGradient(listOf(current.copy(alpha = 0f), current.copy(alpha = 1f))) },
@@ -119,8 +121,8 @@ public fun OneuixColorPickerDialog(
         onDismissRequest = onDismissRequest,
         title = title,
         buttons = listOf(
-            OneuixDialogButton("取消") { onDismissRequest() },
-            OneuixDialogButton("完成") { onColorSelected(picked); onDismissRequest() },
+            OneuixDialogButton(stringResource(R.string.oneuix_cancel)) { onDismissRequest() },
+            OneuixDialogButton(stringResource(R.string.oneuix_done)) { onColorSelected(picked); onDismissRequest() },
         ),
     ) {
         OneuixColorPicker(
@@ -163,12 +165,13 @@ private fun SwatchView(current: Color, onPick: (Color) -> Unit) {
         val r = (p.y / size.height * SwatchRows).toInt().coerceIn(0, SwatchRows - 1)
         if (selected != c to r) { selected = c to r; onPick(swatchColor(c, r)) }
     }
+    val swatchLabel = stringResource(R.string.oneuix_color_swatch)
     Canvas(
         Modifier
             .size(265.dp, 277.dp)
             .clip(RoundedCornerShape(4.dp))
             .border(1.dp, strokeColor, RoundedCornerShape(4.dp))
-            .semantics { contentDescription = "色板" }
+            .semantics { contentDescription = swatchLabel }
             .pointerInput(Unit) { detectTapGestures { pick(Size(size.width.toFloat(), size.height.toFloat()), it) } }
             .pointerInput(Unit) {
                 detectDragGestures(onDragStart = { pick(Size(size.width.toFloat(), size.height.toFloat()), it) }) { change, _ ->
@@ -211,12 +214,13 @@ private fun SpectrumView(hsv: FloatArray, onPick: (hue: Float, sat: Float) -> Un
     val hues = remember { List(7) { hsvToColor(floatArrayOf(it * 60f % 360f, 1f, 1f), 1f) } }
     fun pick(w: Float, h: Float, p: Offset) =
         onPick((p.x / w).coerceIn(0f, 1f) * 359.9f, 1f - (p.y / h).coerceIn(0f, 1f))
+    val spectrumLabel = stringResource(R.string.oneuix_color_spectrum)
     Canvas(
         Modifier
             .size(289.dp, 264.dp)
             .clip(RoundedCornerShape(4.dp))
             .border(1.dp, strokeColor, RoundedCornerShape(4.dp))
-            .semantics { contentDescription = "光谱" }
+            .semantics { contentDescription = spectrumLabel }
             .pointerInput(Unit) { detectTapGestures { pick(size.width.toFloat(), size.height.toFloat(), it) } }
             .pointerInput(Unit) {
                 detectDragGestures(onDragStart = { pick(size.width.toFloat(), size.height.toFloat(), it) }) { change, _ ->
@@ -322,7 +326,7 @@ private fun SelectedColors(old: Color, new: Color, withAlpha: Boolean) {
         }
         Spacer(Modifier.width(12.dp))
         Column {
-            Text("当前 · 新", fontSize = 12.sp, color = textColor)
+            Text(stringResource(R.string.oneuix_color_current_new), fontSize = 12.sp, color = textColor)
             Text(new.toHex(withAlpha), fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface)
         }
         Spacer(Modifier.weight(1f))
@@ -342,7 +346,7 @@ private fun RecentColors(colors: List<Color>, onPick: (Color) -> Unit) {
     val dark = isSystemInDarkTheme()
     Column(Modifier.fillMaxWidth()) {
         Text(
-            "最近使用的颜色",
+            stringResource(R.string.oneuix_color_recent),
             fontSize = 12.sp,
             color = if (dark) Color(0x42FAFAFF) else Color(0xFF979797), // used_color_text_color_*
         )

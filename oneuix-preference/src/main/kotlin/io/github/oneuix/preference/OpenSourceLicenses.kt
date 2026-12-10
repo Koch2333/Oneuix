@@ -1,5 +1,6 @@
 package io.github.oneuix.preference
 
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -66,11 +67,11 @@ public data class OpenSourceLibrary(
 public fun OpenSourceLicensesPage(
     libraries: List<OpenSourceLibrary>,
     modifier: Modifier = Modifier,
-    title: String = "开源许可",
+    title: String = stringResource(R.string.oneuix_open_source_licenses),
     navigationIcon: (@Composable () -> Unit)? = null,
     footer: String? = null,
-    confirmText: String = "确定",
-    websiteText: String = "访问网站",
+    confirmText: String = stringResource(R.string.oneuix_ok),
+    websiteText: String = stringResource(R.string.oneuix_visit_website),
 ) {
     var opened by rememberSaveable { mutableStateOf(-1) }
     OneuixScaffold(

@@ -1,90 +1,103 @@
 # Oneuix
 
-面向 Android 的 One UI 风格 Jetpack Compose 组件库。当前版本 **0.1.0**（0.x 阶段，API 仍可能调整），以 `io.github.oneuix` 为 groupId 发布 AAR，见[使用](#使用)。
+**English** | [简体中文](README.zh-CN.md)
 
-独立社区项目，与 Samsung 无隶属关系。不包含 Samsung 字体、图标或其他专有素材，也不声称像素级复刻任何特定 One UI 版本。
-尺寸与颜色基线来自对 **One UI 8 / Android 16 系统应用**（`com.android.settings` 16、`com.android.systemui` 16）的静态解包，
-见 [docs/apk-baseline.md](docs/apk-baseline.md)、[docs/design-tokens.md](docs/design-tokens.md)、[docs/component-catalog.md](docs/component-catalog.md)，逐项取值出处登记在 [docs/provenance.md](docs/provenance.md)。
+A One UI-style Jetpack Compose component library for Android. Current version: **0.1.0** (0.x, so the API may still change). AARs are published under the `io.github.oneuix` groupId; see [Usage](#usage).
 
-## 截图
+Oneuix is an independent community project and is not affiliated with Samsung. It contains no Samsung fonts, icons or other proprietary assets, and it does not claim to be a pixel-perfect copy of any particular One UI version.
+Its sizes and colors come from statically unpacking **One UI 8 / Android 16 system apps** (`com.android.settings` 16, `com.android.systemui` 16);
+see [docs/apk-baseline.md](docs/apk-baseline.md), [docs/design-tokens.md](docs/design-tokens.md) and [docs/component-catalog.md](docs/component-catalog.md). The source of every value is recorded in [docs/provenance.md](docs/provenance.md). (The docs are in Chinese.)
 
-示例应用（`sample`）在模拟器（API 36）上的截图。
+## Screenshots
 
-| 主页 | 开关与勾选框 | 对话框 |
+The sample app (`sample`) running on an emulator (API 36).
+
+| Home | Switches and checkboxes | Dialog |
 | :---: | :---: | :---: |
-| <img src="docs/images/home.png" width="260" alt="主页：居中大标题、搜索框与基础列表"> | <img src="docs/images/controls.png" width="260" alt="收起的标题栏，开关与勾选框分组"> | <img src="docs/images/dialog.png" width="260" alt="贴底弹出的对话框"> |
-| **颜色选择器** | **带图标与说明的下拉** | **深色模式** |
-| <img src="docs/images/colorpicker.png" width="260" alt="颜色选择器对话框：色板、亮度与不透明度滑条"> | <img src="docs/images/spinner.png" width="260" alt="SpinnerPreference 弹出菜单"> | <img src="docs/images/dark-prefs.png" width="260" alt="深色模式下的设置组件页"> |
+| <img src="docs/images/home.png" width="260" alt="Home: centered large title, search field and basic list"> | <img src="docs/images/controls.png" width="260" alt="Collapsed app bar with switch and checkbox groups"> | <img src="docs/images/dialog.png" width="260" alt="Bottom-anchored dialog"> |
+| **Color picker** | **Spinner with icons and summaries** | **Dark mode** |
+| <img src="docs/images/colorpicker.png" width="260" alt="Color picker dialog: swatch, brightness and opacity bars"> | <img src="docs/images/spinner.png" width="260" alt="SpinnerPreference popup"> | <img src="docs/images/dark-prefs.png" width="260" alt="Preference demo page in dark mode"> |
 
-## 模块
+## Download the sample app
 
-| 模块 | 内容 |
+- **Releases:** `oneuix-sample-v*.apk` on [GitHub Releases](https://github.com/Koch2333/Oneuix/releases), built automatically by `.github/workflows/release.yml` whenever a `v*` tag is pushed. The sample's About page checks the latest release and offers the update.
+- **Development builds:** every CI run in [Actions](https://github.com/Koch2333/Oneuix/actions/workflows/ci.yml) uploads an `oneuix-sample-<commit>` artifact containing the release and debug APKs. Artifacts are kept for 30 days, and you need to be signed in to GitHub to download them.
+
+## Modules
+
+| Module | Contents |
 | --- | --- |
-| `oneuix` | 主题与动效 token、页面骨架与折叠大标题、基础组件（见下表） |
-| `oneuix-preference` | 设置页组件：分组、各类设置项、页面开关条、提示卡、说明段等 |
-| `sample` | 组件演示应用（组织方式参照 miuix 的 example）：底部导航「主页 / 颜色 / 文字 / 设置」，主页内联展示各组件，复杂组件进独立演示页 |
+| `oneuix` | Theme and motion tokens, page scaffold with collapsing large title, basic components (see below) |
+| `oneuix-preference` | Settings components: groups, preference rows, the page switch bar, banners, footers and more |
+| `sample` | Demo app, organized like miuix's example: bottom navigation (Home / Colors / Text / Settings), components shown inline on Home, larger ones on their own demo pages |
 
-### oneuix 组件
+### oneuix components
 
-| 分类 | 组件 |
+| Category | Components |
 | --- | --- |
-| 页面 | `OneuixTheme`、`OneuixScaffold`、`OneuixPageHost`（返回栈转场 + 预测性返回）、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixBottomBar`、`OneuixTabRow`、`OneuixAboutPage` + `OneuixAboutLink`（"关于应用"页，带检查更新状态） |
-| 基础 | `OneuixButton`、`OneuixIconButton`、`OneuixCard`、`OneuixBadge`、`OneuixTooltipBox` |
-| 选择 | `OneuixSwitch`（可拖动）、`OneuixCheckbox`、`OneuixRadioButton`、`OneuixSlider`、`OneuixNumberPicker`、`OneuixColorPicker` |
-| 输入 | `OneuixTextField`、`OneuixSearchField`（带清除键）、`OneuixSearchBar`（工具栏搜索模式） |
-| 浮层 | `OneuixDialog`、`OneuixColorPickerDialog`、`OneuixBottomSheet`、`OneuixPopupMenu`、`OneuixSnackbarHost` |
-| 反馈 | `OneuixCircularProgressIndicator`、`OneuixLinearProgressIndicator`、`OneuixPullToRefresh`、`Modifier.oneuixScrollbar` |
-| 交互 | `Modifier.oneuixClickable / oneuixToggleable / oneuixSelectable`：One UI 按压高亮 + 回弹缩放 |
+| Pages | `OneuixTheme`, `OneuixScaffold`, `OneuixPageHost` (back-stack transitions + predictive back), `OneuixTopAppBar` (centered large title that expands on pull and collapses on scroll), `OneuixBottomNavigation`, `OneuixBottomBar`, `OneuixTabRow`, `OneuixAboutPage` + `OneuixAboutLink` ("About app" page with update status) |
+| Basics | `OneuixButton`, `OneuixIconButton`, `OneuixCard`, `OneuixBadge`, `OneuixTooltipBox` |
+| Selection | `OneuixSwitch` (draggable), `OneuixCheckbox`, `OneuixRadioButton`, `OneuixSlider`, `OneuixNumberPicker`, `OneuixColorPicker` |
+| Input | `OneuixTextField`, `OneuixSearchField` (with clear button), `OneuixSearchBar` (toolbar search mode) |
+| Overlays | `OneuixDialog`, `OneuixColorPickerDialog`, `OneuixBottomSheet`, `OneuixPopupMenu`, `OneuixSnackbarHost` |
+| Feedback | `OneuixCircularProgressIndicator`, `OneuixLinearProgressIndicator`, `OneuixPullToRefresh`, `Modifier.oneuixScrollbar` |
+| Interaction | `Modifier.oneuixClickable / oneuixToggleable / oneuixSelectable`: One UI press highlight + recoil scale |
 
-### oneuix-preference 组件
+### oneuix-preference components
 
-`PreferenceGroup`、`PreferenceHeader`、`SubHeaderPreference`、`PreferenceDivider`、`Preference`、`SwitchPreference`、`SwitchBarPreference`、
-`CheckboxPreference`、`RadioPreference`、`DropdownPreference`、`SpinnerPreference`（选项带图标与说明）、`ListPreference`（对话框单选）、`SliderPreference`、`SegmentedButtonPreference`、`ThemeSelectPreference`、
-`ActionButtonsPreference`、`BannerPreference`、`TipLinkPreference`、`FooterPreference`，以及整页的 `OpenSourceLicensesPage`（开源许可列表 + 许可文本对话框，`OpenSourceLibrary.apache2 / mit` 生成常见声明）。
+`PreferenceGroup`, `PreferenceHeader`, `SubHeaderPreference`, `PreferenceDivider`, `Preference`, `SwitchPreference`, `SwitchBarPreference`,
+`CheckboxPreference`, `RadioPreference`, `DropdownPreference`, `SpinnerPreference` (entries with icons and summaries), `ListPreference` (single choice in a dialog), `SliderPreference`, `SegmentedButtonPreference`, `ThemeSelectPreference`,
+`ActionButtonsPreference`, `BannerPreference`, `TipLinkPreference` and `FooterPreference`, plus the full-page `OpenSourceLicensesPage` (license list with a license-text dialog; `OpenSourceLibrary.apache2 / mit` generate the common notices).
 
-动效时长与曲线集中在 `OneuixMotion`（页面切换 450ms、按压 100ms / 回弹 350ms、对话框、弹出菜单、提示等），取自解包的 SESL `anim` / `interpolator` 资源。
-设计依据见 [docs/architecture.md](docs/architecture.md)。
+### Localization
 
-## 环境与构建
+The library's few built-in strings (the dialog's Cancel / Done, search hints, color picker labels, the licenses page title and so on) are Android string resources.
+English is the default, with Simplified Chinese (`zh-rCN`) and Traditional Chinese (`zh-rTW`, `zh-rHK`) translations; they follow the system or per-app language, and every such parameter can also be passed explicitly.
+All resource names start with `oneuix_` (enforced by `resourcePrefix`), so they won't clash with your app's resources. The sample app ships English and Simplified Chinese and declares them for Android 13+'s per-app language setting.
 
-- JDK 17 或 21
-- Android SDK Platform 35（最低运行版本 API 23）
-- Gradle 8.14.3，由 Wrapper 管理
+Motion durations and curves live in `OneuixMotion` (450ms page transitions, 100ms press / 350ms recoil, dialogs, popups, tooltips and more), taken from the unpacked SESL `anim` / `interpolator` resources.
+For the design rationale, see [docs/architecture.md](docs/architecture.md).
+
+## Requirements and building
+
+- JDK 17 or 21
+- Android SDK Platform 35 (minimum runtime API 23)
+- Gradle 8.14.3, via the wrapper
 - Android Gradle Plugin 8.11.1 / Kotlin 2.2.10 / Compose BOM 2025.02.00
 
-使用 Android Studio 打开根目录并同步。通过 Android Studio 设置 SDK 路径，或在未提交的 `local.properties` 中配置 `sdk.dir`。
+Open the root directory in Android Studio and sync. Set the SDK path in Android Studio, or set `sdk.dir` in an uncommitted `local.properties`.
 
 ```powershell
 .\gradlew.bat :sample:assembleDebug :oneuix:testDebugUnitTest :sample:lintDebug
 ```
 
-示例 APK：`sample/build/outputs/apk/debug/sample-debug.apk`。
+The sample APK is at `sample/build/outputs/apk/debug/sample-debug.apk`. `:sample:assembleRelease` produces an R8-shrunk release APK, signed with the debug key when no signing config is provided.
 
-## 使用
+## Usage
 
-### 依赖
+### Dependencies
 
-两个模块以 AAR 发布，`oneuix-preference` 会自动带上 `oneuix`：
+Both modules are published as AARs; `oneuix-preference` pulls in `oneuix` automatically:
 
 ```kotlin
 dependencies {
     implementation("io.github.oneuix:oneuix:0.1.0")
-    implementation("io.github.oneuix:oneuix-preference:0.1.0") // 设置页组件，按需
+    implementation("io.github.oneuix:oneuix-preference:0.1.0") // settings components, optional
 }
 ```
 
-尚未上传 Maven Central 之前，可以先用以下任一方式：
+Until the artifacts are on Maven Central, you can use any of these:
 
-- **JitPack**：在 `settings.gradle.kts` 的仓库里加 `maven("https://jitpack.io")`，
-  依赖写成 `com.github.Koch2333.Oneuix:oneuix:<标签或提交>`、`com.github.Koch2333.Oneuix:oneuix-preference:<标签或提交>`。
-- **本地 Maven**：在本仓库运行 `./gradlew publishToMavenLocal`，再在使用方仓库里加 `mavenLocal()`，坐标同上。
-- **工程内依赖**：`implementation(project(":oneuix"))`。
+- **JitPack:** add `maven("https://jitpack.io")` to the repositories in `settings.gradle.kts`,
+  then depend on `com.github.Koch2333.Oneuix:oneuix:<tag or commit>` and `com.github.Koch2333.Oneuix:oneuix-preference:<tag or commit>`.
+- **Local Maven:** run `./gradlew publishToMavenLocal` in this repository, add `mavenLocal()` in the consuming project, and use the coordinates above.
+- **Project dependency:** `implementation(project(":oneuix"))`.
 
-### 预测性返回
+### Predictive back
 
-`OneuixPageHost` 的页面返回、`OneuixDialog`、`OneuixBottomSheet` 都支持 Android 14+ 的预测性返回手势：
-页面随手指滑出并露出下层页，对话框与底部面板随手势缩小，松手确认、取消回弹。需要在应用清单的 `<application>` 上加
-`android:enableOnBackInvokedCallback="true"`；更早的系统上行为与普通返回键一致。
+Page pops in `OneuixPageHost`, `OneuixDialog` and `OneuixBottomSheet` all support Android 14+'s predictive back gesture:
+the page slides out with your finger to reveal the one below, and dialogs and bottom sheets shrink with the gesture. Releasing commits the back; cancelling springs back. Add
+`android:enableOnBackInvokedCallback="true"` to the `<application>` element in your manifest; on older systems it behaves like a normal back press.
 
 ```kotlin
 var stack by rememberSaveable { mutableStateOf(listOf("home")) }
@@ -96,22 +109,22 @@ OneuixPageHost(backStack = stack, onBack = { stack = stack.dropLast(1) }) { rout
 }
 ```
 
-### API 稳定性
+### API stability
 
-两个库模块都开启了 Kotlin explicit API 模式，公开 API 的快照保存在 `oneuix/api/oneuix.api` 与 `oneuix-preference/api/oneuix-preference.api`。
-CI 会运行 `apiCheck`，改动公开 API 后需执行 `./gradlew apiDump` 并一起提交，让每次 API 变化都在评审里可见。
-0.x 版本之间仍可能有不兼容变更，会在发布说明中写明。
+Both library modules use Kotlin's explicit API mode, and snapshots of the public API are kept in `oneuix/api/oneuix.api` and `oneuix-preference/api/oneuix-preference.api`.
+CI runs `apiCheck`; after changing the public API, run `./gradlew apiDump` and commit the result so every API change is visible in review.
+0.x releases may still contain breaking changes, which will be noted in the release notes.
 
-### 发布（维护者）
+### Releasing (maintainers)
 
-1. 修改 `gradle.properties` 中的 `VERSION_NAME`，提交。
-2. 推送同名标签，例如 `git tag v0.1.0 && git push origin v0.1.0`。
-3. `.github/workflows/publish.yml` 会把构件上传到 Central Portal，在 [central.sonatype.com](https://central.sonatype.com) 的 Deployments 中确认后发布。
-   需要先在仓库 Secrets 配置 `MAVEN_CENTRAL_USERNAME`、`MAVEN_CENTRAL_PASSWORD`（Portal 的 user token）、`SIGNING_KEY`、`SIGNING_KEY_PASSWORD`（GPG 私钥）。
-   使用 `io.github.oneuix` 作为 groupId 需要先在 Central Portal 验证该命名空间（对应 GitHub 组织 `oneuix`）。
+1. Update `VERSION_NAME` in `gradle.properties` and commit.
+2. Push a matching tag, e.g. `git tag v0.1.0 && git push origin v0.1.0`.
+3. `.github/workflows/release.yml` builds the sample APK and creates the GitHub Release; `.github/workflows/publish.yml` uploads the artifacts to the Central Portal, where you confirm the deployment under Deployments at [central.sonatype.com](https://central.sonatype.com).
+   First configure the repository secrets `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` (a Portal user token), and `SIGNING_KEY` and `SIGNING_KEY_PASSWORD` (a GPG private key).
+   Using `io.github.oneuix` as the groupId requires verifying that namespace in the Central Portal first (it corresponds to the GitHub organization `oneuix`).
+   To sign the sample APK with a stable key, also set `SAMPLE_KEYSTORE_BASE64`, `SAMPLE_KEYSTORE_PASSWORD`, `SAMPLE_KEY_ALIAS` and `SAMPLE_KEY_PASSWORD`.
 
-### 示例
-
+### Example
 
 ```kotlin
 import androidx.compose.foundation.layout.padding
@@ -128,21 +141,21 @@ fun Settings() {
     var enabled by rememberSaveable { mutableStateOf(true) }
     var volume by rememberSaveable { mutableStateOf(0.4f) }
     OneuixTheme {
-        OneuixScaffold(title = "设置") { padding ->
+        OneuixScaffold(title = "Settings") { padding ->
             LazyColumn(Modifier.padding(padding)) {
                 item {
-                    SwitchBarPreference("WLAN", enabled, { enabled = it }, summary = "已连接")
+                    SwitchBarPreference("Wi-Fi", enabled, { enabled = it }, summary = "Connected")
                 }
                 item {
-                    PreferenceGroup(title = "通知") {
+                    PreferenceGroup(title = "Notifications") {
                         SwitchPreference(
-                            title = "允许通知",
+                            title = "Allow notifications",
                             checked = enabled,
                             onCheckedChange = { enabled = it },
                         )
                         PreferenceDivider()
                         SliderPreference(
-                            title = "媒体音量",
+                            title = "Media volume",
                             value = volume,
                             onValueChange = { volume = it },
                         )
@@ -154,43 +167,44 @@ fun Settings() {
 }
 ```
 
-组件状态由调用方持有。`SwitchPreference` 与 `SwitchBarPreference` 由整行提供唯一的开关语义，内部开关不创建第二个可点击入口。
-设置项不固定高度，允许长文本与大字号换行（实测基线为最小 56dp）。
+Component state is owned by the caller. `SwitchPreference` and `SwitchBarPreference` expose a single switch semantics on the whole row; the inner switch does not create a second clickable target.
+Preference rows have no fixed height, so long text and large font sizes wrap (the measured baseline is a 56dp minimum).
 
-## 尺寸与颜色基线
+## Size and color baseline
 
-- 设置项：最小高 56dp、行内边距 12dp/2dp、图标 36dp（槽 56dp）、文本上下 14dp。
-- 分组标题：13sp 半粗，起点 12dp，上 13dp / 下 5dp，颜色 `#848487`（浅）/ `#99999E`（深）；该实测色对页面底色约 3.3:1，
-  需要 WCAG AA 时改传 `OneuixTheme.colors.onSurfaceVariant`。
-- 分割线：1dp，左右各内缩 10dp。
-- 顶栏：收起 64dp、展开 179dp、顶部内边距 8dp、标题内缩 28dp，大标题 34sp 折起到 22sp，副标题 15sp。
-- 开关：轨道 35×20dp、圆角 10dp，滑块 20dp 圆 + 2dp 描边，打开时轨道与描边取主色。
-- 圆角：分组卡片 28dp、面板/对话框 26dp、按钮 18dp、页面开关条 28dp、提示卡 28dp、动作按钮 26dp。
-- 提示卡与说明段：卡片内边距 20/20/20/8dp、图标 24dp、标题 20sp、正文 14sp；说明段行高 58.5dp、文本上 16dp / 下 8dp。
-- 单选与动作按钮：单选 32dp 画布（18dp 圈 + 10dp 内点）；动作按钮 52dp 高、26dp 圆角、灰调底 `#E4E4E7`/`#2D2D30`、文字 17sp。
-- 字号：列表主文 17sp、说明与分组标题 13sp、按钮 15sp、大标题 34sp。
-- 主色保留 `#0065CB`（实测 SESL 强调色是 `#387AFF`，白字对比度不足 4.5:1）。
-- 页面底色/分组表面保留 `#F2F2F2`/`#FFFFFF`：实测的 `#FCFCFF`/`#FAFAFF` 之间没有可见层次，无法承载分组卡片模型。
+- Preference rows: 56dp minimum height, 12dp/2dp row padding, 36dp icons (56dp slot), 14dp text padding top and bottom.
+- Group headers: 13sp semibold, 12dp start, 13dp top / 5dp bottom, `#848487` (light) / `#99999E` (dark). This measured color is about 3.3:1 against the page background;
+  pass `OneuixTheme.colors.onSurfaceVariant` if you need WCAG AA.
+- Dividers: 1dp, inset 10dp on each side.
+- App bar: 64dp collapsed, 179dp expanded, 8dp top padding, 28dp title inset; the 34sp large title collapses to 22sp, with a 15sp subtitle.
+- Switch: 35×20dp track with 10dp corners, 20dp thumb with a 2dp stroke; the track and stroke use the primary color when on.
+- Corner radii: group cards 28dp, sheets/dialogs 26dp, buttons 18dp, page switch bar 28dp, banners 28dp, action buttons 26dp.
+- Banners and footers: card padding 20/20/20/8dp, 24dp icon, 20sp title, 14sp body; footers are 58.5dp tall with text 16dp top / 8dp bottom.
+- Radio buttons and action buttons: 32dp radio canvas (18dp ring + 10dp dot); action buttons are 52dp tall with 26dp corners, a gray `#E4E4E7`/`#2D2D30` fill and 17sp text.
+- Type sizes: list title 17sp, summaries and group headers 13sp, buttons 15sp, large title 34sp.
+- The primary color stays `#0065CB` (the measured SESL accent `#387AFF` gives white text less than 4.5:1 contrast).
+- Page background / group surface stay `#F2F2F2`/`#FFFFFF`: the measured `#FCFCFF`/`#FAFAFF` have no visible difference, so they can't carry the grouped-card model.
 
-完整表格、解析方法与偏离记录见 [docs/design-tokens.md](docs/design-tokens.md)，
-`oneuix/src/test/.../MetricTest.kt` 与 `ThemeTest.kt` 锁定这些数值。
+The full tables, extraction method and deviations are in [docs/design-tokens.md](docs/design-tokens.md);
+`oneuix/src/test/.../MetricTest.kt` and `ThemeTest.kt` lock these values.
 
-## 当前边界
+## Current limits
 
-- Material 3 仍提供容器、点击与 Insets 基础；开关、勾选框、单选、滑杆、顶栏、颜色选择器等为自绘实现。
-- 部分值在 SESL 里由代码硬编码、资源中查不到（如颜色选择器的色板色值、标签指示器的滑动时长），按观感推定，在 [docs/provenance.md](docs/provenance.md) 中标为 `[D]`。
-- 图标是示例内自绘的占位图形，不引入图标库。
-- 大标题通过嵌套滚动收起；内容必须使用 `LazyColumn` 或 `verticalScroll` 并应用传入的内边距。
-- 已有尺寸与语义颜色的单元测试；尚无仪器测试与截图回归。主要在模拟器（API 36）上目测验证，尚未与三星真机逐项对比。
-- 编译/目标 SDK 暂定 35。
-- 不包含动态取色、导航框架与发布流水线；QS 磁贴、胶囊等只在 SystemUI 出现的样式不做。
+- Material 3 still provides containers, clicks and insets; switches, checkboxes, radio buttons, sliders, the app bar, the color picker and more are drawn by Oneuix.
+- Some values are hard-coded in SESL code rather than resources (such as the color picker's swatch colors and the tab indicator's slide duration). These are estimated by eye and marked `[D]` in [docs/provenance.md](docs/provenance.md).
+- Icons are placeholder shapes drawn in the sample; no icon library is included.
+- The large title collapses via nested scrolling, so content must use `LazyColumn` or `verticalScroll` and apply the padding passed in.
+- There are unit tests for sizes and semantic colors, but no instrumented tests or screenshot regression yet. Verification is mostly visual on an emulator (API 36) and hasn't been compared item by item with a Samsung device.
+- Compile/target SDK is 35 for now.
+- Dynamic color and a navigation framework are not included; styles that only appear in SystemUI, such as QS tiles and pills, are out of scope.
 
-groupId 与包名 `io.github.oneuix` 已确定；上传 Maven Central 前需在 Central Portal 验证该命名空间。
-## 致谢
+The groupId and package `io.github.oneuix` are final; the namespace must be verified in the Central Portal before uploading to Maven Central.
 
-- [miuix](https://github.com/miuix-kotlin-multiplatform/miuix)：本项目很大程度上参考了Miuix的思路和经验，感谢该项目的所有贡献者所做出的努力，Miuix是一个出色的项目，我们向其学习。
-- Samsung One UI 公开的设计规范，为组件的样式与交互提供了依据。
+## Acknowledgements
 
-## 许可证
+- [miuix](https://github.com/compose-miuix-ui/miuix): this project draws heavily on miuix's ideas and experience. Thanks to all of its contributors; miuix is an excellent project and we learn a lot from it.
+- Samsung's public One UI design guidelines, which informed the components' styling and interactions.
+
+## License
 
 [Apache License 2.0](LICENSE)
