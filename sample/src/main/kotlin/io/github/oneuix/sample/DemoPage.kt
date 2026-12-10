@@ -52,6 +52,7 @@ fun DemoPage(demo: Demo, onBack: () -> Unit) {
                         Demo.Slider -> sliderDemo()
                         Demo.ColorPicker -> colorPickerDemo()
                         Demo.Preferences -> preferencesDemo()
+                        Demo.SwitchDetail -> switchDetailDemo()
                         Demo.PullToRefresh -> Unit
                     }
                 }
@@ -277,4 +278,23 @@ private fun LazyListScope.colorPickerDemo() {
             OneUIXColorPicker(color, { color = it }, Modifier.fillMaxWidth(), showOpacity = false)
         }
     }
+}
+
+/** One UI 带开关的二级页：顶部页面开关条与一级页的开关同步，下面是该功能的详细设置。 */
+private fun LazyListScope.switchDetailDemo() {
+    item(key = "bar") {
+        SwitchBarPreference(
+            if (detailSwitchChecked) "开" else "关",
+            detailSwitchChecked,
+            { detailSwitchChecked = it },
+        )
+    }
+    section("选项") {
+        var sound by rememberSaveable { mutableStateOf(true) }
+        var vibrate by rememberSaveable { mutableStateOf(false) }
+        SwitchPreference("声音", sound, { sound = it }, enabled = detailSwitchChecked)
+        PreferenceDivider()
+        SwitchPreference("振动", vibrate, { vibrate = it }, enabled = detailSwitchChecked)
+    }
+    item(key = "footer") { FooterPreference("返回上一页后，一级页上的开关会显示这里的状态。") }
 }

@@ -22,6 +22,8 @@ enum class Demo(val title: String, val group: String) {
     PullToRefresh("PullToRefresh", "oneuix"),
     ColorPicker("ColorPicker", "oneuix"),
     Preferences("Preferences", "oneuix-preference"),
+    // 不在主页列表里出现，只由「带二级页的开关」进入
+    SwitchDetail("带二级页的开关", ""),
 }
 
 @Composable
@@ -50,7 +52,7 @@ fun HomePage(open: (Demo) -> Unit) {
             OneUIXSearchField(query, { query = it }, hint = "搜索组件")
         }
         basicSection()
-        switchSection()
+        switchSection(open)
         checkboxSection()
         radioSection()
         buttonSection()
@@ -60,7 +62,7 @@ fun HomePage(open: (Demo) -> Unit) {
         cardSection()
         tooltipBadgeSection()
         numberPickerSection()
-        Demo.entries.groupBy { it.group }.forEach { (group, demos) ->
+        Demo.entries.filter { it.group.isNotEmpty() }.groupBy { it.group }.forEach { (group, demos) ->
             section(group) {
                 demos.forEachIndexed { index, demo ->
                     if (index > 0) PreferenceDivider()
@@ -83,13 +85,15 @@ private fun androidx.compose.foundation.lazy.LazyListScope.basicSection() = sect
     Preference("不可用", summary = "enabled = false", enabled = false, onClick = {})
 }
 
-private fun androidx.compose.foundation.lazy.LazyListScope.switchSection() = section("Switch") {
+/** 一级页与二级页共用的开关状态（示例里没有 ViewModel，简单放在顶层）。 */
+internal var detailSwitchChecked by mutableStateOf(false)
+
+private fun androidx.compose.foundation.lazy.LazyListScope.switchSection(open: (Demo) -> Unit) = section("Switch") {
     var a by rememberSaveable { mutableStateOf(true) }
-    var b by rememberSaveable { mutableStateOf(false) }
     var c by rememberSaveable { mutableStateOf(true) }
     SwitchPreference("开关", a, { a = it }, summary = "点按整行或拖动滑块")
     PreferenceDivider()
-    SwitchPreference("带二级页的开关", b, { b = it }, summary = "点行进二级页，点开关切换", onDetailClick = {})
+    SwitchPreference("带二级页的开关", detailSwitchChecked, { detailSwitchChecked = it }, summary = "点行进二级页，点开关切换", onDetailClick = { open(Demo.SwitchDetail) })
     PreferenceDivider()
     Padded {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

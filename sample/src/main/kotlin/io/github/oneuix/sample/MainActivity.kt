@@ -14,6 +14,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import io.github.oneuix.compose.component.OneUIXBottomNavigation
 import io.github.oneuix.compose.component.OneUIXNavItem
@@ -54,6 +55,8 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
     fun pop() { stack = stack.substringBeforeLast("/", "main") }
 
     BackHandler(enabled = stack.contains("/")) { pop() }
+    // 页面离开组合时保存其 rememberSaveable 状态（列表滚动位置等），返回时恢复
+    val holder = rememberSaveableStateHolder()
     AnimatedContent(
         targetState = stack,
         transitionSpec = {
@@ -61,9 +64,11 @@ private fun SampleApp(mode: ThemeMode, onModeChange: (ThemeMode) -> Unit) {
         },
         label = "route",
     ) { current ->
-        when (val route = current.substringAfterLast("/")) {
-            "main" -> MainShell(tab = tab, onTabChange = { tab = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) })
-            else -> DemoPage(demo = Demo.valueOf(route), onBack = { pop() })
+        holder.SaveableStateProvider(current) {
+            when (val route = current.substringAfterLast("/")) {
+                "main" -> MainShell(tab = tab, onTabChange = { tab = it }, mode = mode, onModeChange = onModeChange, open = { push(it.name) })
+                else -> DemoPage(demo = Demo.valueOf(route), onBack = { pop() })
+            }
         }
     }
 }
@@ -83,12 +88,15 @@ private fun MainShell(
                 // 底部导航自己处理导航栏 inset，页面里不要再加一次
                 .consumeWindowInsets(WindowInsets.navigationBars),
         ) {
+            val tabs = rememberSaveableStateHolder()
             Crossfade(targetState = tab, animationSpec = tween(150), label = "tab") { page ->
-                when (page) {
-                    0 -> HomePage(open = open)
-                    1 -> ColorPage()
-                    2 -> TextStylePage()
-                    else -> SettingsPage(mode = mode, onModeChange = onModeChange)
+                tabs.SaveableStateProvider(page) {
+                    when (page) {
+                        0 -> HomePage(open = open)
+                        1 -> ColorPage()
+                        2 -> TextStylePage()
+                        else -> SettingsPage(mode = mode, onModeChange = onModeChange)
+                    }
                 }
             }
         }
