@@ -13,7 +13,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,6 +21,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -59,7 +61,10 @@ public sealed interface OneuixUpdateState {
  * - 底部居中竖排若干圆角按钮（开源许可、条款、隐私声明等），用 [OneuixAboutLink]。
  *
  * 内容超过一屏时整页可滚动，底部按钮跟随在信息区之后。
- * 更新状态切换带淡入淡出，更新按钮展开/收起。字号与间距为 [D]（按截图估计）。
+ * 更新状态切换带淡入淡出，更新按钮展开/收起。
+ * 尺寸与配色取自 Galaxy Wearable 的 fragment_about_galaxy_wearable_start：
+ * 应用名 34sp 粗体、版本 13sp、状态 14sp、加载圈 60dp 单色；按钮为 52dp 高的胶囊（圆角 26dp），
+ * 最小宽 240dp、17sp 半粗；更新按钮是黑白反色，底部按钮为浅灰。
  */
 @Composable
 public fun OneuixAboutPage(
@@ -105,12 +110,12 @@ public fun OneuixAboutPage(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                AboutInfo(appName, version, icon, updateState, description, topPadding = viewport * 0.12f)
+                AboutInfo(appName, version, icon, updateState, description)
+                // 多个按钮等宽：取最宽的那个（不小于 240dp）
                 Column(
                     Modifier
-                        .padding(top = 40.dp, bottom = 24.dp)
-                        .widthIn(max = 320.dp)
-                        .fillMaxWidth(0.75f),
+                        .padding(top = 40.dp, bottom = 36.dp)
+                        .width(IntrinsicSize.Max),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     content = links,
@@ -127,11 +132,11 @@ private fun AboutInfo(
     icon: (@Composable () -> Unit)?,
     updateState: OneuixUpdateState,
     description: String?,
-    topPadding: androidx.compose.ui.unit.Dp,
 ) {
     val colors = OneuixTheme.colors
+    val about = aboutColors()
     Column(
-        Modifier.fillMaxWidth().padding(top = topPadding),
+        Modifier.fillMaxWidth().padding(top = 44.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (icon != null) {
@@ -140,15 +145,14 @@ private fun AboutInfo(
         }
         Text(
             appName,
-            fontSize = 30.sp,
-            lineHeight = 36.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = (-0.2).sp,
+            fontSize = 34.sp,
+            lineHeight = 45.sp,
+            fontWeight = FontWeight.Bold,
             color = colors.onBackground,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(10.dp))
-        Text(version, fontSize = 15.sp, lineHeight = 20.sp, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(20.dp))
+        Text(version, fontSize = 13.sp, lineHeight = 17.sp, color = about.version, textAlign = TextAlign.Center)
 
         // 状态行：检查中 → 结果，交叉淡入淡出
         AnimatedContent(
@@ -163,8 +167,8 @@ private fun AboutInfo(
         ) { state ->
             when (state) {
                 OneuixUpdateState.None -> Spacer(Modifier.fillMaxWidth())
-                OneuixUpdateState.Checking -> Box(Modifier.fillMaxWidth().padding(top = 16.dp), contentAlignment = Alignment.Center) {
-                    OneuixCircularProgressIndicator(size = OneuixProgressSize.Small)
+                OneuixUpdateState.Checking -> Box(Modifier.fillMaxWidth().padding(top = 23.dp), contentAlignment = Alignment.Center) {
+                    OneuixCircularProgressIndicator(size = OneuixProgressSize.Large, color = about.monoButton, headColor = about.monoButton)
                 }
                 is OneuixUpdateState.Latest -> StatusText(state.message)
                 is OneuixUpdateState.Available -> StatusText(state.message)
@@ -190,7 +194,7 @@ private fun AboutInfo(
                 text = text,
                 onClick = onClick,
                 filled = true,
-                modifier = Modifier.padding(top = 24.dp).widthIn(min = 160.dp),
+                modifier = Modifier.padding(top = 12.dp),
             )
         }
 
@@ -211,17 +215,17 @@ private fun AboutInfo(
 private fun StatusText(text: String) {
     Text(
         text,
-        fontSize = 15.sp,
-        lineHeight = 20.sp,
-        color = OneuixTheme.colors.onSurfaceVariant,
+        fontSize = 14.sp,
+        lineHeight = 18.sp,
+        color = aboutColors().status,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 23.dp),
     )
 }
 
 /**
- * 关于页底部的圆角按钮（"开源许可""条款与条件"等）。
- * 浅灰填充、主文字色、按下时整体轻微缩小并叠高亮，与 One UI 的 colored button 一致。
+ * 关于页底部的胶囊按钮（"开源许可""条款与条件"等）：浅灰填充、主文字色，按下时轻微缩小并叠高亮。
+ * 多个按钮在 [OneuixAboutPage] 里等宽排列（取最宽者，不小于 240dp）。
  */
 @Composable
 public fun OneuixAboutLink(
@@ -234,26 +238,41 @@ public fun OneuixAboutLink(
 
 @Composable
 private fun AboutButton(text: String, onClick: () -> Unit, filled: Boolean, modifier: Modifier) {
-    val colors = OneuixTheme.colors
-    val dimensions = OneuixTheme.dimensions
+    val about = aboutColors()
+    val extras = OneuixTheme.extras
     val source = remember { MutableInteractionSource() }
-    val shape = RoundedCornerShape(dimensions.buttonCornerRadius)
     Box(
         modifier
-            .heightIn(min = dimensions.buttonMinHeight)
-            .clip(shape)
-            .background(if (filled) colors.primary else OneuixTheme.extras.tonalButtonBackground, shape)
+            .widthIn(min = 240.dp)
+            .heightIn(min = 52.dp)
+            .clip(CircleShape)
+            .background(if (filled) about.monoButton else extras.tonalButtonBackground)
             .pressOverlay(source, onTop = true, recoil = OneuixRecoil.Button)
             .clickable(interactionSource = source, indication = null, role = Role.Button, onClick = onClick)
-            .padding(horizontal = dimensions.roundButtonPaddingHorizontal + 8.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text,
-            style = OneuixTheme.typography.labelLarge,
+            fontSize = 17.sp,
+            lineHeight = 22.sp,
             fontWeight = FontWeight.SemiBold,
-            color = if (filled) colors.onPrimary else colors.onSurface,
+            color = if (filled) about.onMonoButton else extras.tonalButtonContent,
             textAlign = TextAlign.Center,
+            maxLines = 2,
         )
+    }
+}
+
+/** Galaxy Wearable 关于页的配色（about_galaxy_wearable_* / monotone_color_*），按当前背景亮度取浅色或深色值。 */
+private class AboutColors(val version: Color, val status: Color, val monoButton: Color, val onMonoButton: Color)
+
+@Composable
+private fun aboutColors(): AboutColors {
+    val dark = OneuixTheme.colors.background.luminance() < 0.5f
+    return if (dark) {
+        AboutColors(Color(0xFFA3A3A7), Color(0xFF99999E), Color(0xFFE9E9EC), Color(0xFF17171A))
+    } else {
+        AboutColors(Color(0xFF848487), Color(0xFF929295), Color(0xFF252528), Color(0xFFFCFCFF))
     }
 }

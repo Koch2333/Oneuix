@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,7 +39,7 @@ public fun OneuixBadge(
         ) {
             Text(
                 text,
-                style = TextStyle(fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.SemiBold),
+                style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.SemiBold),
                 color = androidx.compose.ui.graphics.Color(0xFFFAFAFF),
             )
         }

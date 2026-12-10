@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -71,7 +72,7 @@ public fun OneuixTextField(
         keyboardActions = keyboardActions,
         visualTransformation = visualTransformation,
         cursorBrush = SolidColor(OneuixTheme.colors.primary),
-        textStyle = TextStyle(fontSize = 17.sp, color = if (enabled) textColor else textColor.copy(alpha = 0.4f)),
+        textStyle = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, fontSize = 17.sp, color = if (enabled) textColor else textColor.copy(alpha = 0.4f)),
         modifier = modifier,
         decorationBox = { inner ->
             Box(
@@ -116,7 +117,7 @@ public fun OneuixSearchField(
         onValueChange = onValueChange,
         singleLine = true,
         cursorBrush = SolidColor(OneuixTheme.colors.primary),
-        textStyle = TextStyle(fontSize = textSize, color = OneuixTheme.colors.onSurface),
+        textStyle = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, fontSize = textSize, color = OneuixTheme.colors.onSurface),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearch?.invoke(value) }),
         modifier = modifier,

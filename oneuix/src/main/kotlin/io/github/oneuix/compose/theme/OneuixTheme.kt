@@ -107,8 +107,9 @@ public data class OneuixExtraColors(
      */
     val floatingNavBackground: Color = Color(0xC4F0F0F3),
     val floatingNavIndicator: Color = Color(0xC2D2D2D5),
-    /** 悬浮导航栏磨砂样式下压在模糊背景上的底色（比半透明样式更透，靠模糊遮住下方内容）。 */
-    val floatingNavFrostedBackground: Color = Color(0xA6FFFFFF),
+    /** 悬浮导航栏磨砂样式：模糊背景上的底色与边缘渐变描边的起始色（basic_token_effect_blur_surface / blur_component_blur_outline_start）。 */
+    val floatingNavFrostedBackground: Color = Color(0xCCFCFCFF),
+    val floatingNavFrostedOutline: Color = Color(0xB2FFFFFF),
     /** sesl_search_textfield_color(_dark) */
     val searchField: Color,
     /** sesl_edit_text_tint_color_* / hint_color_* */
@@ -189,7 +190,8 @@ public fun oneuixDarkExtraColors(primary: Color = Color(0xFF81B9FF)): OneuixExtr
     bottomNavContent = Color(0xFFCCCCCE),
     floatingNavBackground = Color(0xC4444246),
     floatingNavIndicator = Color(0xC2504F52),
-    floatingNavFrostedBackground = Color(0x804A494D),
+    floatingNavFrostedBackground = Color(0xCC3A3A3D),
+    floatingNavFrostedOutline = Color(0x1AFFFFFF),
     searchField = Color(0x2BFAFAFF),
     textFieldUnderlineFocused = Color(0xFFFAFAFF),
     textFieldUnderline = Color(0xFF999999),
@@ -333,6 +335,7 @@ public data class OneuixDimensions(
 
 private val LocalDimensions = staticCompositionLocalOf { OneuixDimensions() }
 private val LocalExtraColors = staticCompositionLocalOf { oneuixLightExtraColors() }
+internal val LocalSystemIcons = staticCompositionLocalOf { true }
 
 public object OneuixTheme {
     public val colors: ColorScheme @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme
@@ -344,7 +347,7 @@ public object OneuixTheme {
 
 /** 字号来自实测：列表主文 17sp、说明/分组标题 13sp、按钮 15sp、大标题 34sp。 */
 private val DefaultTypography = Typography(
-    displaySmall = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 34.sp, lineHeight = 41.sp, fontWeight = FontWeight.Bold),
+    displaySmall = TextStyle(fontSize = 34.sp, lineHeight = 41.sp, fontWeight = FontWeight.Bold),
     headlineMedium = TextStyle(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight.Bold),
     titleLarge = TextStyle(fontSize = 21.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
     // sesl_dialog_title_text_size / sesl_list_primary_text_size = 17sp
@@ -354,7 +357,13 @@ private val DefaultTypography = Typography(
     labelLarge = TextStyle(fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
 )
 
-/** Own design tokens, with a Material 3 bridge for interoperability. No dynamic colors by default. */
+/**
+ * Own design tokens, with a Material 3 bridge for interoperability. No dynamic colors by default.
+ *
+ * [fontFamily]：默认在三星设备上用系统的 SamsungOne / One UI Sans 并跟随"字体样式"（见 [rememberOneuixFontFamily]），其它设备为 null 即系统默认字体；
+ * 只填给 [typography] 中没有显式指定字体的样式。
+ * [systemIcons]：为 true 时 [io.github.oneuix.compose.component.OneuixIcon] 在三星设备上优先使用系统自带的图标。
+ */
 @Composable
 public fun OneuixTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -362,15 +371,18 @@ public fun OneuixTheme(
     typography: Typography = DefaultTypography,
     dimensions: OneuixDimensions = OneuixDimensions(),
     extraColors: OneuixExtraColors = if (darkTheme) oneuixDarkExtraColors(colors.primary) else oneuixLightExtraColors(colors.primary),
+    fontFamily: FontFamily? = rememberOneuixFontFamily(),
+    systemIcons: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     CompositionLocalProvider(
         LocalDimensions provides dimensions,
         LocalExtraColors provides extraColors,
+        LocalSystemIcons provides systemIcons,
     ) {
         MaterialTheme(
             colorScheme = colors,
-            typography = typography,
+            typography = typography.withDefaultFontFamily(fontFamily),
             shapes = Shapes(
                 extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp),
                 medium = RoundedCornerShape(dimensions.cardCornerRadius), large = RoundedCornerShape(dimensions.groupCornerRadius),

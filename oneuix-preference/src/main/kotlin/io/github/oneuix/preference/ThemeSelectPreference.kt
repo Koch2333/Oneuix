@@ -2,7 +2,6 @@ package io.github.oneuix.preference
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -14,6 +13,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.oneuix.compose.component.OneuixRadioButton
+import io.github.oneuix.compose.component.OneuixRecoil
+import io.github.oneuix.compose.component.oneuixSelectable
 import io.github.oneuix.compose.theme.OneuixTheme
 
 /** [ThemeSelectPreference] 的一个选项。 */
@@ -35,12 +36,14 @@ public fun ThemeSelectPreference(
     options: List<ThemeOption>,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier = modifier.fillMaxWidth().padding(vertical = 16.dp)) {
+    Row(modifier = modifier.fillMaxWidth()) {
         options.forEach { option ->
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .selectable(selected = option.selected, role = Role.RadioButton, onClick = option.onSelect),
+                    // 同设置 sec_radio_preference_item：整格是一个按压区域（SeslRecoilDrawable，平的高亮 + 轻微缩小，无涟漪）
+                    .oneuixSelectable(selected = option.selected, role = Role.RadioButton, recoil = OneuixRecoil.List, onClick = option.onSelect)
+                    .padding(vertical = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 option.preview()

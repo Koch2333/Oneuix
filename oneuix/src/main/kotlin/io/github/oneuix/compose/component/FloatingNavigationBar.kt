@@ -11,6 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -38,8 +43,9 @@ public data class OneuixFloatingNavItem(
 
 /**
  * 悬浮导航栏的尺寸，在 Galaxy Z Flip4（One UI 8.0，480dpi）的 Galaxy Store 上用 uiautomator 量得：
- * 栏 304×56dp（4 项）、左右内边距 8dp、每项 72dp、选中胶囊 48dp 高（上下各内缩 4dp）、
- * 图标 24dp、文字约 11sp、栏底距手势条 inset 10dp。
+ * 栏 304×56dp（4 项）、左右内边距 8dp、每项 72dp、选中胶囊 64×48dp（四周各内缩 4dp，相邻胶囊间隔 8dp）、
+ * 图标 24dp、文字 10sp（sesl_bottom_navigation_floating_icon_text_mode_text_size）、栏底距手势条 inset 10dp；
+ * 阴影取 sesl_bottom_navigation_floating_elevation 4dp + sesl_bottom_navigation_shadow_color #14000000。
  */
 public object OneuixFloatingNavigationDefaults {
     /** 栏高。 */
@@ -51,7 +57,7 @@ public object OneuixFloatingNavigationDefaults {
     /** 栏左右内边距。 */
     public val HorizontalPadding: Dp = 8.dp
 
-    /** 选中胶囊上下的内缩。 */
+    /** 选中胶囊相对单元格四周的内缩。 */
     public val IndicatorInset: Dp = 4.dp
 
     /** 栏底到系统导航栏（或屏幕底部）的距离。 */
@@ -108,7 +114,7 @@ public fun OneuixFloatingNavigationBar(
             Modifier
                 .width(IntrinsicSize.Max)
                 .height(defaults.Height)
-                .shadow(16.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.12f))
+                .shadow(4.dp, CircleShape, ambientColor = ShadowColor, spotColor = ShadowColor)
                 .clip(CircleShape)
                 .then(
                     if (frosted) {
@@ -116,6 +122,7 @@ public fun OneuixFloatingNavigationBar(
                             .onGloballyPositioned { barOrigin = it.positionInRoot() }
                             .drawBehind {
                                 drawFrostedBackdrop(backdrop!!, blurLayer, barOrigin, defaults.FrostedBlurRadius.toPx(), extras.floatingNavFrostedBackground)
+                                drawFrostedOutline(extras.floatingNavFrostedOutline)
                             }
                     } else {
                         Modifier.background(extras.floatingNavBackground)
@@ -131,7 +138,7 @@ public fun OneuixFloatingNavigationBar(
                         .weight(1f)
                         .widthIn(min = defaults.ItemMinWidth)
                         .fillMaxHeight()
-                        .padding(vertical = defaults.IndicatorInset)
+                        .padding(defaults.IndicatorInset)
                         .clip(CircleShape)
                         .background(if (selected) extras.floatingNavIndicator else Color.Transparent)
                         .oneuixSelectable(selected = selected, role = Role.Tab, recoil = OneuixRecoil.Button) { onSelect(index) }
@@ -158,8 +165,8 @@ private fun FloatingNavItemContent(item: OneuixFloatingNavItem, selected: Boolea
         Row(verticalAlignment = Alignment.Top) {
             Text(
                 item.label,
-                fontSize = 11.sp,
-                lineHeight = 15.sp,
+                fontSize = 10.sp,
+                lineHeight = 13.sp,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                 color = color,
                 maxLines = 1,
@@ -174,4 +181,18 @@ private fun FloatingNavItemContent(item: OneuixFloatingNavItem, selected: Boolea
             }
         }
     }
+}
+
+private val ShadowColor = Color(0x14000000)
+
+/** 磨砂栏边缘的渐变描边（basic_token_effect_blur_component_blur_outline_start → end）：上沿最亮，往下淡到透明。 */
+private fun DrawScope.drawFrostedOutline(start: Color) {
+    val stroke = 1.dp.toPx()
+    drawRoundRect(
+        brush = Brush.verticalGradient(listOf(start, start.copy(alpha = 0f))),
+        topLeft = Offset(stroke / 2, stroke / 2),
+        size = Size(size.width - stroke, size.height - stroke),
+        cornerRadius = CornerRadius(size.height / 2),
+        style = Stroke(stroke),
+    )
 }

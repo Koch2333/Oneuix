@@ -2,7 +2,6 @@ package io.github.oneuix.compose.component
 
 import androidx.compose.ui.res.stringResource
 import io.github.oneuix.compose.R
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -11,12 +10,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.oneuix.compose.theme.OneuixTheme
@@ -43,7 +38,6 @@ public fun OneuixSearchBar(
 ) {
     val focus = remember { FocusRequester() }
     if (autoFocus) LaunchedEffect(Unit) { focus.requestFocus() }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val iconColor = OneuixTheme.colors.onSurface
     Row(
         modifier
@@ -56,14 +50,7 @@ public fun OneuixSearchBar(
     ) {
         val backLabel = stringResource(R.string.oneuix_back)
         OneuixIconButton(onClick = onClose, modifier = Modifier.semantics { contentDescription = backLabel }) {
-            Canvas(Modifier.size(24.dp)) {
-                val s = size.minDimension
-                val stroke = 2.dp.toPx()
-                val x0 = if (rtl) s * 0.62f else s * 0.38f
-                val x1 = if (rtl) s * 0.38f else s * 0.62f
-                drawLine(iconColor, Offset(x1, s * 0.2f), Offset(x0, s * 0.5f), stroke, StrokeCap.Round)
-                drawLine(iconColor, Offset(x0, s * 0.5f), Offset(x1, s * 0.8f), stroke, StrokeCap.Round)
-            }
+            OneuixIcon(OneuixIcons.Back, contentDescription = null, tint = iconColor)
         }
         Spacer(Modifier.width(4.dp))
         OneuixSearchField(

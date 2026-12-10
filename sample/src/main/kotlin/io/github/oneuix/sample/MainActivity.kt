@@ -116,7 +116,7 @@ private fun MainShell(
                 CompositionLocalProvider(LocalListBottomPadding provides OneuixFloatingNavigationDefaults.contentBottomPadding()) { pages() }
             }
             OneuixFloatingNavigationBar(
-                items = labels.zip(glyphs) { label, glyph -> OneuixFloatingNavItem(label, icon = { Glyph(glyph) }) },
+                items = labels.zip(glyphs) { label, glyph -> OneuixFloatingNavItem(label, icon = { Glyph(glyph) }, selectedIcon = { Glyph(glyph, filled = true) }) },
                 selectedIndex = tab,
                 onSelect = onTabChange,
                 modifier = Modifier.align(Alignment.BottomCenter),

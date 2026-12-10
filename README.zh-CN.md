@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-面向 Android 的 One UI 风格 Jetpack Compose 组件库。当前版本 **0.2.1**（0.x 阶段，API 仍可能调整），以 `io.github.oneuix` 为 groupId 发布 AAR，见[使用](#使用)。
+面向 Android 的 One UI 风格 Jetpack Compose 组件库。当前版本 **0.2.2**（0.x 阶段，API 仍可能调整），以 `io.github.oneuix` 为 groupId 发布 AAR，见[使用](#使用)。
 
 独立社区项目，与 Samsung 无隶属关系。不包含 Samsung 字体、图标或其他专有素材，也不声称像素级复刻任何特定 One UI 版本。
 尺寸与颜色基线来自对 **One UI 8 / Android 16 系统应用**（`com.android.settings` 16、`com.android.systemui` 16）的静态解包，
@@ -35,7 +35,7 @@
 
 | 分类 | 组件 |
 | --- | --- |
-| 页面 | `OneuixTheme`、`OneuixScaffold`、`OneuixPageHost`（返回栈转场 + 预测性返回）、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixFloatingNavigationBar`（悬浮导航栏：默认同 Galaxy Store 半透明，可配合 `OneuixBackdrop` 做磨砂）、`OneuixBottomBar`、`OneuixTabRow`、`OneuixAboutPage` + `OneuixAboutLink`（"关于应用"页，带检查更新状态） |
+| 页面 | `OneuixTheme`（三星设备上自动使用系统字体 SamsungOne / One UI Sans 并跟随"字体样式"，见 `OneuixFonts`）、`OneuixScaffold`、`OneuixPageHost`（返回栈转场 + 预测性返回）、`OneuixTopAppBar`（下拉展开 / 上滑收起的居中大标题）、`OneuixBottomNavigation`、`OneuixFloatingNavigationBar`（悬浮导航栏：默认同 Galaxy Store 半透明，可配合 `OneuixBackdrop` 做磨砂）、`OneuixBottomBar`、`OneuixTabRow`、`OneuixAboutPage` + `OneuixAboutLink`（"关于应用"页，带检查更新状态） 、`OneuixIcon`（返回 / 更多 / 搜索 / 清除：三星设备上用系统自带图标，其它设备用内置版本） |
 | 基础 | `OneuixButton`、`OneuixIconButton`、`OneuixCard`、`OneuixBadge`、`OneuixTooltipBox` |
 | 选择 | `OneuixSwitch`（可拖动）、`OneuixCheckbox`、`OneuixRadioButton`、`OneuixSlider`、`OneuixNumberPicker`、`OneuixColorPicker` |
 | 输入 | `OneuixTextField`、`OneuixSearchField`（带清除键）、`OneuixSearchBar`（工具栏搜索模式） |
@@ -81,8 +81,8 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.oneuix:oneuix:0.2.1")
-    implementation("io.github.oneuix:oneuix-preference:0.2.1") // 设置页组件，按需
+    implementation("io.github.oneuix:oneuix:0.2.2")
+    implementation("io.github.oneuix:oneuix-preference:0.2.2") // 设置页组件，按需
 }
 ```
 
